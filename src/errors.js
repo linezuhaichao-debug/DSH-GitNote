@@ -21,6 +21,8 @@ function noteErrorStatus(code) {
       return 409
     case 'too_large':
       return 413
+    case 'unsupported_attachment':
+      return 415
     case 'vault_unavailable':
       return 503
     default:

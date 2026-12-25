@@ -138,8 +138,31 @@ try {
   let text = collectText(renderer.toJSON())
   assert.match(text, /游戏笔记/)
   assert.match(text, /界面测试/)
-  assert.match(text, /Markdown 原文/)
+  // New installations open in the Tolaria-style reading view by default.
+  assert.match(text, /阅读模式 · 任务可勾选/)
+  assert.equal(renderer.root.findAllByType('textarea').length, 0)
+  let richBody = renderer.root.findByProps({ className: 'tn-rich-body' })
+  assert.match(richBody.props.dangerouslySetInnerHTML.__html, /<p>原始正文<\/p>/)
+  assert.doesNotMatch(richBody.props.dangerouslySetInnerHTML.__html, /<h1>/)
+
+  const modeButton = (label) => renderer.root.findAllByType('button').find((b) => b.props['aria-pressed'] !== undefined && buttonText(b) === label)
+  await act(async () => { modeButton('源码').props.onClick() })
+  assert.equal(storage.get('dsh.tolaria-notes.viewMode'), 'source')
   let textarea = renderer.root.findByType('textarea')
+  assert.equal(textarea.props.value, '# 界面测试\n\n原始正文\n')
+
+  // Ctrl+\ is Tolaria's raw-mode shortcut: it toggles reading and source.
+  const pressRawShortcut = async () => {
+    const rootDiv = renderer.root.findAll((node) => node.props?.className === 'tn-root' && typeof node.props.onKeyDown === 'function')[0]
+    await act(async () => {
+      rootDiv.props.onKeyDown({ ctrlKey: true, metaKey: false, altKey: false, key: '\\', code: 'Backslash', preventDefault() {} })
+    })
+  }
+  await pressRawShortcut()
+  assert.equal(renderer.root.findAllByType('textarea').length, 0)
+  assert.ok(renderer.root.findByProps({ className: 'tn-rich-body' }))
+  await pressRawShortcut()
+  textarea = renderer.root.findByType('textarea')
   assert.equal(textarea.props.value, '# 界面测试\n\n原始正文\n')
 
   const newText = '# 界面测试（已修改）\n\n自动保存后的新正文\n'

@@ -18,6 +18,7 @@ test('manifest, localization metadata, icon and client syntax are installable', 
   assert.ok(manifest.files.includes('src'))
   assert.ok(manifest.files.includes('locale/*.json'))
   assert.ok(manifest.files.includes('icon.svg'))
+  assert.equal(manifest.scripts['build:client'], 'node scripts/build-client.mjs')
   for (const rel of [
     'index.js', 'client.js', 'cordis.patch.yml', 'icon.svg', 'README.md',
     'locale/zh.json', 'locale/en.json', 'docs/VERIFICATION.md',
@@ -38,6 +39,9 @@ test('manifest, localization metadata, icon and client syntax are installable', 
 
 test('Host and Client JavaScript parse cleanly', () => {
   for (const rel of ['index.js', 'client.js', 'src/note-vault.js', 'src/git-sync.js', 'src/http.js', 'src/tools.js', 'src/engine.js', 'src/config.js']) {
+    execFileSync(process.execPath, ['--check', path.join(root, rel)], { stdio: 'pipe' })
+  }
+  for (const rel of ['src/client/entry.js', 'src/client/rich.js']) {
     execFileSync(process.execPath, ['--check', path.join(root, rel)], { stdio: 'pipe' })
   }
 })

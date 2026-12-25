@@ -6,6 +6,18 @@ import { NoteError } from './errors.js'
 const IGNORED_DIRS = new Set(['.git', '.laputa', '.obsidian', '.dsh', 'node_modules', 'attachments'])
 const RESERVED_ROOT_FILES = new Set(['agents.md', 'claude.md', 'gemini.md'])
 const MAX_GENERATED_SLUG = 84
+const ATTACHMENT_TYPES = new Map([
+  ['.png', 'image/png'],
+  ['.jpg', 'image/jpeg'],
+  ['.jpeg', 'image/jpeg'],
+  ['.gif', 'image/gif'],
+  ['.webp', 'image/webp'],
+  ['.avif', 'image/avif'],
+  ['.bmp', 'image/bmp'],
+  ['.svg', 'image/svg+xml'],
+])
+const BLOCKED_ATTACHMENT_DIRS = new Set(['.git', '.laputa', '.obsidian', '.dsh', 'node_modules'])
+const MAX_ATTACHMENT_BYTES = 64 * 1024 * 1024
 
 function delay(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms))
@@ -120,6 +132,32 @@ export function normalizeNotePath(input, { appendExtension = true } = {}) {
     throw new NoteError('invalid_path', '只能管理 Markdown（.md）笔记。')
   }
   return normalized
+}
+
+/** Validate a read-only image attachment path without appending `.md`. */
+export function normalizeAttachmentPath(input) {
+  if (typeof input !== 'string') throw new NoteError('invalid_path', '附件路径必须是字符串。')
+  let raw = input.trim()
+  if (!raw) throw new NoteError('invalid_path', '附件路径不能为空。')
+  if (raw.includes('\0')) throw new NoteError('invalid_path', '附件路径包含非法字符。')
+  raw = raw.replace(/\\/g, '/')
+  if (raw.startsWith('/') || /^[A-Za-z]:/.test(raw) || raw.endsWith('/')) {
+    throw new NoteError('invalid_path', '附件路径必须是知识库内的相对路径。')
+  }
+  const rawParts = raw.split('/').filter((part) => part !== '.')
+  if (rawParts.length === 0 || rawParts.some((part) => part === '..' || part === '')) {
+    throw new NoteError('invalid_path', '附件路径不能包含 ".." 或空路径段。')
+  }
+  if (rawParts.some((part) => /[<>:"|?*\u0000-\u001f]/.test(part) || /[. ]$/.test(part))) {
+    throw new NoteError('invalid_path', '附件路径包含 Windows 不允许的字符或结尾。')
+  }
+  if (rawParts.some((part) => part.startsWith('.') || BLOCKED_ATTACHMENT_DIRS.has(part.toLowerCase()))) {
+    throw new NoteError('reserved', '不能读取隐藏目录或系统目录中的附件。')
+  }
+  const rel = rawParts.join('/')
+  const contentType = ATTACHMENT_TYPES.get(path.posix.extname(rel).toLowerCase())
+  if (!contentType) throw new NoteError('unsupported_attachment', '只能读取常见图片附件。')
+  return { rel, contentType }
 }
 
 function isManagedNotePath(rel) {
@@ -260,6 +298,42 @@ export class NoteVault {
     return this._metadata(rel, content, stat, true)
   }
 
+  /**
+   * Read an image referenced by a note. Attachments are served only for
+   * display; they never enter the note list or any write path.
+   */
+  async getAttachment(relInput, { ifNoneMatch = '' } = {}) {
+    const { rel } = normalizeAttachmentPath(relInput)
+    const rootReal = await this._rootReal()
+    const abs = this._abs(rel)
+    let realPath
+    try {
+      realPath = await fs.realpath(abs)
+    } catch (error) {
+      if (error?.code === 'ENOENT' || error?.code === 'ENOTDIR') {
+        throw new NoteError('not_found', `找不到附件：${rel}`)
+      }
+      throw error
+    }
+    if (!isInside(rootReal, realPath)) throw new NoteError('invalid_path', '附件路径超出了知识库目录。')
+    const realRel = this._relativeReal(rootReal, realPath)
+    if (realRel.split('/').some((part) => part.startsWith('.') || BLOCKED_ATTACHMENT_DIRS.has(part.toLowerCase()))) {
+      throw new NoteError('reserved', '不能读取隐藏目录或系统目录中的附件。')
+    }
+    const contentType = ATTACHMENT_TYPES.get(path.posix.extname(realRel).toLowerCase())
+    if (!contentType) throw new NoteError('unsupported_attachment', '只能读取常见图片附件。')
+    const stat = await fs.stat(realPath)
+    if (!stat.isFile()) throw new NoteError('not_found', `找不到附件：${rel}`)
+    if (stat.size > MAX_ATTACHMENT_BYTES) {
+      throw new NoteError('too_large', `附件超过读取上限 ${MAX_ATTACHMENT_BYTES} 字节：${rel}`)
+    }
+    const etag = `"${stat.size.toString(16)}-${Math.floor(stat.mtimeMs).toString(16)}"`
+    const base = { path: realRel, contentType, size: stat.size, mtimeMs: stat.mtimeMs, etag }
+    if (ifNoneMatch && ifNoneMatch === etag) return { ...base, notModified: true }
+    const buffer = await fs.readFile(realPath)
+    return { ...base, buffer }
+  }
+
   async _collect(dirAbs, rootReal, out) {
     let entries
     try {
@@ -282,7 +356,11 @@ export class NoteVault {
     }
   }
 
-  async listNotes({ query = '', limit = 50 } = {}) {
+  async listNotes({ query = '', type = undefined, limit = 50 } = {}) {
+    if (type !== undefined && type !== null && typeof type !== 'string') {
+      throw new NoteError('invalid_input', 'type 必须是字符串。')
+    }
+    const typeFilter = typeof type === 'string' ? type : undefined
     const rootReal = await this._rootReal()
     const found = []
     await this._collect(rootReal, rootReal, found)
@@ -301,14 +379,40 @@ export class NoteVault {
         // A note can disappear between readdir and read; it should not break the list.
       }
     }
-    const terms = String(query ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean)
-    const matched = terms.length === 0
-      ? all
-      : all.filter((note) => terms.every((term) => note._searchText.includes(term)))
-    matched.sort((a, b) => {
+    // Type facets describe the whole vault so the filter choices and their
+    // counts stay stable while a search query changes.
+    const typeCounts = new Map()
+    for (const note of all) {
+      const key = note.type ?? ''
+      typeCounts.set(key, (typeCounts.get(key) || 0) + 1)
+    }
+    const types = [...typeCounts].map(([key, count]) => ({ type: key === '' ? null : key, count }))
+    types.sort((a, b) => {
+      if (b.count !== a.count) return b.count - a.count
+      if (a.type === null) return 1
+      if (b.type === null) return -1
+      return a.type.localeCompare(b.type, 'zh-Hans-CN', { sensitivity: 'base' })
+    })
+    const byModifiedDesc = (a, b) => {
       if (b.modifiedAt !== a.modifiedAt) return b.modifiedAt.localeCompare(a.modifiedAt)
       return a.title.localeCompare(b.title, 'zh-Hans-CN', { sensitivity: 'base' })
+    }
+    // Wikilinks must keep resolving to notes outside the current filter page.
+    const noteIndex = [...all].sort(byModifiedDesc).map(({ path: notePath, title }) => ({ path: notePath, title }))
+    const terms = String(query ?? '').trim().toLowerCase().split(/\s+/).filter(Boolean)
+    // `type` omitted: no type filter. `type: ''`: notes without a type.
+    // Any other string matches the frontmatter type exactly.
+    const matched = all.filter((note) => {
+      if (typeFilter !== undefined) {
+        if (typeFilter === '') {
+          if (note.type) return false
+        } else if (note.type !== typeFilter) {
+          return false
+        }
+      }
+      return terms.length === 0 || terms.every((term) => note._searchText.includes(term))
     })
+    matched.sort(byModifiedDesc)
     const n = Number(limit)
     const safeLimit = Number.isFinite(n) ? Math.min(1000, Math.max(1, Math.floor(n))) : 50
     return {
@@ -318,6 +422,9 @@ export class NoteVault {
       skipped,
       limit: safeLimit,
       query: String(query ?? ''),
+      type: typeFilter === undefined ? null : typeFilter,
+      types,
+      noteIndex,
       notes: matched.slice(0, safeLimit).map(({ _searchText, ...summary }) => summary),
     }
   }

@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "游戏笔记：Tolaria 风格的 Markdown 笔记增删改，以及自动 GitHub 同步。",
+  "description": "游戏笔记：Tolaria 风格的 Markdown 富文本阅读、源码编辑，以及自动 GitHub 同步。",
   "repository": {
     "type": "git",
     "url": "https://github.com/linezuhaichao-debug/GameNote.git"
@@ -28,6 +28,8 @@
     "README.md"
   ],
   "scripts": {
+    "build": "node scripts/build-client.mjs",
+    "build:client": "node scripts/build-client.mjs",
     "test": "node --test test/*.test.js"
   },
   "dsh": {
@@ -41,5 +43,11 @@
         "@deepseek-ai/dsh-client-ui-conversation"
       ]
     }
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "highlight.js": "^11.13.0",
+    "markdown-it": "^15.2.1",
+    "markdown-it-mark": "^4.0.0"
   }
 }

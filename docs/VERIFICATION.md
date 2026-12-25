@@ -59,3 +59,78 @@
 - 改名热重载时发现旧 HTTP 路由 `/api/tolaria-notes` 仍在进程路由表中。已把网页接口迁到 `/api/game-notes`，并在 `index.js` 中把路由、工具和引擎清理注册为 `ctx.effect`（Cordis 管理的生命周期效果），避免下次重载在异步引擎清理期间再次看到旧路由。重新启用后 `application:"applied"`，`sidebar.footer.action` 的入口仍为 active，模型侧 guidance 已显示「游戏笔记」。
 - 改名后 `node --test test/*.test.js`：15 / 15 通过。真实知识库仍为 `0 0`、HEAD `277064f`、远端一致。
 - 当前正在运行的 DSH 进程仍建议重启一次，以清掉改名热重载期间留下的旧进程内路由/实例状态；重启后会以干净的 `/api/game-notes` 路由加载新代码。
+
+## 富文本阅读模式（2026-12-25）
+
+- 新增默认的 Tolaria 风格富文本阅读视图（除任务复选框外只读）与「阅读 / 源码」分段开关；源码模式保留原有 textarea、自动保存和全部并发保护。快捷键 `Ctrl+\`（与 Tolaria 的 raw mode 一致）在两种模式间切换，偏好保存在 `localStorage` 的 `dsh.tolaria-notes.viewMode`。
+- 阅读视图支持：标题、段落、粗体/斜体/删除线/高亮、行内代码、有序/无序/任务列表、表格、引用、Obsidian callout（`> [!NOTE]` 等）、带语言标签与 highlight.js 语法高亮的代码块（复制按钮）、图片（灯箱预览）、`[[wikilink]]`（按标题/文件名/路径跳转）、折叠的 frontmatter 属性卡片。正文首个 H1 与标题栏重复时只在正文中隐藏；原始 HTML 转义显示（`html:false`），不执行笔记内脚本。
+- 任务复选框在阅读视图可直接勾选，只切换源 Markdown 对应行的 `[ ]` / `[x]`，随后走原有 800 ms 自动保存、草稿备份和自动同步；其余文字编辑仍在源码模式完成。
+- 新增 `GET /api/game-notes/attachment?path=…` 只读图片接口（owner 认证，不要求自定义请求头），按扩展名限制为常见图片，拒绝路径穿越、绝对路径、隐藏/系统目录与库外符号链接，单文件上限 64 MB；支持 ETag/304，SVG 加 CSP sandbox 响应头。
+- 网页端改为由 `src/client/entry.js` + `src/client/rich.js` 经 esbuild 构建 `client.js`（`npm run build:client`）；`package-lock.json` 锁定构建依赖。已重新构建并通过 DSH 插件管理器停用/启用 `include:tolaria-notes`（`application:"applied"`），Host 工具重新可用，Client `main` 的 `tolaria-notes` slot 为 active。
+
+### 验证结果
+
+- `node --test test/*.test.js`：**23 / 23 通过**（该阶段记录；加入类型筛选后的最新一轮为 **25 / 25**，见文末）。新增 `test/rich-markdown.test.js`（7 项：富文本渲染、XSS/协议转义、图片路径与越界拒绝、wikilink 解析、frontmatter 属性解析、任务行切换与 CRLF）以及附件 HTTP 测试（owner 限制、路径穿越、类型、ETag/304）。
+- 当时三个真实 Client 回归脚本均通过（加入类型筛选后新增第四个脚本，最新结果见文末）：
+  - `client-smoke.mjs`：`CLIENT_SMOKE_OK`（默认阅读视图 → 源码切换 → `Ctrl+\` 两次切回源码，之后全部原有自动保存/同步/新建/删除/并发/草稿恢复流程继续通过）。
+  - `client-dom-focus.mjs`：`CLIENT_DOM_FOCUS_OK`（弹窗焦点与 `inert` 无回归）。
+  - `client-rich-dom.mjs`：`CLIENT_RICH_DOM_OK`（真实 `client.js` + ReactDOM + jsdom + 实际 Host HTTP/`NotesEngine`：属性卡片、标题、callout、图片、任务列表、wikilink 跳转与 `#heading` 定位、勾选任务/引用内任务后自动保存、勾选后焦点回到同一 `data-tn-task-line`、任务文本 aria-label、代码复制与语言 aria-label、图片点击/Enter 灯箱与 `Esc` 回焦、阅读/源码切换保留缓冲区、偏好、滚动与 textarea 选区）。
+- 真实知识库全量只读巡检：98 篇笔记全部渲染成功（0 异常）；370 张图片全部解析到存在的 `attachments/` 文件，25 个正文 `[[wikilink]]` 全部解析到笔记；另有 16 个任务复选框、48 个代码块、87 个表格。最大笔记（约 214 KB）渲染约 17 ms（预热后约 6 ms）。巡检未写入知识库。
+- 巡检后真实知识库：`main...origin/main`、`HEAD d4de384`、ahead/behind `0 0`、`git status --short` 为空；本次改动没有触碰真实笔记或提交。
+
+**验证边界**：本机 CUA 对 DSH 窗口的 `getScreenshot` 再次持续返回 `WINDOW_CHANGED`（窗口实际尺寸从 1282×821 变为 1920×1040），因此未能取得真实 DSH 窗口截图，也未做亮/暗主题的像素级对比。运行时行为证据来自上述真实 Client 模块 + ReactDOM/jsdom + 实际 Host HTTP 的交互测试、真实笔记全量渲染巡检、DSH 插件管理器重新启用结果和 live slot 检查。
+
+### UX 审查与修复
+
+- 按 DSH 插件验证要求另起只读 UX 审查子代理，审查 `src/client/entry.js`、`src/client/rich.js`、README 与验证证据。最终结论：**无必须修**；主流程、数据写回、安全、可访问性核心项通过，剩余为低优先级建议。
+- 审查过程中发现并已修复：
+  1. 引用块/callout 里的任务复选框点击无效；`toggleTaskAtLine` 现在支持 `> - [ ]`、列表标记与任务标记分两行（`-\n  [ ] a`、`1.\n   [ ] a`、`> -\n>   [ ] a`），并逐行保留原 EOL（混合换行只改目标 marker）。真实库当前无 callout 任务，但测试已覆盖。
+  2. React 19 在父组件每次渲染时都会重设 `dangerouslySetInnerHTML`，即使字符串相同；状态轮询/自动保存会替换正文 DOM，导致任务复选框焦点丢失。已把正文抽成 `React.memo` 的 `RichArticle`，只在 `html` 或稳定回调变化时重渲染；任务勾选后由 `useLayoutEffect` 按 `data-tn-task-line` 恢复焦点。`client-rich-dom.mjs` 的焦点断言连续通过。
+  3. 任务复选框 `aria-label` 改为任务文本；`.tn-editor-status` 加 `role="status"` 与 `aria-live="polite"`。
+  4. 图片有 `role="button"`、`tabindex="0"`、`aria-label`，支持 Enter/Space 打开灯箱，关闭后焦点回到触发的图片；链接内的图片不加嵌套交互属性。
+  5. 文案改为「阅读模式 · 任务可勾选」，提示明确任务会保存并同步，避免“只读”与可勾选写盘矛盾。
+  6. 源码↔阅读往返保留 textarea 的选区/光标；`[[note#heading]]` 现在打开后滚动并短暂高亮对应标题；混合普通/任务列表时普通条目保留 bullet。
+  7. 补充低优先级优化：已有笔记切换时在 meta 行显示 spinner/读取中；代码复制按钮 aria-label 带语言（如“复制 js 代码”），复制失败有短暂“复制失败”反馈。
+- 未处理的低优先级建议：协议相对链接与相对 `.md` 链接仍可能当前窗口导航（真实库当前链接均为绝对 https）；灯箱遮罩/阴影含局部黑色混合，未找到对应 DSH token；嵌套 frontmatter/块标量属性只显示支持的简单字段，无“部分属性未展示”提示。
+
+## 左侧列表按 type 筛选（2026-12-25）
+
+### 实现
+
+- 网页端：搜索框下方新增「类型」下拉。最终实现为自绘的可访问 combobox（`button[role=combobox]` + `role=listbox`/`role=option`、`aria-expanded`/`aria-controls`/`aria-activedescendant`，键盘支持 Enter/Space/Arrow/Home/End/Escape/Tab，点外关闭）；选项为「全部类型 (N)」+ 服务端返回的各 frontmatter `type` 篇数（按篇数降序，并列按名称，无 type 归入「未分类」），选中项带对勾，当前值显示在触发按钮上。有筛选时触发按钮高亮（`data-active`），列表头显示「匹配 X / Y 篇」；类型与搜索关键词按 AND 叠加。第一版曾用原生 `<select>`，因系统弹层配色问题（见文末）改为自绘。
+- 筛选只收窄左侧列表，不关闭当前打开/编辑的笔记；若选中的类型已无笔记，下拉保留该选项并显示 `(0)`。无匹配时显示说明与「清除搜索和筛选」按钮。新建笔记会清除命名类型筛选（保留「未分类」），让新笔记立即可见。
+- 服务端：`NoteVault.listNotes({ query, type, limit })` 支持 `type`（`undefined`=全部，`''`=无 type，其他字符串=精确匹配）；`/api/game-notes/notes` 透传 `type` 查询参数（省略=全部，存在但为空=未分类）；响应新增 `types: [{ type, count }]`（全库类型计数，不随搜索变化）和 `noteIndex: [{ path, title }]`（全库 wikilink 索引，不受筛选、搜索与 `limit` 影响）。`NotesEngine` 与 `tolaria_list` 增加可选 `type` 参数。
+- 客户端改用 `noteIndex` 构建 wikilink resolver（旧 Host 没有该字段时回退到 `notes`）。这修复了筛选后跨 type 的 `[[wikilink]]` 被误判为缺失的问题；列表自动选择仍只使用筛选后的 `notes`。
+- 窄屏（≤620px）侧栏高度调整为 `height:48%` / `min-height:330px` / `max-height:460px`，且该断点继续隐藏摘要（不再重新显示），为新增筛选行和滚动列表留出高度；原先 `height:34%` / `max-height:250px` 在加入筛选行后列表几乎不可见。
+- 新增真实 DOM 回归脚本 `scripts/client-type-filter-dom.mjs`；README、scripts/README 与 locale 描述同步更新。
+
+### 验证结果
+
+- `npm run build:client` 重建 `client.js`（最新为 750 KiB）。
+- `node --test test/*.test.js`：**25 / 25 通过**。新增 `listNotes` 的 type 筛选、types facets、noteIndex 单测，HTTP `?type=` / `?type` 与鉴权回归，以及 `tolaria_list({ type })` 用例。
+- 四个真实 `client.js` DOM 回归脚本全部通过：
+  - `client-type-filter-dom.mjs`：`CLIENT_TYPE_FILTER_DOM_OK`（自绘下拉 DOM/CSS token、无原生 `select`、展开/Escape/点外关闭、ArrowDown/Enter 键盘选择、活动项 `scrollIntoView({block:'nearest'})`、选项与篇数、筛选请求、搜索 AND 类型、当前打开笔记保留、筛选下跨类型 wikilink 仍可打开、空态「清除搜索和筛选」、新建笔记重置命名类型筛选并显示新笔记）。
+  - `client-smoke.mjs`：`CLIENT_SMOKE_OK`。
+  - `client-dom-focus.mjs`：`CLIENT_DOM_FOCUS_OK`。
+  - `client-rich-dom.mjs`：`CLIENT_RICH_DOM_OK`。
+- 通过 `plugin_manager set_plugin include:tolaria-notes` 停用再启用（`application:"applied"`）加载新 `client.js` 与 Host 工具；真实只读 `tolaria_list({ type: "运营分析", limit: 2 })` 返回共 98 篇、匹配 16 篇。
+- 运行中的 DSH 窗口（CUA 可访问性树，验证后已还原）：第一版原生下拉已在运行界面验证类型选项、篇数、运营分析 16 / 98、搜索「留存」+ 类型「运营分析」8 / 98 与恢复。最终自绘 combobox 在运行界面验证：`ComboBox` 名称「类型 全部类型 (98)」、值「全部类型 (98)」、`automationId=tn-type-filter`；展开后为 10 个 `ListItem`（`tn-type-option-0…9`，全部类型 (98)、运营分析 (16)、设计理论 (15)、数值设计 (15)、技术笔记 (11)、游戏拆解 (11)、系统策划 (10)、AI相关 (10)、Type (9)、未分类 (1)）；Invoke「运营分析 (16)」后 `ComboBox` 值为「运营分析 (16)」、「匹配 16 / 98 篇」、列表 16 篇；恢复「全部类型 (98)」后「共 98 篇」并返回对话。
+- 截图：CUA `getScreenshot` 仍返回 `WINDOW_CHANGED`，故未做真实窗口像素级或亮暗主题对比；视觉证据限于可访问性树、主题 token/CSS 审查与 DOM 回归。真实知识库未写入，未提交。
+
+### UX 审查与修复
+
+- 按 DSH 插件验证要求另起只读 UX 审查子代理，审查 `src/client/entry.js`、`src/note-vault.js`、`README.md` 与本文件。结论：主流程、状态/竞态、服务端筛选与 facets、`noteIndex` 修复、主题 token 与当时原生选择器的可访问性通过；提出 2 项必须修（后续因系统 hover 配色问题改为自绘 combobox，见下）。
+- 已修：
+  1. 窄屏（≤620px）加入筛选行后列表区域过小。侧栏改为 `height:48%; min-height:330px; max-height:460px`，并移除该断点重新显示摘要的规则，让 ≤650px 的摘要隐藏继续生效，为筛选行和至少约两条紧凑条目留出高度。
+  2. 验证文档与脚本清单的旧计数不一致。已在本文件旧段落标注阶段记录并补充本节 25/25 与第四个脚本；README 的测试覆盖也补上类型筛选、types 计数与 `noteIndex`。
+- 采纳建议：列表头计数增加 `role="status"` / `aria-live="polite"`，筛选或搜索改变结果数量时可被读屏播报。
+- 未采纳（现有或低优先级）：列表固定 `limit=500` 的截断提示与分页（此前已存在，当前 98 篇不受影响）；“未分类”与真实同名 `type` 冲突的理论情形（真实库不存在，未增加额外措辞分支）。
+- 验证边界：窄屏结论基于 CSS 盒模型计算与 DOM 回归，未在真实窄窗中做像素级测量；窗口截图仍受 `WINDOW_CHANGED` 限制。
+
+### 深色主题下拉配色修复：最终改为自绘可访问下拉（2026-12-25）
+
+- 反馈与定位：第一版使用原生 `<select>`。收起时选择框用 DSH token 正常；展开后 Windows 原生弹层的选项底色不跟主题，出现白底浅字（用户截图 1）。给 `option` 设置 DSH token 底色/文字色并在 `body[data-ds-dark-theme]` 下设置 `color-scheme: dark` 后，静态选项可读；但用户再次截图显示，鼠标滑过时 hover/选中行仍由系统绘制成白色/浅蓝高亮（用户截图 2），无法用 CSS 稳定覆盖。
+- 最终修复：移除原生 `<select>`，改为 `TypeFilterControl` 自绘下拉：触发按钮 `button[role=combobox]`，菜单 `div[role=listbox]`，选项 `button[role=option]`；使用 `aria-expanded`、`aria-controls`、`aria-activedescendant`、`aria-labelledby`（类型 + 当前值）。键盘支持 ArrowUp/Down/Home/End/Enter/Space/Escape/Tab，点击外部或焦点离开关闭；活动项通过 `scrollIntoView({ block: 'nearest' })` 滚入菜单可视区；菜单打开时若后台刷新导致类型顺序变化，激活位置会重置到当前选中项，避免 Enter 误选；触发按钮与选项带完整 `title`。hover/键盘激活行与选中项全部由 `--dsw-alias-interactive-bg-hover`、`--dsw-alias-bg-overlay`、`--dsw-alias-label-primary`、`--dsw-alias-brand-primary` 等 DSH token 控制，不再有原生系统高亮。
+- 验证：`npm run build:client`（750 KiB）；`node --test test/*.test.js` 25 / 25；四个真实 Client DOM 回归全部通过；`client-type-filter-dom.mjs` 已改为验证自绘下拉（DOM 中不存在原生 `select`、菜单与选项 token 样式、展开/关闭、Escape、点外关闭、ArrowDown/Enter 键盘选择、活动项滚动断言、点击选项、空态、新建笔记等）。
+- 运行中的 DSH 窗口验证：`ComboBox` 名称「类型 全部类型 (98)」、`automationId=tn-type-filter`；展开后出现 10 个 `ListItem`（`tn-type-option-0…9`），Invoke「运营分析 (16)」后 `ComboBox` 值「运营分析 (16)」、「匹配 16 / 98 篇」、列表 16 篇；恢复「全部类型 (98)」后「共 98 篇」并返回对话。
+- 验证边界：CUA `getScreenshot` 仍返回 `WINDOW_CHANGED`，无法截取修复后的真实下拉；用户的第二张截图确认了系统 hover 白色高亮问题，最终自绘方案从 DOM/CSS token 与键盘回归上验证，建议用户展开下拉实际确认视觉。真实知识库未写入。

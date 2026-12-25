@@ -36,12 +36,16 @@ export class NotesEngine {
     await this.sync.dispose()
   }
 
-  listNotes({ query = '', limit = 50 } = {}) {
-    return this.vault.listNotes({ query, limit })
+  listNotes({ query = '', type = undefined, limit = 50 } = {}) {
+    return this.vault.listNotes({ query, type, limit })
   }
 
   getNote(path) {
     return this.vault.getNote(path)
+  }
+
+  getAttachment(path, options) {
+    return this.vault.getAttachment(path, options)
   }
 
   createNote(input) {

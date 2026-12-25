@@ -79,13 +79,17 @@ export function createTolariaHttpHandler(engine, { logger = undefined } = {}) {
         sendJson(res, 403, { ok: false, error: { code: 'forbidden', message: '只允许已登录的本机 owner 操作笔记。' } })
         return
       }
-      if (req.headers?.[HTTP_HEADER] !== '1') {
-        sendJson(res, 403, { ok: false, error: { code: 'forbidden', message: '缺少本插件请求标记。' } })
-        return
-      }
       const url = new URL(req.url || '/', 'http://tolaria-notes.invalid')
       const suffix = url.pathname.startsWith(HTTP_PREFIX) ? url.pathname.slice(HTTP_PREFIX.length) : ''
       const method = String(req.method || 'GET').toUpperCase()
+      // Images are loaded by plain <img> tags, which cannot add the custom
+      // header. This one read-only route still requires the owner principal
+      // above; every mutating or JSON route keeps the CSRF-style header check.
+      const isAttachmentRead = method === 'GET' && suffix === '/attachment'
+      if (req.headers?.[HTTP_HEADER] !== '1' && !isAttachmentRead) {
+        sendJson(res, 403, { ok: false, error: { code: 'forbidden', message: '缺少本插件请求标记。' } })
+        return
+      }
 
       if (method === 'GET' && suffix === '/status') {
         sendJson(res, 200, { ok: true, status: engine.status() })
@@ -95,7 +99,9 @@ export function createTolariaHttpHandler(engine, { logger = undefined } = {}) {
         const limitRaw = url.searchParams.get('limit')
         const limit = limitRaw === null ? 500 : Number(limitRaw)
         if (!Number.isFinite(limit)) throw new NoteError('invalid_input', 'limit 必须是数字。', undefined, 400)
-        const list = await engine.listNotes({ query: url.searchParams.get('query') || '', limit })
+        // A present-but-empty `type` selects notes with no frontmatter type.
+        const type = url.searchParams.has('type') ? url.searchParams.get('type') : undefined
+        const list = await engine.listNotes({ query: url.searchParams.get('query') || '', type, limit })
         sendJson(res, 200, { ok: true, ...list })
         return
       }
@@ -104,6 +110,29 @@ export function createTolariaHttpHandler(engine, { logger = undefined } = {}) {
         if (!notePath) throw new NoteError('invalid_input', 'path 必填。', undefined, 400)
         const note = await engine.getNote(notePath)
         sendJson(res, 200, { ok: true, note })
+        return
+      }
+      if (isAttachmentRead) {
+        const attachmentPath = url.searchParams.get('path')
+        if (!attachmentPath) throw new NoteError('invalid_input', 'path 必填。', undefined, 400)
+        const attachment = await engine.getAttachment(attachmentPath, {
+          ifNoneMatch: req.headers?.['if-none-match'] || '',
+        })
+        res.setHeader('etag', attachment.etag)
+        res.setHeader('cache-control', 'private, no-cache')
+        res.setHeader('x-content-type-options', 'nosniff')
+        if (attachment.contentType === 'image/svg+xml') {
+          res.setHeader('content-security-policy', "default-src 'none'; style-src 'unsafe-inline'; sandbox")
+        }
+        if (attachment.notModified) {
+          res.statusCode = 304
+          res.end()
+          return
+        }
+        res.statusCode = 200
+        res.setHeader('content-type', attachment.contentType)
+        res.setHeader('content-length', String(attachment.size))
+        res.end(attachment.buffer)
         return
       }
 

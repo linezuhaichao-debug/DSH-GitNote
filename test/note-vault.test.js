@@ -99,6 +99,55 @@ test('create, list, search, read, update and delete a note', async (t) => {
   await fs.access(root)
 })
 
+test('listNotes filters by frontmatter type and returns stable type facets', async (t) => {
+  const { vault } = await tempVault(t)
+  await vault.createNote({ path: 'design-a.md', content: '---\ntype: 设计理论\n---\n\n# 设计 A\n\n苹果\n' })
+  await vault.createNote({ path: 'design-b.md', content: '---\ntype: 设计理论\n---\n\n# 设计 B\n\n香蕉\n' })
+  await vault.createNote({ path: 'tech.md', content: '---\ntype: 技术笔记\n---\n\n# 技术笔记\n\n苹果\n' })
+  await vault.createNote({ path: 'untyped.md', content: '# 无类型\n\n苹果\n' })
+
+  const all = await vault.listNotes()
+  assert.equal(all.total, 4)
+  assert.equal(all.matched, 4)
+  assert.equal(all.type, null)
+  assert.deepEqual(all.types, [
+    { type: '设计理论', count: 2 },
+    { type: '技术笔记', count: 1 },
+    { type: null, count: 1 },
+  ])
+  assert.deepEqual(all.noteIndex.map((note) => note.path).sort(), ['design-a.md', 'design-b.md', 'tech.md', 'untyped.md'])
+  assert.deepEqual(Object.keys(all.noteIndex[0]).sort(), ['path', 'title'])
+
+  const design = await vault.listNotes({ type: '设计理论' })
+  assert.equal(design.total, 4)
+  assert.equal(design.matched, 2)
+  assert.equal(design.type, '设计理论')
+  assert.deepEqual(design.notes.map((note) => note.title).sort(), ['设计 A', '设计 B'])
+  assert.deepEqual(design.types, all.types)
+  assert.deepEqual(design.noteIndex, all.noteIndex)
+
+  const designApple = await vault.listNotes({ type: '设计理论', query: '苹果' })
+  assert.equal(designApple.matched, 1)
+  assert.equal(designApple.notes[0].title, '设计 A')
+  assert.equal(designApple.noteIndex.length, 4)
+
+  const untyped = await vault.listNotes({ type: '' })
+  assert.equal(untyped.type, '')
+  assert.equal(untyped.matched, 1)
+  assert.equal(untyped.notes[0].title, '无类型')
+
+  const missingType = await vault.listNotes({ type: '不存在' })
+  assert.equal(missingType.matched, 0)
+  assert.equal(missingType.total, 4)
+  assert.equal(missingType.notes.length, 0)
+  assert.equal(missingType.types.length, 3)
+
+  const page = await vault.listNotes({ type: '设计理论', limit: 1 })
+  assert.equal(page.matched, 2)
+  assert.equal(page.notes.length, 1)
+  await assert.rejects(vault.listNotes({ type: 123 }), (error) => error.code === 'invalid_input')
+})
+
 test('generated names avoid collisions and respect Tolaria/Windows conventions', async (t) => {
   const { vault } = await tempVault(t)
   const a = await vault.createNote({ content: '# Same title\n\nA\n' })

@@ -74,11 +74,12 @@ export function registerTools(ctx, engine) {
 
   disposers.push(ctx.tools.register({
     name: 'tolaria_list',
-    description: '列出或搜索用户的游戏笔记库（只含 Markdown 笔记）。返回 path、标题、摘要、修改时间和 revision。整理文章前先用它查重、找相关笔记。',
+    description: '列出或搜索用户的游戏笔记库（只含 Markdown 笔记），可按 frontmatter 的 type 筛选。返回 path、标题、摘要、修改时间和 revision。整理文章前先用它查重、找相关笔记。',
     parameters: {
       type: 'object',
       properties: {
         query: { type: 'string', description: '可选。空格分隔的多个词需同时出现在标题、正文或路径中；不区分大小写。' },
+        type: { type: 'string', description: '可选。按 frontmatter 的 type 精确筛选；传空字符串筛选没有 type 的笔记。' },
         limit: { type: 'integer', minimum: 1, maximum: 200, description: '最多返回多少条，默认 40。' },
       },
       additionalProperties: false,
@@ -102,9 +103,10 @@ export function registerTools(ctx, engine) {
       assertObject(args)
       const query = args.query ?? ''
       if (typeof query !== 'string') throw new Error('query 必须是字符串。')
+      if (args.type !== undefined && typeof args.type !== 'string') throw new Error('type 必须是字符串。')
       const limit = args.limit ?? 40
       if (!Number.isInteger(limit) || limit < 1 || limit > 200) throw new Error('limit 必须是 1–200 的整数。')
-      return engine.listNotes({ query, limit })
+      return engine.listNotes({ query, type: args.type, limit })
     },
   }))
 

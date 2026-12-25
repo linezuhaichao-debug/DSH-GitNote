@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "游戏笔记",
+    "description": "在 DSH 中复刻 Tolaria 的核心笔记流程：点击侧栏底部「游戏笔记」可搜索、新建、编辑和删除 Markdown 笔记，保存后自动提交、拉取并推送到 GitHub；Agent 用 tolaria_* 工具整理文章并保存。仅保留笔记增删改与自动同步，不含关系图、表格、模板或 Tolaria 的 AI 面板。Git 冲突会安全停下，不覆盖任何一侧。"
+  }
+}

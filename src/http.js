@@ -1,0 +1,168 @@
+import { NoteError, errorPayload } from './errors.js'
+
+export const HTTP_PREFIX = '/api/game-notes'
+export const HTTP_HEADER = 'x-dsh-tolaria-notes'
+const MAX_BODY_BYTES = 8 * 1024 * 1024
+
+function sendJson(res, status, payload) {
+  if (res.headersSent) {
+    try {
+      res.end()
+    } catch {
+      // ignore
+    }
+    return
+  }
+  const body = Buffer.from(JSON.stringify(payload), 'utf8')
+  res.statusCode = status
+  res.setHeader('content-type', 'application/json; charset=utf-8')
+  res.setHeader('cache-control', 'no-store')
+  res.setHeader('x-content-type-options', 'nosniff')
+  res.setHeader('content-length', String(body.byteLength))
+  res.end(body)
+}
+
+function sendError(res, error, engine) {
+  const status = engine?.status?.()
+  sendJson(res, error?.httpStatus || 500, {
+    ok: false,
+    error: errorPayload(error, status),
+    ...(status ? { status } : {}),
+  })
+}
+
+async function readJson(req) {
+  const contentType = String(req.headers?.['content-type'] || '').split(';', 1)[0].trim().toLowerCase()
+  if (contentType !== 'application/json') {
+    throw new NoteError('invalid_input', 'content-type 必须是 application/json。', undefined, 415)
+  }
+  const declared = Number(req.headers?.['content-length'] || 0)
+  if (declared > MAX_BODY_BYTES) throw new NoteError('too_large', '请求体过大。', undefined, 413)
+  const chunks = []
+  let size = 0
+  try {
+    for await (const chunk of req) {
+      const buffer = Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk)
+      size += buffer.byteLength
+      if (size > MAX_BODY_BYTES) throw new NoteError('too_large', '请求体过大。', undefined, 413)
+      chunks.push(buffer)
+    }
+  } catch (error) {
+    if (error instanceof NoteError) throw error
+    throw new NoteError('invalid_input', '请求体读取失败。', undefined, 400)
+  }
+  if (size === 0) return {}
+  try {
+    const parsed = JSON.parse(Buffer.concat(chunks).toString('utf8'))
+    if (parsed === null || typeof parsed !== 'object' || Array.isArray(parsed)) {
+      throw new NoteError('invalid_input', '请求体必须是 JSON 对象。', undefined, 400)
+    }
+    return parsed
+  } catch (error) {
+    if (error instanceof NoteError) throw error
+    throw new NoteError('invalid_input', '请求体不是合法的 JSON。', undefined, 400)
+  }
+}
+
+function requireString(body, key) {
+  if (typeof body[key] !== 'string' || body[key].length === 0) {
+    throw new NoteError('invalid_input', `${key} 必须是非空字符串。`, undefined, 400)
+  }
+  return body[key]
+}
+
+/** The Node-style handler used by DSH's authenticated Web server. */
+export function createTolariaHttpHandler(engine, { logger = undefined } = {}) {
+  return async function handleTolariaRequest(req, res, peer) {
+    try {
+      if (peer?.principal?.kind !== 'owner') {
+        sendJson(res, 403, { ok: false, error: { code: 'forbidden', message: '只允许已登录的本机 owner 操作笔记。' } })
+        return
+      }
+      if (req.headers?.[HTTP_HEADER] !== '1') {
+        sendJson(res, 403, { ok: false, error: { code: 'forbidden', message: '缺少本插件请求标记。' } })
+        return
+      }
+      const url = new URL(req.url || '/', 'http://tolaria-notes.invalid')
+      const suffix = url.pathname.startsWith(HTTP_PREFIX) ? url.pathname.slice(HTTP_PREFIX.length) : ''
+      const method = String(req.method || 'GET').toUpperCase()
+
+      if (method === 'GET' && suffix === '/status') {
+        sendJson(res, 200, { ok: true, status: engine.status() })
+        return
+      }
+      if (method === 'GET' && suffix === '/notes') {
+        const limitRaw = url.searchParams.get('limit')
+        const limit = limitRaw === null ? 500 : Number(limitRaw)
+        if (!Number.isFinite(limit)) throw new NoteError('invalid_input', 'limit 必须是数字。', undefined, 400)
+        const list = await engine.listNotes({ query: url.searchParams.get('query') || '', limit })
+        sendJson(res, 200, { ok: true, ...list })
+        return
+      }
+      if (method === 'GET' && suffix === '/note') {
+        const notePath = url.searchParams.get('path')
+        if (!notePath) throw new NoteError('invalid_input', 'path 必填。', undefined, 400)
+        const note = await engine.getNote(notePath)
+        sendJson(res, 200, { ok: true, note })
+        return
+      }
+
+      if (method === 'POST' && suffix === '/sync') {
+        await readJson(req)
+        const status = await engine.syncNow()
+        sendJson(res, 200, { ok: true, status })
+        return
+      }
+      if (method === 'POST' && suffix === '/create') {
+        const body = await readJson(req)
+        const content = typeof body.content === 'string' ? body.content : ''
+        if (typeof body.content !== 'string') throw new NoteError('invalid_input', 'content 必须是字符串。', undefined, 400)
+        if (body.path !== undefined && body.path !== null && typeof body.path !== 'string') {
+          throw new NoteError('invalid_input', 'path 必须是字符串。', undefined, 400)
+        }
+        const note = await engine.createNote({ content, path: body.path ?? undefined })
+        sendJson(res, 200, { ok: true, note, status: engine.status() })
+        return
+      }
+      if (method === 'POST' && suffix === '/update') {
+        const body = await readJson(req)
+        if (typeof body.content !== 'string') throw new NoteError('invalid_input', 'content 必须是字符串。', undefined, 400)
+        const note = await engine.updateNote({
+          path: requireString(body, 'path'),
+          content: body.content,
+          expectedRevision: requireString(body, 'expectedRevision'),
+        })
+        sendJson(res, 200, { ok: true, note, changed: note.changed, status: engine.status() })
+        return
+      }
+      if (method === 'POST' && suffix === '/delete') {
+        const body = await readJson(req)
+        const deletion = await engine.deleteNote({
+          path: requireString(body, 'path'),
+          expectedRevision: requireString(body, 'expectedRevision'),
+        })
+        sendJson(res, 200, { ok: true, deletion, status: engine.status() })
+        return
+      }
+
+      if (method === 'GET' || method === 'POST') {
+        sendJson(res, 404, { ok: false, error: { code: 'not_found', message: '未知的游戏笔记接口。' } })
+        return
+      }
+      res.setHeader('allow', 'GET, POST')
+      sendJson(res, 405, { ok: false, error: { code: 'method_not_allowed', message: '不支持的 HTTP 方法。' } })
+    } catch (error) {
+      logger?.warn?.(`[tolaria-notes] HTTP 请求失败：${error?.message || error}`)
+      sendError(res, error, engine)
+    }
+  }
+}
+
+export function registerTolariaRoutes(ctx, engine, { logger = undefined } = {}) {
+  return ctx.webServer.register({
+    kind: 'prefix',
+    path: HTTP_PREFIX,
+    auth: 'required',
+    handler: createTolariaHttpHandler(engine, { logger }),
+  })
+}

@@ -1,0 +1,12 @@
+- insert:
+    - id: tolaria-notes
+      name: '@local/dsh-tolaria-notes'
+      config:
+        vaultPath: 'E:\祖海潮的知识库'
+        autoSync: true
+        syncDebounceMs: 2500
+        pullIntervalMs: 300000
+        syncOnStart: true
+        watchVault: true
+        remoteName: origin
+        gitBinary: git

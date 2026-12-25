@@ -1,0 +1,45 @@
+{
+  "name": "@local/dsh-tolaria-notes",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "游戏笔记：Tolaria 风格的 Markdown 笔记增删改，以及自动 GitHub 同步。",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/linezuhaichao-debug/GameNote.git"
+  },
+  "engines": {
+    "dsh": "^0.3.0-rc.5"
+  },
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg"
+  },
+  "files": [
+    "index.js",
+    "src",
+    "client.js",
+    "cordis.patch.yml",
+    "locale/*.json",
+    "docs",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true,
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation"
+      ]
+    }
+  }
+}

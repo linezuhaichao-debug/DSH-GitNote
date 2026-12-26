@@ -11,13 +11,13 @@ const { useState, useEffect, useLayoutEffect, useMemo, useRef, useCallback, useR
 
 function createPlugin() {
 
-    const NS = 'tolariaNotes'
+    const NS = 'gitnoteNotes'
     const API_PREFIX = '/api/game-notes'
-    const API_HEADER = 'X-DSH-Tolaria-Notes'
-    const MAIN_KEY = 'tolaria-notes'
-    const LAST_NOTE_KEY = 'dsh.tolaria-notes.last'
-    const DRAFT_KEY = 'dsh.tolaria-notes.draft'
-    const VIEW_MODE_KEY = 'dsh.tolaria-notes.viewMode'
+    const API_HEADER = 'X-DSH-GitNote-Notes'
+    const MAIN_KEY = 'gitnote-notes'
+    const LAST_NOTE_KEY = 'dsh.gitnote-notes.last'
+    const DRAFT_KEY = 'dsh.gitnote-notes.draft'
+    const VIEW_MODE_KEY = 'dsh.gitnote-notes.viewMode'
     const AUTOSAVE_MS = 800
     const SYNC_INFO_AUTO_HIDE_MS = 5000
     const ATTACHMENT_BASE = API_PREFIX + '/attachment'

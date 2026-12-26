@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": false,
   "type": "module",
-  "description": "云端笔记：DeepSeek Harness 的本地 Markdown 笔记工作台，支持 Tolaria 风格富文本阅读、源码编辑与自动 Git/GitHub 同步。",
+  "description": "云端笔记：DeepSeek Harness 的本地 Markdown 笔记工作台，支持 GitNote 风格富文本阅读、源码编辑与自动 Git/GitHub 同步。",
   "license": "MIT",
   "author": "linezuhaichao-debug",
   "homepage": "https://github.com/linezuhaichao-debug/DSH-GitNote#readme",
@@ -20,7 +20,7 @@
     "deepseek-harness",
     "notes",
     "markdown",
-    "tolaria",
+    "gitnote",
     "git",
     "github-sync"
   ],

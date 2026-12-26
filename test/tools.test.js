@@ -8,7 +8,7 @@ import { NotesEngine } from '../src/engine.js'
 import { registerTools } from '../src/tools.js'
 
 test('registers the six agent tools and drives the shared note operations', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-tools-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-tools-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const engine = new NotesEngine(resolveConfig({ vaultPath: root, autoSync: false, watchVault: false, syncOnStart: false }))
   t.after(() => engine.dispose())
@@ -24,21 +24,21 @@ test('registers the six agent tools and drives the shared note operations', asyn
   }
   const disposers = registerTools(ctx, engine)
   assert.deepEqual([...definitions.keys()].sort(), [
-    'tolaria_create', 'tolaria_delete', 'tolaria_list', 'tolaria_read', 'tolaria_sync', 'tolaria_update',
+    'gitnote_create', 'gitnote_delete', 'gitnote_list', 'gitnote_read', 'gitnote_sync', 'gitnote_update',
   ])
-  for (const name of ['tolaria_list', 'tolaria_read', 'tolaria_create', 'tolaria_update', 'tolaria_delete', 'tolaria_sync']) {
+  for (const name of ['gitnote_list', 'gitnote_read', 'gitnote_create', 'gitnote_update', 'gitnote_delete', 'gitnote_sync']) {
     const definition = definitions.get(name)
     assert.equal(typeof definition.execute, 'function')
     assert.equal(typeof definition.output.render, 'function')
     assert.equal(definition.parameters.type, 'object')
   }
-  assert.ok(definitions.get('tolaria_read').guidance.text.includes('tolaria_update'))
+  assert.ok(definitions.get('gitnote_read').guidance.text.includes('gitnote_update'))
 
-  const list = definitions.get('tolaria_list')
-  const read = definitions.get('tolaria_read')
-  const create = definitions.get('tolaria_create')
-  const update = definitions.get('tolaria_update')
-  const remove = definitions.get('tolaria_delete')
+  const list = definitions.get('gitnote_list')
+  const read = definitions.get('gitnote_read')
+  const create = definitions.get('gitnote_create')
+  const update = definitions.get('gitnote_update')
+  const remove = definitions.get('gitnote_delete')
 
   assert.match(list.output.render({}, await list.execute({ query: '', limit: 20 }))[0].text, /共 0 篇/)
   const created = await create.execute({ content: '# 工具新增\n\n正文 A\n' })

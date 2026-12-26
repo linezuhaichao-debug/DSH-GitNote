@@ -7,7 +7,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { resolveConfig } from '../src/config.js'
 import { NotesEngine } from '../src/engine.js'
-import { HTTP_HEADER, HTTP_PREFIX, createTolariaHttpHandler } from '../src/http.js'
+import { HTTP_HEADER, HTTP_PREFIX, createGitNoteHttpHandler } from '../src/http.js'
 import { apply as applyPlugin } from '../index.js'
 import {
   cloneGitHubVault,
@@ -30,8 +30,8 @@ async function makeRepo(root, name) {
   const repo = path.join(root, name)
   await fs.mkdir(repo, { recursive: true })
   git(repo, 'init', '--initial-branch=main')
-  git(repo, 'config', 'user.name', 'Tolaria Notes Test')
-  git(repo, 'config', 'user.email', 'tolaria-notes-test@example.invalid')
+  git(repo, 'config', 'user.name', 'GitNote Notes Test')
+  git(repo, 'config', 'user.email', 'gitnote-notes-test@example.invalid')
   await fs.writeFile(path.join(repo, 'README.md'), '# Notes\n\nseed\n', 'utf8')
   git(repo, 'add', '.')
   git(repo, 'commit', '-m', 'seed')
@@ -83,7 +83,7 @@ test('GitHub links are normalized to an allowlisted https clone source', () => {
 })
 
 test('first-run inspection distinguishes unconfigured, missing, plain folders and Git repositories', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-inspect-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-setup-inspect-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const homeDir = path.join(root, 'home')
   assert.equal(defaultCloneParent(homeDir), path.join(homeDir, 'DSH-GitNote'))
@@ -117,7 +117,7 @@ test('first-run inspection distinguishes unconfigured, missing, plain folders an
 })
 
 test('local vault validation accepts only existing absolute Git work trees', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-local-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-setup-local-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const repo = await makeRepo(root, 'notes')
   const plain = path.join(root, 'plain')
@@ -134,7 +134,7 @@ test('local vault validation accepts only existing absolute Git work trees', asy
 })
 
 test('Git clone helper creates a new folder, never overwrites one, and cleans up failures', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-clone-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-setup-clone-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const seed = await makeRepo(root, 'seed')
   const bare = path.join(root, 'remote.git')
@@ -182,7 +182,7 @@ test('unconfigured engine stays inert until onboarding supplies a repository', a
 })
 
 test('setup HTTP API requires owner auth and persists validated local or cloned repositories', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-http-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-setup-http-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const repo = await makeRepo(root, 'local-repo')
   const plain = path.join(root, 'plain-dir')
@@ -194,7 +194,7 @@ test('setup HTTP API requires owner auth and persists validated local or cloned 
   const cloneCalls = []
   const engine = new NotesEngine(resolveConfig({ autoSync: false, watchVault: false, syncOnStart: false }))
   t.after(() => engine.dispose())
-  const handler = createTolariaHttpHandler(engine, {
+  const handler = createGitNoteHttpHandler(engine, {
     saveVaultPath: async (vaultPath) => { saved.push(vaultPath) },
     cloneGitHub: async (options) => {
       cloneCalls.push(options)
@@ -259,13 +259,13 @@ test('setup HTTP API requires owner auth and persists validated local or cloned 
 })
 
 test('setup HTTP API reports missing persistence and clone failures without claiming success', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-errors-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-setup-errors-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const repo = await makeRepo(root, 'repo')
   const engine = new NotesEngine(resolveConfig({ autoSync: false, watchVault: false, syncOnStart: false }))
   t.after(() => engine.dispose())
   const serverFor = (options) => {
-    const handler = createTolariaHttpHandler(engine, options)
+    const handler = createGitNoteHttpHandler(engine, options)
     return http.createServer((req, res) => void handler(req, res, { principal: { kind: 'owner' } }))
   }
   const jsonHeaders = { [HTTP_HEADER]: '1', 'content-type': 'application/json' }
@@ -300,10 +300,10 @@ test('setup HTTP API reports missing persistence and clone failures without clai
 })
 
 test('plugin apply saves the chosen vault through configEditor.edit on its own entry', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-apply-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-setup-apply-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const repo = await makeRepo(root, 'notes-for-apply')
-  const entry = { id: 'include:tolaria-notes', options: { id: 'tolaria-notes', name: 'dsh-plugin-cloud-notes', config: {} } }
+  const entry = { id: 'include:gitnote-notes', options: { id: 'gitnote-notes', name: 'dsh-plugin-cloud-notes', config: {} } }
   const routes = []
   const cleanups = []
   const edits = []

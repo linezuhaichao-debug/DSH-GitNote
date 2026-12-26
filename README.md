@@ -21,7 +21,7 @@
 - **阅读 / 源码双模式**：默认富文本阅读，点右上角「源码」或按 `Ctrl+\`（macOS 为 `Cmd+\`）切换；只有源码模式可以修改正文，任务复选框可在阅读模式直接勾选并保存。
 - **自动保存与防丢稿**：停止输入约 0.8 秒后自动保存，`Ctrl+S`（macOS 为 `Cmd+S`）立即保存；切换或离开前会先保存，失败时留在编辑器并提示；意外卸载的草稿会备份并在重新打开时恢复。
 - **自动 GitHub 同步**：保存后自动提交，并定时拉取、合并、推送；冲突时安全停止，不覆盖任何一侧。
-- **Agent 协作**：注册 6 个 `tolaria_*` 工具，网页界面和 Agent 共用同一套笔记读写与同步逻辑。
+- **Agent 协作**：注册 6 个 `gitnote_*` 工具，网页界面和 Agent 共用同一套笔记读写与同步逻辑。
 
 ## 环境要求
 
@@ -29,7 +29,7 @@
 - **Git**：已安装并在 `PATH` 中可用。若 Git 不在 `PATH`，可在插件配置中用 `gitBinary` 指定可执行文件。
 - **GitHub 凭据（按需）**：克隆公开仓库不需要登录；克隆私有仓库或推送时，需要本机 Git 已配置好可用的 GitHub HTTPS 凭据。建议先在终端执行一次 `git fetch` / `git push` 确认无需交互登录，因为插件会禁止 Git 弹出交互式凭据询问。
 - **DSH Desktop 推荐**：可直接调用系统文件夹选择器。普通 Web 界面没有本地原生选择器时，仍可手动填写绝对路径或使用 GitHub 链接克隆。
-- **不要求安装 Tolaria**：任何 Markdown 文件夹放进 Git 仓库后都可以使用；已有 Tolaria 知识库如果本身是 Git 仓库，可以直接选择它，双方共享同一批文件。
+- **不要求安装 GitNote**：任何 Markdown 文件夹放进 Git 仓库后都可以使用；已有 GitNote 知识库如果本身是 Git 仓库，可以直接选择它，双方共享同一批文件。
 
 ## 安装
 
@@ -51,7 +51,7 @@ git clone https://github.com/linezuhaichao-debug/DSH-GitNote.git DSH-GitNote
 
 > **升级提示**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版。需要固定版本时可填写 `dsh-plugin-cloud-notes@1.0.0`。
 >
-> 为兼容已有配置，内部面板行 id `tolaria-notes`、`tolaria_*` 工具名与 `/api/game-notes/*` 接口路径保持不变；界面与文档中的产品名称为「云端笔记」。
+> 为兼容已有配置，内部面板行 id `gitnote-notes`、`gitnote_*` 工具名与 `/api/game-notes/*` 接口路径保持不变；界面与文档中的产品名称为「云端笔记」。
 >
 > 插件安装后若尚未连接任何仓库，打开「云端笔记」只会看到首次使用引导；配置好仓库前，Agent 的笔记工具会提示先完成首次设置。
 
@@ -124,7 +124,7 @@ git push -u origin HEAD
 
 > 帮我把「游戏设计原理之反馈循环」这篇笔记的第二部分重写得更简洁，保存并确认已经推送到 GitHub。
 
-Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `expectedRevision` 更新；若笔记在你阅读后被其他程序或 Tolaria 修改，会返回 `revision_conflict`，不会覆盖别处的改动。保存后自动排队同步，通常不需要额外调用 `tolaria_sync`。
+Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `expectedRevision` 更新；若笔记在你阅读后被其他程序或 GitNote 修改，会返回 `revision_conflict`，不会覆盖别处的改动。保存后自动排队同步，通常不需要额外调用 `gitnote_sync`。
 
 ## 自动 GitHub 同步
 
@@ -143,9 +143,9 @@ Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `e
      ```
      然后回到云端笔记点「立即同步」。
   4. 网络、认证或锁文件等错误会显示最近错误和失败阶段，并自动指数退避重试（最长间隔 10 分钟）；也可以随时手动重试。
-- 还包括：保存后约 2.5 秒的防抖同步、默认每 5 分钟一次的定时同步，以及文件系统监听（Tolaria 本体或其他编辑器保存的改动、附件新增也会触发同步）。
+- 还包括：保存后约 2.5 秒的防抖同步、默认每 5 分钟一次的定时同步，以及文件系统监听（GitNote 本体或其他编辑器保存的改动、附件新增也会触发同步）。
 - 知识库位于父 Git 仓库的子目录时，`status`/`add`/`commit` 只覆盖知识库目录；`fetch`/合并/推送仍属于整个仓库。
-- 若同时使用 Tolaria 或其他工具的自动提交，请避免多套自动提交同时操作同一仓库，以免争抢 `.git/index.lock`；只保留一套自动提交即可。
+- 若同时使用 GitNote 或其他工具的自动提交，请避免多套自动提交同时操作同一仓库，以免争抢 `.git/index.lock`；只保留一套自动提交即可。
 
 ## 配置
 
@@ -158,7 +158,7 @@ Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `e
 | `syncDebounceMs` | `2500` | 最后一次改动后等待多久再同步（毫秒） |
 | `pullIntervalMs` | `300000` | 定时拉取/推送间隔，默认 5 分钟（毫秒） |
 | `syncOnStart` | `true` | 插件启动时是否同步仓库中已存在的未提交改动 |
-| `watchVault` | `true` | 是否监听仓库文件变化（包括 Tolaria 或其他编辑器的改动、附件新增） |
+| `watchVault` | `true` | 是否监听仓库文件变化（包括 GitNote 或其他编辑器的改动、附件新增） |
 | `remoteName` | `origin` | 推送到哪个 Git remote |
 | `gitBinary` | `git` | Git 可执行文件；不在 `PATH` 时可填绝对路径 |
 | `commitMessage` | 自动生成 | 可选，固定使用同一提交信息 |
@@ -178,11 +178,11 @@ Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `e
 
 ## 范围与已知限制
 
-本插件聚焦「笔记增删改 + 自动 GitHub 同步」，不包含 Tolaria 的块级富文本编辑（slash 菜单、块选择/拖动、折叠章节、直接排版输入）、关系图、自定义类型管理、模板、表格编辑、白板、HTML 表达式、AI 面板和多库合并。
+本插件聚焦「笔记增删改 + 自动 GitHub 同步」，不包含 GitNote 的块级富文本编辑（slash 菜单、块选择/拖动、折叠章节、直接排版输入）、关系图、自定义类型管理、模板、表格编辑、白板、HTML 表达式、AI 面板和多库合并。
 
 - 阅读模式是排版渲染，除任务复选框外只读；正文编辑仍在源码模式完成。
 - 原始 HTML 会按文本转义显示；LaTeX 数学、Mermaid 暂不渲染为富文本。
-- 根目录的 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 是 Tolaria 指引文件，`attachments/` 是非笔记附件目录；它们不会出现在笔记列表，也不能通过笔记 CRUD 修改，但同步仍会提交知识库中的附件及其他已跟踪/未忽略文件。
+- 根目录的 `AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 是 GitNote 指引文件，`attachments/` 是非笔记附件目录；它们不会出现在笔记列表，也不能通过笔记 CRUD 修改，但同步仍会提交知识库中的附件及其他已跟踪/未忽略文件。
 - 克隆在极慢网络下最长等待约 3 分钟；等待期间可以返回，但当前版本没有取消进行中克隆的按钮。
 - 英文界面的常规文案已本地化；部分由 Host 返回的具体校验/克隆错误信息目前为中文。
 
@@ -208,9 +208,9 @@ npm run build        # 重新生成 dist/index.js（Host）与 client.js（Web �
 
 | 工具 | 用途 |
 | --- | --- |
-| `tolaria_list` | 搜索/列出笔记，支持 `query` 与 `type` 筛选，返回 `path`、标题、摘要、`type`、`revision` 及类型计数 |
-| `tolaria_read` | 读取完整 Markdown、标题、元数据与用于并发保护的 `revision` |
-| `tolaria_create` | 创建完整 Markdown 新笔记（不给 `path` 时按首个 H1 生成文件名）并排队同步 |
-| `tolaria_update` | 按最新 `expectedRevision` 整体替换原文并排队同步 |
-| `tolaria_delete` | 按 `expectedRevision` 删除并排队同步；仅在用户明确要求删除时使用 |
-| `tolaria_sync` | 立即提交/合并/推送并返回同步状态；通常无需每次保存后调用 |
+| `gitnote_list` | 搜索/列出笔记，支持 `query` 与 `type` 筛选，返回 `path`、标题、摘要、`type`、`revision` 及类型计数 |
+| `gitnote_read` | 读取完整 Markdown、标题、元数据与用于并发保护的 `revision` |
+| `gitnote_create` | 创建完整 Markdown 新笔记（不给 `path` 时按首个 H1 生成文件名）并排队同步 |
+| `gitnote_update` | 按最新 `expectedRevision` 整体替换原文并排队同步 |
+| `gitnote_delete` | 按 `expectedRevision` 删除并排队同步；仅在用户明确要求删除时使用 |
+| `gitnote_sync` | 立即提交/合并/推送并返回同步状态；通常无需每次保存后调用 |

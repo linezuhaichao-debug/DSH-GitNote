@@ -195,7 +195,7 @@ var GitSync = class {
   }
   _log(level, message) {
     try {
-      this.logger?.[level]?.(`[tolaria-notes] ${message}`);
+      this.logger?.[level]?.(`[gitnote-notes] ${message}`);
     } catch {
     }
   }
@@ -812,7 +812,7 @@ var NoteVault = class {
   async _existing(relInput) {
     const requested = normalizeNotePath(relInput);
     if (!isManagedNotePath(requested)) {
-      throw new NoteError("reserved", "\u8BE5\u8DEF\u5F84\u4E0D\u662F\u53EF\u7BA1\u7406\u7684\u7B14\u8BB0\uFF08Tolaria \u6307\u5F15\u6587\u4EF6\u3001\u9644\u4EF6\u548C\u9690\u85CF\u6587\u4EF6\u4E0D\u5728\u7B14\u8BB0\u6E05\u5355\u5185\uFF09\u3002");
+      throw new NoteError("reserved", "\u8BE5\u8DEF\u5F84\u4E0D\u662F\u53EF\u7BA1\u7406\u7684\u7B14\u8BB0\uFF08GitNote \u6307\u5F15\u6587\u4EF6\u3001\u9644\u4EF6\u548C\u9690\u85CF\u6587\u4EF6\u4E0D\u5728\u7B14\u8BB0\u6E05\u5355\u5185\uFF09\u3002");
     }
     const rootReal = await this._rootReal();
     const abs = this._abs(requested);
@@ -1392,7 +1392,7 @@ async function cloneGitHubVault({
 
 // src/http.js
 var HTTP_PREFIX = "/api/game-notes";
-var HTTP_HEADER = "x-dsh-tolaria-notes";
+var HTTP_HEADER = "x-dsh-gitnote-notes";
 var MAX_BODY_BYTES = 8 * 1024 * 1024;
 function sendJson(res, status, payload) {
   if (res.headersSent) {
@@ -1456,7 +1456,7 @@ function requireString(body, key) {
   }
   return body[key];
 }
-function createTolariaHttpHandler(engine, {
+function createGitNoteHttpHandler(engine, {
   logger = void 0,
   saveVaultPath = void 0,
   cloneGitHub = cloneGitHubVault,
@@ -1473,13 +1473,13 @@ function createTolariaHttpHandler(engine, {
       throw new NoteError("setup_save_failed", `\u65E0\u6CD5\u4FDD\u5B58\u77E5\u8BC6\u5E93\u4F4D\u7F6E\uFF1A${error?.message || error}`, void 0, 409);
     }
   }
-  return async function handleTolariaRequest(req, res, peer) {
+  return async function handleGitNoteRequest(req, res, peer) {
     try {
       if (peer?.principal?.kind !== "owner") {
         sendJson(res, 403, { ok: false, error: { code: "forbidden", message: "\u53EA\u5141\u8BB8\u5DF2\u767B\u5F55\u7684\u672C\u673A owner \u64CD\u4F5C\u7B14\u8BB0\u3002" } });
         return;
       }
-      const url = new URL(req.url || "/", "http://tolaria-notes.invalid");
+      const url = new URL(req.url || "/", "http://gitnote-notes.invalid");
       const suffix = url.pathname.startsWith(HTTP_PREFIX) ? url.pathname.slice(HTTP_PREFIX.length) : "";
       const method = String(req.method || "GET").toUpperCase();
       const isAttachmentRead = method === "GET" && suffix === "/attachment";
@@ -1615,17 +1615,17 @@ function createTolariaHttpHandler(engine, {
       res.setHeader("allow", "GET, POST");
       sendJson(res, 405, { ok: false, error: { code: "method_not_allowed", message: "\u4E0D\u652F\u6301\u7684 HTTP \u65B9\u6CD5\u3002" } });
     } catch (error) {
-      logger?.warn?.(`[tolaria-notes] HTTP \u8BF7\u6C42\u5931\u8D25\uFF1A${error?.message || error}`);
+      logger?.warn?.(`[gitnote-notes] HTTP \u8BF7\u6C42\u5931\u8D25\uFF1A${error?.message || error}`);
       sendError(res, error, engine);
     }
   };
 }
-function registerTolariaRoutes(ctx, engine, { logger = void 0, ...options } = {}) {
+function registerGitNoteRoutes(ctx, engine, { logger = void 0, ...options } = {}) {
   return ctx.webServer.register({
     kind: "prefix",
     path: HTTP_PREFIX,
     auth: "required",
-    handler: createTolariaHttpHandler(engine, { logger, ...options })
+    handler: createGitNoteHttpHandler(engine, { logger, ...options })
   });
 }
 
@@ -1697,7 +1697,7 @@ var noteSchema = {
 function registerTools(ctx, engine) {
   const disposers = [];
   disposers.push(ctx.tools.register({
-    name: "tolaria_list",
+    name: "gitnote_list",
     description: "\u5217\u51FA\u6216\u641C\u7D22\u7528\u6237\u7684\u4E91\u7AEF\u7B14\u8BB0\u5E93\uFF08\u53EA\u542B Markdown \u7B14\u8BB0\uFF09\uFF0C\u53EF\u6309 frontmatter \u7684 type \u7B5B\u9009\u3002\u8FD4\u56DE path\u3001\u6807\u9898\u3001\u6458\u8981\u3001\u4FEE\u6539\u65F6\u95F4\u548C revision\u3002\u6574\u7406\u6587\u7AE0\u524D\u5148\u7528\u5B83\u67E5\u91CD\u3001\u627E\u76F8\u5173\u7B14\u8BB0\u3002",
     parameters: {
       type: "object",
@@ -1734,11 +1734,11 @@ function registerTools(ctx, engine) {
     }
   }));
   disposers.push(ctx.tools.register({
-    name: "tolaria_read",
+    name: "gitnote_read",
     description: "\u8BFB\u53D6\u4E00\u7BC7\u4E91\u7AEF\u7B14\u8BB0\u7684\u5B8C\u6574 Markdown \u539F\u6587\u3001\u6807\u9898\u3001\u5143\u6570\u636E\u548C\u7528\u4E8E\u5E76\u53D1\u4FDD\u62A4\u7684 revision\u3002\u4FEE\u6539\u6216\u5220\u9664\u524D\u5148\u8BFB\u53D6\u3002",
     guidance: {
       order: "TOOLS_SDK",
-      text: "\u7528\u6237\u7684\u7B14\u8BB0\u5E93\u662F\u4E91\u7AEF\u7B14\u8BB0\uFF08Tolaria \u517C\u5BB9\u7684\u672C\u5730 Markdown \u77E5\u8BC6\u5E93\uFF09\u3002\u6574\u7406\u6587\u7AE0\u6216\u4FDD\u5B58\u5230\u7B14\u8BB0\u5E93\u65F6\uFF0C\u4F7F\u7528 tolaria_* \u5DE5\u5177\uFF0C\u800C\u4E0D\u662F\u76F4\u63A5\u5199 .md \u6587\u4EF6\u3002\u5148\u7528 tolaria_list \u641C\u7D22\u67E5\u91CD\u4E0E\u76F8\u5173\u7B14\u8BB0\uFF0C\u518D\u7528 tolaria_read \u8BFB\u53D6\u539F\u6587\u548C revision\u3002tolaria_update \u4F1A\u6574\u4F53\u66FF\u6362\u539F\u6587\uFF0C\u5FC5\u987B\u5E26\u6700\u65B0\u7684 expectedRevision\uFF1B\u4FDD\u7559\u4E0E\u672C\u6B21\u6574\u7406\u65E0\u5173\u7684 YAML frontmatter\u3001H1 \u548C [[wikilink]]\u3002\u65B0\u6587\u7AE0\u7528 tolaria_create\uFF0Ccontent \u662F\u5B8C\u6574 Markdown\uFF08\u53EF\u542B frontmatter \u548C H1\uFF09\u3002\u53EA\u6709\u7528\u6237\u660E\u786E\u8981\u6C42\u5220\u9664\u65F6\u624D\u7528 tolaria_delete\u3002\u4FDD\u5B58\u540E\u4F1A\u81EA\u52A8\u6392\u961F\u63D0\u4EA4\u5E76\u63A8\u9001\u5230 GitHub\uFF0C\u4E0D\u9700\u8981\u6BCF\u6B21\u8C03\u7528 tolaria_sync\uFF1B\u4EC5\u5728\u7528\u6237\u8981\u7ACB\u5373\u540C\u6B65\u6216\u68C0\u67E5\u540C\u6B65\u72B6\u6001\u65F6\u4F7F\u7528\u5B83\u3002"
+      text: "\u7528\u6237\u7684\u7B14\u8BB0\u5E93\u662F\u4E91\u7AEF\u7B14\u8BB0\uFF08GitNote \u517C\u5BB9\u7684\u672C\u5730 Markdown \u77E5\u8BC6\u5E93\uFF09\u3002\u6574\u7406\u6587\u7AE0\u6216\u4FDD\u5B58\u5230\u7B14\u8BB0\u5E93\u65F6\uFF0C\u4F7F\u7528 gitnote_* \u5DE5\u5177\uFF0C\u800C\u4E0D\u662F\u76F4\u63A5\u5199 .md \u6587\u4EF6\u3002\u5148\u7528 gitnote_list \u641C\u7D22\u67E5\u91CD\u4E0E\u76F8\u5173\u7B14\u8BB0\uFF0C\u518D\u7528 gitnote_read \u8BFB\u53D6\u539F\u6587\u548C revision\u3002gitnote_update \u4F1A\u6574\u4F53\u66FF\u6362\u539F\u6587\uFF0C\u5FC5\u987B\u5E26\u6700\u65B0\u7684 expectedRevision\uFF1B\u4FDD\u7559\u4E0E\u672C\u6B21\u6574\u7406\u65E0\u5173\u7684 YAML frontmatter\u3001H1 \u548C [[wikilink]]\u3002\u65B0\u6587\u7AE0\u7528 gitnote_create\uFF0Ccontent \u662F\u5B8C\u6574 Markdown\uFF08\u53EF\u542B frontmatter \u548C H1\uFF09\u3002\u53EA\u6709\u7528\u6237\u660E\u786E\u8981\u6C42\u5220\u9664\u65F6\u624D\u7528 gitnote_delete\u3002\u4FDD\u5B58\u540E\u4F1A\u81EA\u52A8\u6392\u961F\u63D0\u4EA4\u5E76\u63A8\u9001\u5230 GitHub\uFF0C\u4E0D\u9700\u8981\u6BCF\u6B21\u8C03\u7528 gitnote_sync\uFF1B\u4EC5\u5728\u7528\u6237\u8981\u7ACB\u5373\u540C\u6B65\u6216\u68C0\u67E5\u540C\u6B65\u72B6\u6001\u65F6\u4F7F\u7528\u5B83\u3002"
     },
     parameters: {
       type: "object",
@@ -1767,7 +1767,7 @@ function registerTools(ctx, engine) {
     }
   }));
   disposers.push(ctx.tools.register({
-    name: "tolaria_create",
+    name: "gitnote_create",
     description: "\u5728\u4E91\u7AEF\u7B14\u8BB0\u5E93\u4E2D\u65B0\u5EFA\u4E00\u7BC7 Markdown \u7B14\u8BB0\uFF0C\u5E76\u6392\u961F\u81EA\u52A8\u540C\u6B65\u5230 GitHub\u3002content \u662F\u5B8C\u6574\u539F\u6587\uFF08\u53EF\u542B YAML frontmatter \u548C\u4F5C\u4E3A\u6807\u9898\u7684\u7B2C\u4E00\u4E2A H1\uFF09\uFF1B\u4E0D\u7ED9 path \u65F6\u7528 H1 \u6807\u9898\u751F\u6210\u6587\u4EF6\u540D\u3002",
     parameters: {
       type: "object",
@@ -1802,14 +1802,14 @@ function registerTools(ctx, engine) {
     }
   }));
   disposers.push(ctx.tools.register({
-    name: "tolaria_update",
+    name: "gitnote_update",
     description: "\u6574\u4F53\u66FF\u6362\u4E00\u7BC7\u4E91\u7AEF\u7B14\u8BB0\u7684 Markdown \u539F\u6587\uFF0C\u5E76\u6392\u961F\u81EA\u52A8\u540C\u6B65\u5230 GitHub\u3002\u5FC5\u987B\u5148\u8BFB\u53D6\u7B14\u8BB0\uFF1BexpectedRevision \u4F20\u4E0A\u6B21\u8BFB\u53D6\u5F97\u5230\u7684 revision\u3002",
     parameters: {
       type: "object",
       properties: {
         path: { type: "string", description: "\u8981\u66F4\u65B0\u7684\u7B14\u8BB0\u8DEF\u5F84\u3002" },
         content: { type: "string", description: "\u5B8C\u6574\u7684\u65B0 Markdown \u539F\u6587\u3002\u8BF7\u4FDD\u7559\u65E0\u5173\u7684 frontmatter\u3001H1 \u548C wikilink\u3002" },
-        expectedRevision: { type: "string", description: "tolaria_read \u6216 tolaria_list \u8FD4\u56DE\u7684\u6700\u65B0 revision\uFF0C\u7528\u4E8E\u9632\u6B62\u8986\u76D6\u522B\u5904\u7684\u4FEE\u6539\u3002" }
+        expectedRevision: { type: "string", description: "gitnote_read \u6216 gitnote_list \u8FD4\u56DE\u7684\u6700\u65B0 revision\uFF0C\u7528\u4E8E\u9632\u6B62\u8986\u76D6\u522B\u5904\u7684\u4FEE\u6539\u3002" }
       },
       required: ["path", "content", "expectedRevision"],
       additionalProperties: false
@@ -1839,13 +1839,13 @@ function registerTools(ctx, engine) {
     }
   }));
   disposers.push(ctx.tools.register({
-    name: "tolaria_delete",
-    description: "\u6C38\u4E45\u5220\u9664\u4E91\u7AEF\u7B14\u8BB0\u5E93\u4E2D\u7684\u4E00\u7BC7 Markdown \u7B14\u8BB0\uFF0C\u5E76\u6392\u961F\u81EA\u52A8\u540C\u6B65\u5230 GitHub\u3002\u4EC5\u5728\u7528\u6237\u660E\u786E\u8981\u6C42\u5220\u9664\u65F6\u4F7F\u7528\u3002\u5148\u7528 tolaria_read \u83B7\u53D6\u6700\u65B0 revision\u3002",
+    name: "gitnote_delete",
+    description: "\u6C38\u4E45\u5220\u9664\u4E91\u7AEF\u7B14\u8BB0\u5E93\u4E2D\u7684\u4E00\u7BC7 Markdown \u7B14\u8BB0\uFF0C\u5E76\u6392\u961F\u81EA\u52A8\u540C\u6B65\u5230 GitHub\u3002\u4EC5\u5728\u7528\u6237\u660E\u786E\u8981\u6C42\u5220\u9664\u65F6\u4F7F\u7528\u3002\u5148\u7528 gitnote_read \u83B7\u53D6\u6700\u65B0 revision\u3002",
     parameters: {
       type: "object",
       properties: {
         path: { type: "string", description: "\u8981\u5220\u9664\u7684\u7B14\u8BB0\u8DEF\u5F84\u3002" },
-        expectedRevision: { type: "string", description: "tolaria_read \u8FD4\u56DE\u7684\u6700\u65B0 revision\u3002" }
+        expectedRevision: { type: "string", description: "gitnote_read \u8FD4\u56DE\u7684\u6700\u65B0 revision\u3002" }
       },
       required: ["path", "expectedRevision"],
       additionalProperties: false
@@ -1878,7 +1878,7 @@ function registerTools(ctx, engine) {
     }
   }));
   disposers.push(ctx.tools.register({
-    name: "tolaria_sync",
+    name: "gitnote_sync",
     description: "\u7ACB\u5373\u6267\u884C\u4E00\u6B21\u4E91\u7AEF\u7B14\u8BB0\u5E93\u7684 Git \u540C\u6B65\uFF08\u63D0\u4EA4\u672C\u5730\u66F4\u6539\u3001\u62C9\u53D6/\u5408\u5E76 GitHub \u66F4\u65B0\u3001\u63A8\u9001\uFF09\uFF0C\u8FD4\u56DE\u6700\u65B0\u72B6\u6001\u3002\u4FDD\u5B58\u540E\u672C\u5DF2\u81EA\u52A8\u6392\u961F\u540C\u6B65\uFF0C\u901A\u5E38\u65E0\u9700\u8C03\u7528\u3002",
     parameters: { type: "object", properties: {}, additionalProperties: false },
     output: {
@@ -1920,8 +1920,8 @@ function apply(ctx, rawConfig = {}) {
       throw new NoteError("setup_save_failed", `\u65E0\u6CD5\u4FDD\u5B58\u77E5\u8BC6\u5E93\u4F4D\u7F6E\uFF1A${error?.message || error}`, void 0, 409);
     }
   };
-  ctx.effect(() => () => engine.dispose(), "tolaria-notes: engine");
-  ctx.effect(() => registerTolariaRoutes(ctx, engine, { logger, saveVaultPath }), "tolaria-notes: HTTP routes");
+  ctx.effect(() => () => engine.dispose(), "gitnote-notes: engine");
+  ctx.effect(() => registerGitNoteRoutes(ctx, engine, { logger, saveVaultPath }), "gitnote-notes: HTTP routes");
   ctx.effect(() => {
     const disposers = registerTools(ctx, engine);
     return () => {
@@ -1929,11 +1929,11 @@ function apply(ctx, rawConfig = {}) {
         try {
           dispose();
         } catch (error) {
-          logger.warn(`[tolaria-notes] \u5DE5\u5177\u6E05\u7406\u5931\u8D25\uFF1A${error?.message || error}`);
+          logger.warn(`[gitnote-notes] \u5DE5\u5177\u6E05\u7406\u5931\u8D25\uFF1A${error?.message || error}`);
         }
       }
     };
-  }, "tolaria-notes: agent tools");
+  }, "gitnote-notes: agent tools");
   engine.start();
 }
 export {

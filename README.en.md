@@ -21,7 +21,7 @@ Cloud notes is a local Markdown notes workspace for DeepSeek Harness (DSH). Open
 - **Reading / source modes:** switch with the toolbar or `Ctrl+\` (`Cmd+\` on macOS). In reading mode, task checkboxes can be toggled and saved; edit text in source mode.
 - **Autosave and draft protection:** save about 0.8 seconds after typing stops; `Ctrl+S` (`Cmd+S` on macOS) saves immediately. Switching notes or leaving the panel saves first; failed saves stay visible with a retry action; drafts survive an unexpected unmount.
 - **Automatic GitHub sync:** commits local changes, fetches, merges when possible, and pushes. Conflicts stop safely without overwriting either side.
-- **Agent collaboration:** six `tolaria_*` tools share the same note operations with the web UI.
+- **Agent collaboration:** six `gitnote_*` tools share the same note operations with the web UI.
 
 ## Requirements
 
@@ -29,7 +29,7 @@ Cloud notes is a local Markdown notes workspace for DeepSeek Harness (DSH). Open
 - **Git** installed and available on `PATH`. If it is elsewhere, set the `gitBinary` config field.
 - **GitHub credentials when needed:** public clones need none; private clones and pushes require credentials already configured for system Git. Run a successful `git fetch` / `git push` once in a terminal first. The plugin disables interactive Git credential prompts.
 - **DSH Desktop is recommended** for the native folder picker. On plain Web you can still enter an absolute path manually or clone from GitHub.
-- **Tolaria is not required.** Any Markdown folder inside a Git repository works. An existing Tolaria vault that is itself a Git work tree can be selected directly.
+- **GitNote is not required.** Any Markdown folder inside a Git repository works. An existing GitNote vault that is itself a Git work tree can be selected directly.
 
 ## Install
 
@@ -47,7 +47,7 @@ Confirm that **Cloud notes** (`dsh-plugin-cloud-notes`) is enabled in the plugin
 
 > **Updating:** third-party DSH plugins usually need to be removed in the Plugins page and then added again at the new version. To pin the first release, enter `dsh-plugin-cloud-notes@1.0.0`.
 >
-> Internal identifiers such as the panel row id `tolaria-notes`, the `tolaria_*` tool names, and `/api/game-notes/*` routes stay stable for existing configurations. The visible product name is Cloud notes (云端笔记).
+> Internal identifiers such as the panel row id `gitnote-notes`, the `gitnote_*` tool names, and `/api/game-notes/*` routes stay stable for existing configurations. The visible product name is Cloud notes (云端笔记).
 >
 > Until a repository is connected, opening Cloud notes shows the first-run guide and agent note tools will ask you to complete setup.
 
@@ -108,7 +108,7 @@ You can say:
 
 > Rewrite the second part of the note "Feedback loops in game design" more concisely, save it, and confirm it was pushed to GitHub.
 
-The agent is guided to search first, read the note and its `revision`, then update with the latest `expectedRevision`. Concurrent changes return `revision_conflict` instead of overwriting another editor. Saves queue an automatic sync, so `tolaria_sync` is normally unnecessary.
+The agent is guided to search first, read the note and its `revision`, then update with the latest `expectedRevision`. Concurrent changes return `revision_conflict` instead of overwriting another editor. Saves queue an automatic sync, so `gitnote_sync` is normally unnecessary.
 
 ## Automatic Git/GitHub sync
 
@@ -119,9 +119,9 @@ The agent is guided to search first, read the note and its `revision`, then upda
   2. Fetch, then compare with upstream. Push when only ahead; fast-forward when only behind and clean; otherwise try a normal merge and push if it succeeds.
   3. On conflict, abort the merge immediately. **Both local and remote commits are preserved; the plugin never force-pushes.** Resolve manually in the repository (`git pull --no-rebase`, edit, `git add`, `git commit`), then click **Sync now**.
   4. Network, auth, or lock errors show the failing stage and retry with exponential backoff up to 10 minutes. Manual sync retries immediately.
-- Also includes a 2.5-second post-save debounce, a 5-minute poll, and a filesystem watcher for changes made by Tolaria, other editors, or new attachments.
+- Also includes a 2.5-second post-save debounce, a 5-minute poll, and a filesystem watcher for changes made by GitNote, other editors, or new attachments.
 - If the vault is a subdirectory of a parent Git repository, `status` / `add` / `commit` cover only the vault; fetch, merge, and push apply to the whole repository.
-- Do not run another automatic committer (for example Tolaria's auto-commit) on the same repository at the same time; multiple writers can contend for `.git/index.lock`.
+- Do not run another automatic committer (for example GitNote's auto-commit) on the same repository at the same time; multiple writers can contend for `.git/index.lock`.
 
 ## Configuration
 
@@ -134,7 +134,7 @@ Settings live in the plugin row `config` inside the current DSH profile. Onboard
 | `syncDebounceMs` | `2500` | Delay after the last change before syncing, in milliseconds |
 | `pullIntervalMs` | `300000` | Periodic sync interval, 5 minutes by default |
 | `syncOnStart` | `true` | Sync existing uncommitted changes when the plugin starts |
-| `watchVault` | `true` | Watch filesystem changes including Tolaria/other editors and new attachments |
+| `watchVault` | `true` | Watch filesystem changes including GitNote/other editors and new attachments |
 | `remoteName` | `origin` | Git remote to push to |
 | `gitBinary` | `git` | Git executable; set an absolute path if it is not on `PATH` |
 | `commitMessage` | generated | Optional fixed commit message |
@@ -152,11 +152,11 @@ Settings live in the plugin row `config` inside the current DSH profile. Onboard
 
 ## Scope and known limits
 
-Cloud notes focuses on note CRUD plus automatic GitHub sync. It does not include Tolaria's block editor (slash menu, block selection/dragging, foldable sections, direct rich-text input), graph view, custom type manager, templates, table editor, whiteboard, HTML expressions, AI panel, or multi-vault merging.
+Cloud notes focuses on note CRUD plus automatic GitHub sync. It does not include GitNote's block editor (slash menu, block selection/dragging, foldable sections, direct rich-text input), graph view, custom type manager, templates, table editor, whiteboard, HTML expressions, AI panel, or multi-vault merging.
 
 - Reading mode is rendered HTML; only task checkboxes are writable there. Edit text in source mode.
 - Raw HTML is displayed as escaped text; LaTeX math and Mermaid are not rendered specially.
-- Root `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` are Tolaria guidance files and `attachments/` is not a notes folder. They are excluded from note CRUD and lists, but sync still commits attachments and other tracked/non-ignored files in the vault.
+- Root `AGENTS.md`, `CLAUDE.md`, and `GEMINI.md` are GitNote guidance files and `attachments/` is not a notes folder. They are excluded from note CRUD and lists, but sync still commits attachments and other tracked/non-ignored files in the vault.
 - A very slow clone may wait up to about 3 minutes. You can go back while it runs, but this version has no button to cancel an in-progress clone.
 - Routine UI copy is localized in Chinese and English; some specific validation or clone errors returned by the Host are currently Chinese only.
 
@@ -182,12 +182,12 @@ npm run build
 
 | Tool | Purpose |
 | --- | --- |
-| `tolaria_list` | List/search notes; supports `query` and `type`; returns `path`, title, excerpt, `type`, `revision`, and type counts |
-| `tolaria_read` | Read full Markdown, title, metadata, and the `revision` used for optimistic concurrency |
-| `tolaria_create` | Create a full Markdown note (filename derived from the first H1 unless `path` is supplied) and queue sync |
-| `tolaria_update` | Replace the full note text using the latest `expectedRevision` and queue sync |
-| `tolaria_delete` | Delete by `expectedRevision` and queue sync; only for explicit user deletion requests |
-| `tolaria_sync` | Run commit/merge/push now and return sync status; normally unnecessary after each save |
+| `gitnote_list` | List/search notes; supports `query` and `type`; returns `path`, title, excerpt, `type`, `revision`, and type counts |
+| `gitnote_read` | Read full Markdown, title, metadata, and the `revision` used for optimistic concurrency |
+| `gitnote_create` | Create a full Markdown note (filename derived from the first H1 unless `path` is supplied) and queue sync |
+| `gitnote_update` | Replace the full note text using the latest `expectedRevision` and queue sync |
+| `gitnote_delete` | Delete by `expectedRevision` and queue sync; only for explicit user deletion requests |
+| `gitnote_sync` | Run commit/merge/push now and return sync status; normally unnecessary after each save |
 
 ## License
 

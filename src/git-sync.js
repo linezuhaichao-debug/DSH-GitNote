@@ -137,7 +137,7 @@ export class GitSync {
 
   _log(level, message) {
     try {
-      this.logger?.[level]?.(`[tolaria-notes] ${message}`)
+      this.logger?.[level]?.(`[gitnote-notes] ${message}`)
     } catch {
       // Logging must never break sync.
     }

@@ -3,7 +3,7 @@ import markdownItMark from 'markdown-it-mark'
 import hljs from 'highlight.js/lib/common'
 
 /**
- * Rich, read-only rendering for Tolaria notes.
+ * Rich, read-only rendering for GitNote notes.
  *
  * The renderer never rewrites the note: it turns the current Markdown buffer
  * into HTML for reading, while the source textarea stays the single editable
@@ -218,7 +218,7 @@ export function resolveVaultRelativePath(notePath, rawSrc) {
   src = src.replace(/\\/g, '/')
   const parts = []
   const base = String(notePath ?? '').replace(/\\/g, '/').split('/').slice(0, -1)
-  // Tolaria keeps generated attachments in the vault-root `attachments/`
+  // GitNote keeps generated attachments in the vault-root `attachments/`
   // folder, even when the note lives in a subfolder.
   const rootAttachment = /^(?:\.\/)?attachments\//i.test(src)
   if (!src.startsWith('/') && !rootAttachment) for (const part of base) if (part) parts.push(part)
@@ -338,7 +338,7 @@ function calloutAndTaskPlugin(md) {
       if (!paragraphOpen || paragraphOpen.type !== 'paragraph_open' || !inline || inline.type !== 'inline') continue
       const newline = inline.content.indexOf('\n')
       const firstLine = newline === -1 ? inline.content : inline.content.slice(0, newline)
-      // Tolaria leaves Obsidian's fold markers (`[!NOTE]-`) as ordinary
+      // GitNote leaves Obsidian's fold markers (`[!NOTE]-`) as ordinary
       // blockquotes; callouts stay expanded, so only the plain marker matches.
       const match = /^\[!([A-Za-z][\w-]*)\](?:[ \t]+(.*))?$/.exec(firstLine)
       if (!match) continue

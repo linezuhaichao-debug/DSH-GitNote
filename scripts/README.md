@@ -5,10 +5,10 @@
 在插件外的临时目录准备依赖（不要把这些装进插件运行依赖）：
 
 ```powershell
-$rt = "$env:TEMP\tolaria-notes-ui-runtime"
+$rt = "$env:TEMP\gitnote-notes-ui-runtime"
 New-Item -ItemType Directory -Force $rt | Out-Null
 pnpm --dir $rt add react@19.1.1 react-dom@19.1.1 react-test-renderer@19.1.1 jsdom@26.1.0
-$env:TOLARIA_UI_TEST_RUNTIME = $rt
+$env:GITNOTE_UI_TEST_RUNTIME = $rt
 # 以下命令在 DSH-GitNote 仓库根目录执行
 node scripts/client-smoke.mjs .
 node scripts/client-dom-focus.mjs .

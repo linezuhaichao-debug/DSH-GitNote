@@ -1,7 +1,7 @@
 import { resolveConfig } from './src/config.js'
 import { NotesEngine } from './src/engine.js'
 import { NoteError } from './src/errors.js'
-import { registerTolariaRoutes } from './src/http.js'
+import { registerGitNoteRoutes } from './src/http.js'
 import { registerTools } from './src/tools.js'
 
 export const inject = ['tools', 'webServer']
@@ -40,8 +40,8 @@ export function apply(ctx, rawConfig = {}) {
   }
   // Register every resource through ctx.effect. Cordis then owns cleanup on
   // reload/unload even if a later registration throws part-way through apply.
-  ctx.effect(() => () => engine.dispose(), 'tolaria-notes: engine')
-  ctx.effect(() => registerTolariaRoutes(ctx, engine, { logger, saveVaultPath }), 'tolaria-notes: HTTP routes')
+  ctx.effect(() => () => engine.dispose(), 'gitnote-notes: engine')
+  ctx.effect(() => registerGitNoteRoutes(ctx, engine, { logger, saveVaultPath }), 'gitnote-notes: HTTP routes')
   ctx.effect(() => {
     const disposers = registerTools(ctx, engine)
     return () => {
@@ -49,10 +49,10 @@ export function apply(ctx, rawConfig = {}) {
         try {
           dispose()
         } catch (error) {
-          logger.warn(`[tolaria-notes] 工具清理失败：${error?.message || error}`)
+          logger.warn(`[gitnote-notes] 工具清理失败：${error?.message || error}`)
         }
       }
     }
-  }, 'tolaria-notes: agent tools')
+  }, 'gitnote-notes: agent tools')
   engine.start()
 }

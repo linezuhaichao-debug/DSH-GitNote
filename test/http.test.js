@@ -6,7 +6,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { resolveConfig } from '../src/config.js'
 import { NotesEngine } from '../src/engine.js'
-import { HTTP_HEADER, HTTP_PREFIX, createTolariaHttpHandler } from '../src/http.js'
+import { HTTP_HEADER, HTTP_PREFIX, createGitNoteHttpHandler } from '../src/http.js'
 
 async function listen(server) {
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
@@ -15,11 +15,11 @@ async function listen(server) {
 }
 
 test('authenticated HTTP API shares the same note operations as the tools', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-http-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-http-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const engine = new NotesEngine(resolveConfig({ vaultPath: root, autoSync: false, watchVault: false, syncOnStart: false }))
   t.after(() => engine.dispose())
-  const handler = createTolariaHttpHandler(engine)
+  const handler = createGitNoteHttpHandler(engine)
   const ownerServer = http.createServer((req, res) => void handler(req, res, { principal: { kind: 'owner' } }))
   const guestServer = http.createServer((req, res) => void handler(req, res, { principal: { kind: 'guest' } }))
   t.after(() => new Promise((resolve) => ownerServer.close(resolve)))
@@ -93,11 +93,11 @@ test('authenticated HTTP API shares the same note operations as the tools', asyn
 })
 
 test('HTTP /notes supports type filters and returns type facets', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-http-types-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-http-types-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const engine = new NotesEngine(resolveConfig({ vaultPath: root, autoSync: false, watchVault: false, syncOnStart: false }))
   t.after(() => engine.dispose())
-  const handler = createTolariaHttpHandler(engine)
+  const handler = createGitNoteHttpHandler(engine)
   const ownerServer = http.createServer((req, res) => void handler(req, res, { principal: { kind: 'owner' } }))
   t.after(() => new Promise((resolve) => ownerServer.close(resolve)))
   const base = await listen(ownerServer)
@@ -139,7 +139,7 @@ test('HTTP /notes supports type filters and returns type facets', async (t) => {
 })
 
 test('attachment endpoint serves owner-only images with type and ETag checks', async (t) => {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-attachment-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-attachment-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   await fs.mkdir(path.join(root, 'attachments'), { recursive: true })
   const bytes = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x01, 0x02])
@@ -149,7 +149,7 @@ test('attachment endpoint serves owner-only images with type and ETag checks', a
   await fs.writeFile(path.join(root, '.hidden', 'secret.png'), bytes)
   const engine = new NotesEngine(resolveConfig({ vaultPath: root, autoSync: false, watchVault: false, syncOnStart: false }))
   t.after(() => engine.dispose())
-  const handler = createTolariaHttpHandler(engine)
+  const handler = createGitNoteHttpHandler(engine)
   const ownerServer = http.createServer((req, res) => void handler(req, res, { principal: { kind: 'owner' } }))
   const guestServer = http.createServer((req, res) => void handler(req, res, { principal: { kind: 'guest' } }))
   t.after(() => new Promise((resolve) => ownerServer.close(resolve)))

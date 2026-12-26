@@ -1,10 +1,10 @@
 # 验证记录
 
-验证日期：2026-12-25。运行环境：DSH `0.3.0-rc.5`，profile `desktop`；本机 Tolaria 知识库 `E:\祖海潮的知识库`，远程 `linezuhaichao-debug/MyKnowledge`（`origin/main`）。测试 Node 为 `v24.15.0`；DSH 自带 Electron Node 为 `24.22.3`。
+验证日期：2026-12-25。运行环境：DSH `0.3.0-rc.5`，profile `desktop`；本机 GitNote 知识库 `E:\祖海潮的知识库`，远程 `linezuhaichao-debug/MyKnowledge`（`origin/main`）。测试 Node 为 `v24.15.0`；DSH 自带 Electron Node 为 `24.22.3`。
 
 ## 自动化与集成测试
 
-- 命令：`cd D:\ZHCKnowledge\dsh-tolaria-notes; node --test test/*.test.js`
+- 命令：`cd D:\ZHCKnowledge\dsh-gitnote-notes; node --test test/*.test.js`
 - 结果：**15 / 15 通过**（约 19 秒）。
 - 覆盖：标题/路径解析、中文与 kebab-case 文件名、查重、搜索、CRUD、`revision` 冲突、拒绝目录穿越、受限文件、六个工具注册、owner 认证 HTTP API、自动 commit/push、外部文件监听自动同步、远端领先 fast-forward、分叉冲突安全停止且双方内容都保留、无 remote 时本地保留提交、清单/图标/本地化元数据与客户端语法。
 - 所有 Git 测试使用临时 bare 仓库，未写入真实知识库。
@@ -18,17 +18,17 @@
 5. 给目标笔记的 GET 人为加延迟：切换期间 `textarea.readOnly=true`，尝试触发的输入被忽略，响应到达后显示目标笔记而不是竞态输入。
 6. 在未自动保存前点击「返回对话」：先写入磁盘并保存成功，再收到 `layout.selectPanel(null)`。
 7. 模拟离线（让 `/update` 拒绝）后卸载面板：草稿保留在 localStorage；重新挂载后按原 `baseRevision` 恢复草稿并在自动保存成功后清除备份。
-8. 侧栏底部动作点击后 `layout.selectPanel('tolaria-notes')`。
+8. 侧栏底部动作点击后 `layout.selectPanel('gitnote-notes')`。
 
 ## 当前 DSH 实例安装验证
 
-- `plugin_manager install_bundle` 结果为 `enabled:true`、`application:"applied"`；bundle 列表显示 `@local/dsh-tolaria-notes` 为 `installed:true`、`enabled:true`，源码以 `link:D:\ZHCKnowledge\dsh-tolaria-notes` 安装。
-- 安装后真实 Client slot：`sidebar.footer.action` 的 `tolaria-notes-open` 为 active；`main` 的 `tolaria-notes` 为 active（同一 page 的 Host 连接；后续重新启用插件后再次检查仍为 active）。
-- 安装后模型侧出现游戏笔记（`tolaria_*`）工具的 guidance，说明 Host 注册成功。
+- `plugin_manager install_bundle` 结果为 `enabled:true`、`application:"applied"`；bundle 列表显示 `@local/dsh-gitnote-notes` 为 `installed:true`、`enabled:true`，源码以 `link:D:\ZHCKnowledge\dsh-gitnote-notes` 安装。
+- 安装后真实 Client slot：`sidebar.footer.action` 的 `gitnote-notes-open` 为 active；`main` 的 `gitnote-notes` 为 active（同一 page 的 Host 连接；后续重新启用插件后再次检查仍为 active）。
+- 安装后模型侧出现游戏笔记（`gitnote_*`）工具的 guidance，说明 Host 注册成功。
 - 另起只读验证子代理，只调用已安装工具：
-  - `tolaria_list`：真实知识库共 98 篇；`query=像素, limit=3` 匹配 5 篇并返回 3 篇摘要；`技术笔记.md` 可查到。
-  - `tolaria_read("技术笔记.md")`：返回 title `技术笔记`，revision 前 12 位 `3d6add57a8b4`，含完整原文（frontmatter/H1）。
-  - `tolaria_sync`：`state=已同步`、`branch=main`、remote `linezuhaichao-debug/MyKnowledge`、`pendingFiles=0`、`lastSyncAt=2026-12-25T05:57:30.421Z`、无 lastError、ahead/behind `0/0`。
+  - `gitnote_list`：真实知识库共 98 篇；`query=像素, limit=3` 匹配 5 篇并返回 3 篇摘要；`技术笔记.md` 可查到。
+  - `gitnote_read("技术笔记.md")`：返回 title `技术笔记`，revision 前 12 位 `3d6add57a8b4`，含完整原文（frontmatter/H1）。
+  - `gitnote_sync`：`state=已同步`、`branch=main`、remote `linezuhaichao-debug/MyKnowledge`、`pendingFiles=0`、`lastSyncAt=2026-12-25T05:57:30.421Z`、无 lastError、ahead/behind `0/0`。
   - 为不在你的 GitHub 历史里留下“验证临时笔记”，真实知识库上未调用 create/update/delete；写路径由上述实际 UI 组件 + 实际 Host 引擎的临时仓库集成测试覆盖，并与 Agent 工具共享同一套 Host 方法。
 
 ## 真实 GitHub 同步
@@ -54,19 +54,19 @@
 
 ## 后续显示名调整（2026-12-25）
 
-- 用户要求把显示名「Tolaria 笔记」改为「游戏笔记」。已更新 `client.js` 的侧栏入口/工作台标题/空态提示、`locale/*.json` 的插件管理器标题与描述、`package.json` 描述、Agent 工具描述与引导中的名称、README 和验证脚本断言。
-- 为避免破坏已安装的 profile link、会话中的工具引用和已有数据，内部包名 `@local/dsh-tolaria-notes`、目录名、入口 id `include:tolaria-notes`、工具名 `tolaria_*` 保持不变。
-- 改名热重载时发现旧 HTTP 路由 `/api/tolaria-notes` 仍在进程路由表中。已把网页接口迁到 `/api/game-notes`，并在 `index.js` 中把路由、工具和引擎清理注册为 `ctx.effect`（Cordis 管理的生命周期效果），避免下次重载在异步引擎清理期间再次看到旧路由。重新启用后 `application:"applied"`，`sidebar.footer.action` 的入口仍为 active，模型侧 guidance 已显示「游戏笔记」。
+- 用户要求把显示名「GitNote 笔记」改为「游戏笔记」。已更新 `client.js` 的侧栏入口/工作台标题/空态提示、`locale/*.json` 的插件管理器标题与描述、`package.json` 描述、Agent 工具描述与引导中的名称、README 和验证脚本断言。
+- 为避免破坏已安装的 profile link、会话中的工具引用和已有数据，内部包名 `@local/dsh-gitnote-notes`、目录名、入口 id `include:gitnote-notes`、工具名 `gitnote_*` 保持不变。
+- 改名热重载时发现旧 HTTP 路由 `/api/gitnote-notes` 仍在进程路由表中。已把网页接口迁到 `/api/game-notes`，并在 `index.js` 中把路由、工具和引擎清理注册为 `ctx.effect`（Cordis 管理的生命周期效果），避免下次重载在异步引擎清理期间再次看到旧路由。重新启用后 `application:"applied"`，`sidebar.footer.action` 的入口仍为 active，模型侧 guidance 已显示「游戏笔记」。
 - 改名后 `node --test test/*.test.js`：15 / 15 通过。真实知识库仍为 `0 0`、HEAD `277064f`、远端一致。
 - 当前正在运行的 DSH 进程仍建议重启一次，以清掉改名热重载期间留下的旧进程内路由/实例状态；重启后会以干净的 `/api/game-notes` 路由加载新代码。
 
 ## 富文本阅读模式（2026-12-25）
 
-- 新增默认的 Tolaria 风格富文本阅读视图（除任务复选框外只读）与「阅读 / 源码」分段开关；源码模式保留原有 textarea、自动保存和全部并发保护。快捷键 `Ctrl+\`（与 Tolaria 的 raw mode 一致）在两种模式间切换，偏好保存在 `localStorage` 的 `dsh.tolaria-notes.viewMode`。
+- 新增默认的 GitNote 风格富文本阅读视图（除任务复选框外只读）与「阅读 / 源码」分段开关；源码模式保留原有 textarea、自动保存和全部并发保护。快捷键 `Ctrl+\`（与 GitNote 的 raw mode 一致）在两种模式间切换，偏好保存在 `localStorage` 的 `dsh.gitnote-notes.viewMode`。
 - 阅读视图支持：标题、段落、粗体/斜体/删除线/高亮、行内代码、有序/无序/任务列表、表格、引用、Obsidian callout（`> [!NOTE]` 等）、带语言标签与 highlight.js 语法高亮的代码块（复制按钮）、图片（灯箱预览）、`[[wikilink]]`（按标题/文件名/路径跳转）、折叠的 frontmatter 属性卡片。正文首个 H1 与标题栏重复时只在正文中隐藏；原始 HTML 转义显示（`html:false`），不执行笔记内脚本。
 - 任务复选框在阅读视图可直接勾选，只切换源 Markdown 对应行的 `[ ]` / `[x]`，随后走原有 800 ms 自动保存、草稿备份和自动同步；其余文字编辑仍在源码模式完成。
 - 新增 `GET /api/game-notes/attachment?path=…` 只读图片接口（owner 认证，不要求自定义请求头），按扩展名限制为常见图片，拒绝路径穿越、绝对路径、隐藏/系统目录与库外符号链接，单文件上限 64 MB；支持 ETag/304，SVG 加 CSP sandbox 响应头。
-- 网页端改为由 `src/client/entry.js` + `src/client/rich.js` 经 esbuild 构建 `client.js`（`npm run build:client`）；`package-lock.json` 锁定构建依赖。已重新构建并通过 DSH 插件管理器停用/启用 `include:tolaria-notes`（`application:"applied"`），Host 工具重新可用，Client `main` 的 `tolaria-notes` slot 为 active。
+- 网页端改为由 `src/client/entry.js` + `src/client/rich.js` 经 esbuild 构建 `client.js`（`npm run build:client`）；`package-lock.json` 锁定构建依赖。已重新构建并通过 DSH 插件管理器停用/启用 `include:gitnote-notes`（`application:"applied"`），Host 工具重新可用，Client `main` 的 `gitnote-notes` slot 为 active。
 
 ### 验证结果
 
@@ -99,7 +99,7 @@
 
 - 网页端：搜索框下方新增「类型」下拉。最终实现为自绘的可访问 combobox（`button[role=combobox]` + `role=listbox`/`role=option`、`aria-expanded`/`aria-controls`/`aria-activedescendant`，键盘支持 Enter/Space/Arrow/Home/End/Escape/Tab，点外关闭）；选项为「全部类型 (N)」+ 服务端返回的各 frontmatter `type` 篇数（按篇数降序，并列按名称，无 type 归入「未分类」），选中项带对勾，当前值显示在触发按钮上。有筛选时触发按钮高亮（`data-active`），列表头显示「匹配 X / Y 篇」；类型与搜索关键词按 AND 叠加。第一版曾用原生 `<select>`，因系统弹层配色问题（见文末）改为自绘。
 - 筛选只收窄左侧列表，不关闭当前打开/编辑的笔记；若选中的类型已无笔记，下拉保留该选项并显示 `(0)`。无匹配时显示说明与「清除搜索和筛选」按钮。新建笔记会清除命名类型筛选（保留「未分类」），让新笔记立即可见。
-- 服务端：`NoteVault.listNotes({ query, type, limit })` 支持 `type`（`undefined`=全部，`''`=无 type，其他字符串=精确匹配）；`/api/game-notes/notes` 透传 `type` 查询参数（省略=全部，存在但为空=未分类）；响应新增 `types: [{ type, count }]`（全库类型计数，不随搜索变化）和 `noteIndex: [{ path, title }]`（全库 wikilink 索引，不受筛选、搜索与 `limit` 影响）。`NotesEngine` 与 `tolaria_list` 增加可选 `type` 参数。
+- 服务端：`NoteVault.listNotes({ query, type, limit })` 支持 `type`（`undefined`=全部，`''`=无 type，其他字符串=精确匹配）；`/api/game-notes/notes` 透传 `type` 查询参数（省略=全部，存在但为空=未分类）；响应新增 `types: [{ type, count }]`（全库类型计数，不随搜索变化）和 `noteIndex: [{ path, title }]`（全库 wikilink 索引，不受筛选、搜索与 `limit` 影响）。`NotesEngine` 与 `gitnote_list` 增加可选 `type` 参数。
 - 客户端改用 `noteIndex` 构建 wikilink resolver（旧 Host 没有该字段时回退到 `notes`）。这修复了筛选后跨 type 的 `[[wikilink]]` 被误判为缺失的问题；列表自动选择仍只使用筛选后的 `notes`。
 - 窄屏（≤620px）侧栏高度调整为 `height:48%` / `min-height:330px` / `max-height:460px`，且该断点继续隐藏摘要（不再重新显示），为新增筛选行和滚动列表留出高度；原先 `height:34%` / `max-height:250px` 在加入筛选行后列表几乎不可见。
 - 新增真实 DOM 回归脚本 `scripts/client-type-filter-dom.mjs`；README、scripts/README 与 locale 描述同步更新。
@@ -107,13 +107,13 @@
 ### 验证结果
 
 - `npm run build:client` 重建 `client.js`（最新为 750 KiB）。
-- `node --test test/*.test.js`：**25 / 25 通过**。新增 `listNotes` 的 type 筛选、types facets、noteIndex 单测，HTTP `?type=` / `?type` 与鉴权回归，以及 `tolaria_list({ type })` 用例。
+- `node --test test/*.test.js`：**25 / 25 通过**。新增 `listNotes` 的 type 筛选、types facets、noteIndex 单测，HTTP `?type=` / `?type` 与鉴权回归，以及 `gitnote_list({ type })` 用例。
 - 四个真实 `client.js` DOM 回归脚本全部通过：
   - `client-type-filter-dom.mjs`：`CLIENT_TYPE_FILTER_DOM_OK`（自绘下拉 DOM/CSS token、无原生 `select`、展开/Escape/点外关闭、ArrowDown/Enter 键盘选择、活动项 `scrollIntoView({block:'nearest'})`、选项与篇数、筛选请求、搜索 AND 类型、当前打开笔记保留、筛选下跨类型 wikilink 仍可打开、空态「清除搜索和筛选」、新建笔记重置命名类型筛选并显示新笔记）。
   - `client-smoke.mjs`：`CLIENT_SMOKE_OK`。
   - `client-dom-focus.mjs`：`CLIENT_DOM_FOCUS_OK`。
   - `client-rich-dom.mjs`：`CLIENT_RICH_DOM_OK`。
-- 通过 `plugin_manager set_plugin include:tolaria-notes` 停用再启用（`application:"applied"`）加载新 `client.js` 与 Host 工具；真实只读 `tolaria_list({ type: "运营分析", limit: 2 })` 返回共 98 篇、匹配 16 篇。
+- 通过 `plugin_manager set_plugin include:gitnote-notes` 停用再启用（`application:"applied"`）加载新 `client.js` 与 Host 工具；真实只读 `gitnote_list({ type: "运营分析", limit: 2 })` 返回共 98 篇、匹配 16 篇。
 - 运行中的 DSH 窗口（CUA 可访问性树，验证后已还原）：第一版原生下拉已在运行界面验证类型选项、篇数、运营分析 16 / 98、搜索「留存」+ 类型「运营分析」8 / 98 与恢复。最终自绘 combobox 在运行界面验证：`ComboBox` 名称「类型 全部类型 (98)」、值「全部类型 (98)」、`automationId=tn-type-filter`；展开后为 10 个 `ListItem`（`tn-type-option-0…9`，全部类型 (98)、运营分析 (16)、设计理论 (15)、数值设计 (15)、技术笔记 (11)、游戏拆解 (11)、系统策划 (10)、AI相关 (10)、Type (9)、未分类 (1)）；Invoke「运营分析 (16)」后 `ComboBox` 值为「运营分析 (16)」、「匹配 16 / 98 篇」、列表 16 篇；恢复「全部类型 (98)」后「共 98 篇」并返回对话。
 - 截图：CUA `getScreenshot` 仍返回 `WINDOW_CHANGED`，故未做真实窗口像素级或亮暗主题对比；视觉证据限于可访问性树、主题 token/CSS 审查与 DOM 回归。真实知识库未写入，未提交。
 
@@ -152,7 +152,7 @@
 - 真实 `client.js` + ReactDOM + jsdom + 实际 Host HTTP/`NotesEngine` 的 `node scripts/client-setup-dom.mjs .`：**`CLIENT_SETUP_DOM_OK`**。覆盖旧路径缺失提示、未配置初始页、警示框文案与样式、Desktop 预加载桥优先（`bridgeCalls:4`）而 `uiWorkspace` 未被调用、无桥时回退 `uiWorkspace.pickDirectory()`（`workspacePickerCalls:1`）、桥抛出原始 `directory-picker/unavailable` 时只显示本地化提示并聚焦手动路径框、选普通目录就地报错、选真实临时 Git 仓库后保存并切换新引擎进入工作台并显示仓库内笔记、GitHub 父目录通过桥选择并可手动改写、克隆位置选择器失败时给出专属提示、非 GitHub 链接拒绝不发克隆、克隆中按钮/输入禁用与忙碌文案、克隆完成后保存并打开克隆仓库中的笔记。
 - 同一脚本还覆盖恢复路径：① Host 已持久化并重启但 POST 响应丢失（fetch 在收到真实响应后抛网络错误），客户端通过 `GET /setup` 发现新实例 ready 并进入工作台，无错误提示；② POST 已被接受但新 Host 超过轮询期限仍未 ready，只显示「正在等待新知识库就绪」等待卡、隐藏两张表单，点击「重新检查」后 Host 变 ready 并进入工作台，模拟 POST 只发生 1 次且没有再次克隆；③ 请求在到达 Host 前网络失败且无法确认就绪，只显示「暂时无法确认连接结果」中立等待卡，没有把未确认写成失败，也没有留下可重复提交的表单。仅目录选择和远端克隆网络边界使用测试替身，持久化以切换到新配置的 `NotesEngine` 模拟 DSH 重启。
 - 原有四个可选回归脚本重新运行全部通过：`CLIENT_SMOKE_OK`、`CLIENT_DOM_FOCUS_OK`、`CLIENT_RICH_DOM_OK`、`CLIENT_TYPE_FILTER_DOM_OK`。
-- 运行中的 DSH `0.3.0-rc.5` 通过 `plugin_manager set_plugin(include:tolaria-notes, enabled:true)` 重新组合成功（`application:"applied"`，无警告），Host 新代码生效：`tolaria_list` 现在返回「尚未配置游戏笔记的知识库。请先在游戏笔记页面选择一个 Git 仓库，或克隆 GitHub 仓库。」；当时 `sidebar.footer.action` 的 `tolaria-notes-open` 仍为 active（该入口随后已迁至侧栏顶部的全局面板，见下一节）。
+- 运行中的 DSH `0.3.0-rc.5` 通过 `plugin_manager set_plugin(include:gitnote-notes, enabled:true)` 重新组合成功（`application:"applied"`，无警告），Host 新代码生效：`gitnote_list` 现在返回「尚未配置游戏笔记的知识库。请先在游戏笔记页面选择一个 Git 仓库，或克隆 GitHub 仓库。」；当时 `sidebar.footer.action` 的 `gitnote-notes-open` 仍为 active（该入口随后已迁至侧栏顶部的全局面板，见下一节）。
 
 ### UX 审查与修复
 
@@ -173,16 +173,16 @@
 ### 改动
 
 - 用户反馈：底部「游戏笔记」入口离常用的上方导航太远，要求放到上面。
-- `src/client/entry.js` 移除旧的 `sidebar.footer.action` 按钮组件、`tolaria-notes-open` id、专用 `FOOTER_CSS`/`tn-footer-*` 样式与 `footerLabel` 键；不再由插件自己绘制底部按钮或调用 `layout.selectPanel`。
-- 改用 DSH 一等全局面板协议（见已安装的 `@deepseek-ai/dsh-client-ui-sidebar` README「Global panel entries」）：在根级 `sidebar.panellist` 列表注册 `id: 'tolaria-notes'`、`order: -10`、locale-aware `label: () => '游戏笔记' / 'Game notes'`，组件 `PanelEntryIcon({ size, active })` 只输出按 `size` 缩放的 SVG 图标。相同 id 已注册在根级 `main` keyed slot。侧栏统一提供行按钮、标签、选中态、折叠轨、键盘行为、悬停取消固定/固定等。
+- `src/client/entry.js` 移除旧的 `sidebar.footer.action` 按钮组件、`gitnote-notes-open` id、专用 `FOOTER_CSS`/`tn-footer-*` 样式与 `footerLabel` 键；不再由插件自己绘制底部按钮或调用 `layout.selectPanel`。
+- 改用 DSH 一等全局面板协议（见已安装的 `@deepseek-ai/dsh-client-ui-sidebar` README「Global panel entries」）：在根级 `sidebar.panellist` 列表注册 `id: 'gitnote-notes'`、`order: -10`、locale-aware `label: () => '游戏笔记' / 'Game notes'`，组件 `PanelEntryIcon({ size, active })` 只输出按 `size` 缩放的 SVG 图标。相同 id 已注册在根级 `main` keyed slot。侧栏统一提供行按钮、标签、选中态、折叠轨、键盘行为、悬停取消固定/固定等。
 - `scripts/client-smoke.mjs` 更新为断言新 slot、同 id、顶部 `order: -10`、本地化标签、图标尺寸与无嵌套 button；其余界面回归共用真实 `client.js` 自动覆盖新注册。`README.md`、`scripts/README.md` 同步位置说明。
 
 ### 验证结果
 
 - `node scripts/build-client.mjs`：重建 `client.js`（785 KiB）；`node --test test/*.test.js`：**33 / 33 通过**。
-- 重新组合当前运行的 DSH（`changed:true`、`application:"applied"`、`warnings:[]`）后，`cordis_inspect` 实时读取 `sidebar.panellist.occupants`：`tolaria-notes`（`order:-10`, `active:true`）排在 `plugins`（`0`, `active:true`）与 `schedules`（`10`, `active:true`）之前，是顶部第一个全局面板行。
-- 同一实时检查中 `sidebar.footer.action.occupants` 只剩内置 `cordis-panel` 与 `opencode-go-sidebar-quota`，旧的 `tolaria-notes-open` 已消失；`main.occupants` 仍含 `tolaria-notes`（`active:true`），与侧栏 id 对应。
-- 五个真实构建产物 UI 回归全部通过：`CLIENT_SMOKE_OK`（`registeredSlots: ["sidebar.panellist:tolaria-notes","main:tolaria-notes"]`）、`CLIENT_DOM_FOCUS_OK`、`CLIENT_RICH_DOM_OK`、`CLIENT_TYPE_FILTER_DOM_OK`、`CLIENT_SETUP_DOM_OK`。
+- 重新组合当前运行的 DSH（`changed:true`、`application:"applied"`、`warnings:[]`）后，`cordis_inspect` 实时读取 `sidebar.panellist.occupants`：`gitnote-notes`（`order:-10`, `active:true`）排在 `plugins`（`0`, `active:true`）与 `schedules`（`10`, `active:true`）之前，是顶部第一个全局面板行。
+- 同一实时检查中 `sidebar.footer.action.occupants` 只剩内置 `cordis-panel` 与 `opencode-go-sidebar-quota`，旧的 `gitnote-notes-open` 已消失；`main.occupants` 仍含 `gitnote-notes`（`active:true`），与侧栏 id 对应。
+- 五个真实构建产物 UI 回归全部通过：`CLIENT_SMOKE_OK`（`registeredSlots: ["sidebar.panellist:gitnote-notes","main:gitnote-notes"]`）、`CLIENT_DOM_FOCUS_OK`、`CLIENT_RICH_DOM_OK`、`CLIENT_TYPE_FILTER_DOM_OK`、`CLIENT_SETUP_DOM_OK`。
 
 ### 验证边界
 
@@ -215,7 +215,7 @@
 
 - 用户要求入口名称由「游戏笔记」改为「云端笔记」，Git 仓库名由 `GameNote` 改为 `DSH-GitNote`。
 - 界面与面向用户的文案统一更名：侧栏全局面板 `entryLabel`、主面板标题、首次引导说明、空态提示、Agent 工具描述/guidance、Host 错误提示、插件元数据 `locale/zh.json` 与 `locale/en.json`（英文显示名改为 `Cloud notes`）、`package.json` 描述与仓库 URL。`README.md` 的标题、使用步骤、克隆 URL、开发命令和默认克隆父目录也全部改为新名称；默认克隆位置由 `~/GameNotes` 改为 `~/DSH-GitNote`。
-- 为兼容已有安装、配置和会话，保留内部标识：npm 包名 `@local/dsh-tolaria-notes`、bundle row id `tolaria-notes`、`tolaria_*` 工具名、`/api/game-notes/*` 路径、localStorage 键 `dsh.tolaria-notes.*` 和 `tn-*` CSS 前缀不变。`README.md` 新增说明，避免用户误以为这些也需要改。
+- 为兼容已有安装、配置和会话，保留内部标识：npm 包名 `@local/dsh-gitnote-notes`、bundle row id `gitnote-notes`、`gitnote_*` 工具名、`/api/game-notes/*` 路径、localStorage 键 `dsh.gitnote-notes.*` 和 `tn-*` CSS 前缀不变。`README.md` 新增说明，避免用户误以为这些也需要改。
 - 历史验证记录中「游戏笔记」是当时的称呼，保留原文以如实保留历史；本节是当前名称。
 
 ### GitHub 仓库改名与链接
@@ -227,7 +227,7 @@
 
 - `node scripts/build-client.mjs`：重建 `client.js`（785 KiB）；`node --test test/*.test.js`：**33 / 33 通过**，其中本地化元数据断言已更新为 `云端笔记` / `Cloud notes`，默认克隆父目录断言已更新为 `DSH-GitNote`。
 - 五个真实客户端回归通过：`CLIENT_DOM_FOCUS_OK`（含同步提示自动收起）、`CLIENT_RICH_DOM_OK`、`CLIENT_TYPE_FILTER_DOM_OK`、`CLIENT_SETUP_DOM_OK`（新的默认克隆目录 `DSH-GitNote`）、`CLIENT_SMOKE_OK`。`CLIENT_SMOKE_OK` 首次与其他重测试并行时在既有的临时 Git `fetching` 等待处超时，单独重跑通过；未改动同步代码或测试断言。`CLIENT_SMOKE_OK` 同时确认侧栏 `sidebar.panellist` 的标签返回「云端笔记」。
-- 全仓库检索（排除生成文件 `client.js`、无旧品牌引用的 `package-lock.json` 和明确为历史记录的本文件）已无 `游戏笔记`、`Game notes`、`GameNote`、`GameNotes` 残留；内部 `/api/game-notes/*`、`tolaria_*` 等兼容标识按设计保留。
+- 全仓库检索（排除生成文件 `client.js`、无旧品牌引用的 `package-lock.json` 和明确为历史记录的本文件）已无 `游戏笔记`、`Game notes`、`GameNote`、`GameNotes` 残留；内部 `/api/game-notes/*`、`gitnote_*` 等兼容标识按设计保留。
 - 本地提交并推送到更新后的 `origin/main`；提交哈希与远端校验结果见最终交付说明。
 
 ## 标准发布包与社区分发准备（2026-12-26）
@@ -236,17 +236,17 @@
 
 - 公开包名改为 `dsh-plugin-cloud-notes`，`private:false`，新增 `license: MIT`、`author`、`homepage`、`bugs`、`keywords`、`publishConfig.access: public`、`main: ./dist/index.js` 与完整 `exports`（`.`、`./client`、`./locale/*.json`、`./icon`、`./package.json`）。
 - Host 新增 `scripts/build-host.mjs`（esbuild，Node ESM，内置模块外置），产物 `dist/index.js`（约 87 KiB）与 `client.js` 一起提交，安装者无需构建。`scripts/build-client.mjs` 的模块加载器 id 同步改为公开包名。
-- `cordis.patch.yml` 的 `name` 改为 `dsh-plugin-cloud-notes`；保留 `id: tolaria-notes` 以兼容已保存的配置。发布清单 `files` 只包含 `dist`、`client.js`、补丁、locale、图标、截图、中英文 README、`screenshots.json`、`LICENSE`、`THIRD_PARTY_NOTICES.md`；不打包 `src/`、`scripts/`、`test/`、`docs/`、`contrib/` 或 `node_modules/`。
+- `cordis.patch.yml` 的 `name` 改为 `dsh-plugin-cloud-notes`；保留 `id: gitnote-notes` 以兼容已保存的配置。发布清单 `files` 只包含 `dist`、`client.js`、补丁、locale、图标、截图、中英文 README、`screenshots.json`、`LICENSE`、`THIRD_PARTY_NOTICES.md`；不打包 `src/`、`scripts/`、`test/`、`docs/`、`contrib/` 或 `node_modules/`。
 - 新增 MIT `LICENSE`、由实际打包进 `client.js` 的 8 个第三方库原始许可文本生成的 `THIRD_PARTY_NOTICES.md`、英文 `README.en.md`、发布手册 `PUBLISHING.md`、社区投稿 YAML 与 PR 说明。
 - 新增 `assets/icon.png`（由原 `icon.svg` 栅格化的 512×512 PNG）与两张 1600×1000 截图：工作台阅读视图、首次引导。截图用真实 `client.js` 在实际 Chrome 无头浏览器中渲染，数据是明确标为 demo 的测试笔记，没有使用用户真实知识库内容，也没有修改运行中的 DSH 页面。`screenshots.json` 以仓库相对路径列出两张截图。
 
 ### 发布前验证
 
 - 分段运行全部测试：`git-sync.test.js` 5/5；其余 6 个测试文件 28/28（合计 **33 / 33**）。测试在重负载并行执行时首次在既有 Git 测试等待处超时；单独或拆分重跑均通过，未改动同步逻辑。
-- `scripts/client-smoke.mjs` 在公开包名重建后重新通过：`CLIENT_SMOKE_OK`，`registeredSlots` 仍为 `sidebar.panellist:tolaria-notes` / `main:tolaria-notes`，模块加载器 id 断言为 `dsh-plugin-cloud-notes`。
+- `scripts/client-smoke.mjs` 在公开包名重建后重新通过：`CLIENT_SMOKE_OK`，`registeredSlots` 仍为 `sidebar.panellist:gitnote-notes` / `main:gitnote-notes`，模块加载器 id 断言为 `dsh-plugin-cloud-notes`。
 - 因为系统 PATH 上的 Hermes npm 缺失内部模块，临时在 `%TEMP%\dsh-publish-tools` 安装 npm 12.2.3 并用 DSH 自带 Node 运行打包命令。`npm pack --dry-run --json` 与真实 `npm pack --pack-destination .tmp/release` 成功：**15 个文件**、package size 498,485 bytes、unpacked 1,224,758 bytes、SHA-1 shasum `1710c089eb8d382166003af31ab09607de6dcec1`、integrity `sha512-k6zHx3E1twUtfQJqLAvcjYh+gL3c1Ke3Gdnd88Ck0xksptYsn8Bd201S2iiCkJ+OmijpkGzfLYzttD7ctut8Hw==`。列表与预期完全一致，无 `.env`、token、个人路径、`src/`、`test/`、`scripts/`、`docs/`、`contrib/`。
 - 在隔离的临时 `DSH_HOME` 中执行 `dsh plugin --profile cloudnotes-smoke add <tarball>` 成功，`--dump-config` 显示 `# == dsh-plugin-cloud-notes` 与 `name: dsh-plugin-cloud-notes`；安装后的包解析 `.`→`dist/index.js`、`./client`→`client.js`、locale、icon、package.json 全部成功，ESM 导入导出 `apply`/`inject:["tools","webServer"]`。隔离 profile 与临时工具目录仅用于测试，不改变用户真实 DSH_HOME。
-- 本机真实 profile 的旧本地链接 `@local/dsh-tolaria-notes` 已用 `plugin_manager remove_bundle` 移除，并以 `plugin_manager install_bundle D:\UGit\GameNote` 安装新包 `dsh-plugin-cloud-notes`；用户已保存的 `tolaria-notes` 配置块中 `name` 同步迁移为新包名（`vaultPath` 保持原值，备份位于忽略目录 `.tmp/profile-backup`）。随后只读 `tolaria_list(limit:1)` 成功读取已配置的知识库，确认原配置未丢失；`total=98`。旧 junction 清理后工作区与 profile 链接均有效。
+- 本机真实 profile 的旧本地链接 `@local/dsh-gitnote-notes` 已用 `plugin_manager remove_bundle` 移除，并以 `plugin_manager install_bundle D:\UGit\GameNote` 安装新包 `dsh-plugin-cloud-notes`；用户已保存的 `gitnote-notes` 配置块中 `name` 同步迁移为新包名（`vaultPath` 保持原值，备份位于忽略目录 `.tmp/profile-backup`）。随后只读 `gitnote_list(limit:1)` 成功读取已配置的知识库，确认原配置未丢失；`total=98`。旧 junction 清理后工作区与 profile 链接均有效。
 - 敏感信息扫描（`gh[pousr]_...`、`github_pat_...`、`npm_...`、`sk-...`、私钥头、个人路径）在待发布文本/产物中均为 0 命中。
 
 ### 分发状态
@@ -255,3 +255,12 @@
 - **npm 已发布并验证**：用户完成 npm 网页登录并提供仅用于发布的 Granular Access Token 后，`npm whoami` 返回 `musacn`。首次直接 `npm publish --access public` 因 `prepublishOnly` 中既有临时 Git 测试的 Windows `EBUSY` 清理抖动失败（未上传）；随后在已分别跑过 33 项测试、已由 `prepublish` 重建并核对过 tarball 的前提下以 `npm publish --access public --ignore-scripts` 上传成功。registry 经过短暂的 `0.0.0-stage` 处理后确认 `dist-tags.latest = 1.0.0`，`npm view dsh-plugin-cloud-notes version dist.tarball dist.shasum repository license` 返回 `1.0.0`、`https://registry.npmjs.org/dsh-plugin-cloud-notes/-/dsh-plugin-cloud-notes-1.0.0.tgz`、`1710c089eb8d382166003af31ab09607de6dcec1`、`git+https://github.com/linezuhaichao-debug/DSH-GitNote.git`、`MIT`，tarball HEAD 为 HTTP 200。npm 自动把发布的 repository URL 规范成 `git+https`，属于等价写法。
 - **新 npm 包安装实测**：在隔离 `DSH_HOME` 临时 profile 中执行 `dsh plugin --profile npm-smoke add dsh-plugin-cloud-notes@1.0.0` 成功。pnpm 因版本刚发布不足 24 小时自动把该版本加入临时 profile 的 `minimumReleaseAgeExclude`；`--dump-config` 显示 `# == dsh-plugin-cloud-notes` 与正确安装行。发布包未被写入真实笔记目录。
 - **社区 PR 已提交并通过检查**：仓库 `created_at=2026-12-25T06:40:06Z`，到 `2026-12-26T14:50 HKT` 已满 24 小时；fork `linezuhaichao-debug/awesome-dsh-plugin` 的 `add-dsh-gitnote` 分支只新增 `data/plugins/linezuhaichao-debug__DSH-GitNote.yml`。已创建 [awesome-dsh-plugin PR #26770](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin/pull/26770)，GitHub Actions `check` 于 14:54 HKT 通过，`mergeable=MERGEABLE`、`mergeStateStatus=CLEAN`，等待维护者合并。`icon` 与截图 raw URL 已验证 HTTP 200；npmmirror 同步接口已返回 ok，且镜像元数据 HTTP 200。
+
+## 内部标识统一更名为 gitnote（2026-12-26）
+
+- 用户要求：全仓中旧品牌名的相关引用全部改为 `gitnote`。对全部 28 个受版本控制的文本文件执行大小写变体替换，随后重建 `dist/index.js` 与 `client.js`：小写标识/工具名/键改为 `gitnote`，标识符中的首字母大写改为 `GitNote`，环境变量全大写改为 `GITNOTE`。旧名称在受版本控制的工作树文本中零残留，仅已发布的历史 Git 提交和 npm 上已发布的 1.0.0 tarball 保留旧内容（本次未重写历史、未发布新版本）。
+- 关键契约同步更新：`cordis.patch.yml` 的插件行 id 为 `gitnote-notes`；六个工具改为 `gitnote_list`、`gitnote_read`、`gitnote_create`、`gitnote_update`、`gitnote_delete`、`gitnote_sync`；HTTP 请求头为 `x-dsh-gitnote-notes`；Host 处理函数/路由注册函数改为 `createGitNoteHttpHandler` / `registerGitNoteRoutes`；localStorage 键前缀为 `dsh.gitnote-notes.*`。公开 npm 包名 `dsh-plugin-cloud-notes`、云端笔记显示名、`/api/game-notes/*` 路由与 `tn-*` CSS 类保持不变（其中本就不含旧品牌名）。
+- 实际 DSH profile 的 `cordis.patch.yml` 中旧行 id 已迁移为 `gitnote-notes`，`vaultPath` 保持原值；热重载后 `gitnote_list(limit:1)` 直接成功，说明工具注册、引擎配置与原知识库访问均正常。
+- 截图渲染示例中的工具名同步改为 `gitnote_list`，并重新生成 `assets/screenshots/workspace-reading.png`（1600×1000）；第一方截图内不再出现旧品牌名。
+- 验证：拆分运行 `node --test` 共 **33 / 33 通过**（非 Git 测试 28 项 + Git 测试 5 项）；五个真实客户端回归（smoke 输出槽位为 `sidebar.panellist:gitnote-notes` / `main:gitnote-notes`、焦点、富文本、类型筛选、首次引导）全部通过。
+- 版本与发布说明：本地 `package.json` 版本仍为 `1.0.0`。npm registry 上已发布的 `dsh-plugin-cloud-notes@1.0.0` 是更名前的构建；若要把 gitnote 标识同步到 npm，需要提升版本（建议 `1.1.0` 或更高）后重新发布。本次只按要求修改并推送仓库，没有擅自发布新版本。

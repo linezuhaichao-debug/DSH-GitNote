@@ -3,9 +3,9 @@ import { createRequire } from 'node:module'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const project = path.resolve(process.argv[2] || 'dsh-tolaria-notes')
-const runtimeDir = process.env.TOLARIA_UI_TEST_RUNTIME
-  ? path.resolve(process.env.TOLARIA_UI_TEST_RUNTIME)
+const project = path.resolve(process.argv[2] || 'dsh-gitnote-notes')
+const runtimeDir = process.env.GITNOTE_UI_TEST_RUNTIME
+  ? path.resolve(process.env.GITNOTE_UI_TEST_RUNTIME)
   : path.resolve(project, '..', '.client-test-runtime')
 const runtimeRequire = createRequire(path.join(runtimeDir, 'package.json'))
 const { JSDOM } = runtimeRequire('jsdom')
@@ -55,7 +55,7 @@ loadedModule.factory((name) => {
   if (name === 'react') return React
   throw new Error('unexpected require ' + name)
 }).apply(ctx)
-const Main = registered.get('main:tolaria-notes')
+const Main = registered.get('main:gitnote-notes')
 assert.ok(Main)
 
 const now = new Date().toISOString()

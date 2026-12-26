@@ -2,7 +2,7 @@ import { NoteError, errorPayload } from './errors.js'
 import { cloneGitHubVault, inspectVaultSetup, parseGitHubRepoUrl, validateLocalVault } from './setup.js'
 
 export const HTTP_PREFIX = '/api/game-notes'
-export const HTTP_HEADER = 'x-dsh-tolaria-notes'
+export const HTTP_HEADER = 'x-dsh-gitnote-notes'
 const MAX_BODY_BYTES = 8 * 1024 * 1024
 
 function sendJson(res, status, payload) {
@@ -73,7 +73,7 @@ function requireString(body, key) {
 }
 
 /** The Node-style handler used by DSH's authenticated Web server. */
-export function createTolariaHttpHandler(engine, {
+export function createGitNoteHttpHandler(engine, {
   logger = undefined,
   saveVaultPath = undefined,
   cloneGitHub = cloneGitHubVault,
@@ -91,13 +91,13 @@ export function createTolariaHttpHandler(engine, {
     }
   }
 
-  return async function handleTolariaRequest(req, res, peer) {
+  return async function handleGitNoteRequest(req, res, peer) {
     try {
       if (peer?.principal?.kind !== 'owner') {
         sendJson(res, 403, { ok: false, error: { code: 'forbidden', message: '只允许已登录的本机 owner 操作笔记。' } })
         return
       }
-      const url = new URL(req.url || '/', 'http://tolaria-notes.invalid')
+      const url = new URL(req.url || '/', 'http://gitnote-notes.invalid')
       const suffix = url.pathname.startsWith(HTTP_PREFIX) ? url.pathname.slice(HTTP_PREFIX.length) : ''
       const method = String(req.method || 'GET').toUpperCase()
       // Images are loaded by plain <img> tags, which cannot add the custom
@@ -241,17 +241,17 @@ export function createTolariaHttpHandler(engine, {
       res.setHeader('allow', 'GET, POST')
       sendJson(res, 405, { ok: false, error: { code: 'method_not_allowed', message: '不支持的 HTTP 方法。' } })
     } catch (error) {
-      logger?.warn?.(`[tolaria-notes] HTTP 请求失败：${error?.message || error}`)
+      logger?.warn?.(`[gitnote-notes] HTTP 请求失败：${error?.message || error}`)
       sendError(res, error, engine)
     }
   }
 }
 
-export function registerTolariaRoutes(ctx, engine, { logger = undefined, ...options } = {}) {
+export function registerGitNoteRoutes(ctx, engine, { logger = undefined, ...options } = {}) {
   return ctx.webServer.register({
     kind: 'prefix',
     path: HTTP_PREFIX,
     auth: 'required',
-    handler: createTolariaHttpHandler(engine, { logger, ...options }),
+    handler: createGitNoteHttpHandler(engine, { logger, ...options }),
   })
 }

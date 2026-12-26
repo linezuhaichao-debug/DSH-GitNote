@@ -7,9 +7,9 @@ import os from 'node:os'
 import path from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-const project = path.resolve(process.argv[2] || 'dsh-tolaria-notes')
-const runtimeDir = process.env.TOLARIA_UI_TEST_RUNTIME
-  ? path.resolve(process.env.TOLARIA_UI_TEST_RUNTIME)
+const project = path.resolve(process.argv[2] || 'dsh-gitnote-notes')
+const runtimeDir = process.env.GITNOTE_UI_TEST_RUNTIME
+  ? path.resolve(process.env.GITNOTE_UI_TEST_RUNTIME)
   : path.resolve(project, '..', '.client-test-runtime')
 const runtimeFile = path.join(runtimeDir, 'package.json')
 const runtimeRequire = createRequire(runtimeFile)
@@ -74,13 +74,13 @@ const plugin = loadedModule.factory((name) => {
 })
 assert.deepEqual(plugin.inject, ['slots', 'layout', 'locale'])
 plugin.apply(ctx)
-assert.ok(registered.has('main:tolaria-notes'))
-assert.ok(registered.has('sidebar.panellist:tolaria-notes'))
-assert.equal(registered.has('sidebar.footer.action:tolaria-notes-open'), false)
-const MainComponent = registered.get('main:tolaria-notes')
-const PanelEntryIcon = registered.get('sidebar.panellist:tolaria-notes')
+assert.ok(registered.has('main:gitnote-notes'))
+assert.ok(registered.has('sidebar.panellist:gitnote-notes'))
+assert.equal(registered.has('sidebar.footer.action:gitnote-notes-open'), false)
+const MainComponent = registered.get('main:gitnote-notes')
+const PanelEntryIcon = registered.get('sidebar.panellist:gitnote-notes')
 
-const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-ui-'))
+const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-ui-'))
 const repo = path.join(root, 'vault')
 const remote = path.join(root, 'remote.git')
 await fs.mkdir(repo)
@@ -91,8 +91,8 @@ const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], {
 }).trim()
 git(remote, 'init', '--bare', '--initial-branch=main')
 git(repo, 'init', '--initial-branch=main')
-git(repo, 'config', 'user.name', 'Tolaria UI Test')
-git(repo, 'config', 'user.email', 'tolaria-ui-test@example.invalid')
+git(repo, 'config', 'user.name', 'GitNote UI Test')
+git(repo, 'config', 'user.email', 'gitnote-ui-test@example.invalid')
 await fs.writeFile(path.join(repo, 'README.md'), '# seed\n', 'utf8')
 git(repo, 'add', '.')
 git(repo, 'commit', '-m', 'seed')
@@ -101,7 +101,7 @@ git(repo, 'push', '-u', 'origin', 'main')
 
 const { resolveConfig } = await import(pathToFileURL(path.join(project, 'src/config.js')).href)
 const { NotesEngine } = await import(pathToFileURL(path.join(project, 'src/engine.js')).href)
-const { createTolariaHttpHandler } = await import(pathToFileURL(path.join(project, 'src/http.js')).href)
+const { createGitNoteHttpHandler } = await import(pathToFileURL(path.join(project, 'src/http.js')).href)
 const engine = new NotesEngine(resolveConfig({
   vaultPath: repo, autoSync: true, syncDebounceMs: 70, pullIntervalMs: 60000,
   syncOnStart: false, watchVault: false, gitTimeoutMs: 30000,
@@ -109,7 +109,7 @@ const engine = new NotesEngine(resolveConfig({
 engine.start()
 const initial = await engine.createNote({ content: '# 界面测试\n\n原始正文\n' })
 await waitEngine('synced', 8000)
-const server = http.createServer((req, res) => void createTolariaHttpHandler(engine)(req, res, { principal: { kind: 'owner' } }))
+const server = http.createServer((req, res) => void createGitNoteHttpHandler(engine)(req, res, { principal: { kind: 'owner' } }))
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const base = `http://127.0.0.1:${server.address().port}`
 const realFetch = globalThis.fetch
@@ -142,7 +142,7 @@ try {
   let text = collectText(renderer.toJSON())
   assert.match(text, /云端笔记/)
   assert.match(text, /界面测试/)
-  // New installations open in the Tolaria-style reading view by default.
+  // New installations open in the GitNote-style reading view by default.
   assert.match(text, /阅读模式 · 任务可勾选/)
   assert.equal(renderer.root.findAllByType('textarea').length, 0)
   let richBody = renderer.root.findByProps({ className: 'tn-rich-body' })
@@ -151,11 +151,11 @@ try {
 
   const modeButton = (label) => renderer.root.findAllByType('button').find((b) => b.props['aria-pressed'] !== undefined && buttonText(b) === label)
   await act(async () => { modeButton('源码').props.onClick() })
-  assert.equal(storage.get('dsh.tolaria-notes.viewMode'), 'source')
+  assert.equal(storage.get('dsh.gitnote-notes.viewMode'), 'source')
   let textarea = renderer.root.findByType('textarea')
   assert.equal(textarea.props.value, '# 界面测试\n\n原始正文\n')
 
-  // Ctrl+\ is Tolaria's raw-mode shortcut: it toggles reading and source.
+  // Ctrl+\ is GitNote's raw-mode shortcut: it toggles reading and source.
   const pressRawShortcut = async () => {
     const rootDiv = renderer.root.findAll((node) => node.props?.className === 'tn-root' && typeof node.props.onKeyDown === 'function')[0]
     await act(async () => {
@@ -252,7 +252,7 @@ try {
   await act(async () => { renderer.unmount() })
   renderer = null
   await sleep(120)
-  assert.ok(storage.has('dsh.tolaria-notes.draft'), 'draft backup should survive a failed cleanup save')
+  assert.ok(storage.has('dsh.gitnote-notes.draft'), 'draft backup should survive a failed cleanup save')
   failUpdate = false
   await act(async () => { renderer = create(h(MainComponent, {})) })
   await waitFor(() => {
@@ -262,7 +262,7 @@ try {
   assert.equal(renderer.root.findByType('textarea').props.value, offlineText)
   await waitFor(async () => (await engine.getNote(initial.path)).content === offlineText, 6000)
   await act(async () => { await sleep(150) })
-  assert.equal(storage.has('dsh.tolaria-notes.draft'), false)
+  assert.equal(storage.has('dsh.gitnote-notes.draft'), false)
   await waitEngine('synced', 8000)
   remoteHead = git(remote, 'log', '-1', '--pretty=%s', 'main')
 
@@ -284,7 +284,7 @@ try {
   await act(async () => { renderer.unmount() })
   renderer = null
   await sleep(120)
-  assert.ok(storage.has('dsh.tolaria-notes.draft'))
+  assert.ok(storage.has('dsh.gitnote-notes.draft'))
   failUpdate = false
   await act(async () => { renderer = create(h(MainComponent, {})) })
   await waitFor(() => {
@@ -294,16 +294,16 @@ try {
   await waitFor(async () => (await engine.getNote(initial.path)).content === interleavedB, 8000)
   await act(async () => { await sleep(200) })
   await waitEngine('synced', 8000)
-  assert.equal(storage.has('dsh.tolaria-notes.draft'), false)
+  assert.equal(storage.has('dsh.gitnote-notes.draft'), false)
 
   // A first-class global panel row above Plugins: the sidebar shell owns the
   // interactive button/label, and our icon-only contribution uses the same id
   // as the main-panel key so the shell opens the registered notes workspace.
-  const panelOptions = registrationOptions.get('sidebar.panellist:tolaria-notes')
-  assert.equal(panelOptions.id, 'tolaria-notes')
+  const panelOptions = registrationOptions.get('sidebar.panellist:gitnote-notes')
+  assert.equal(panelOptions.id, 'gitnote-notes')
   assert.equal(panelOptions.order, -10)
   assert.equal(panelOptions.label(), '云端笔记')
-  assert.ok(registrationOptions.has('main:tolaria-notes'))
+  assert.ok(registrationOptions.has('main:gitnote-notes'))
   let iconRenderer
   await act(async () => { iconRenderer = create(h(PanelEntryIcon, { size: 20, active: false })) })
   const iconSvg = iconRenderer.root.findByType('svg')

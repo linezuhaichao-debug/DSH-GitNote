@@ -6,7 +6,7 @@ import test from 'node:test'
 import { NoteVault, extractTitle, normalizeNotePath, slugifyTitle } from '../src/note-vault.js'
 
 async function tempVault(t) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-vault-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-vault-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   return { root, vault: new NoteVault({ vaultPath: root }) }
 }
@@ -148,7 +148,7 @@ test('listNotes filters by frontmatter type and returns stable type facets', asy
   await assert.rejects(vault.listNotes({ type: 123 }), (error) => error.code === 'invalid_input')
 })
 
-test('generated names avoid collisions and respect Tolaria/Windows conventions', async (t) => {
+test('generated names avoid collisions and respect GitNote/Windows conventions', async (t) => {
   const { vault } = await tempVault(t)
   const a = await vault.createNote({ content: '# Same title\n\nA\n' })
   const b = await vault.createNote({ content: '# Same title\n\nB\n' })

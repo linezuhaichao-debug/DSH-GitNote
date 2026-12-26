@@ -7,7 +7,7 @@
 | 用途 | 文件 / 字段 |
 | --- | --- |
 | DSH bundle 声明 | `package.json` → `dsh.bundle.patch: "./cordis.patch.yml"` |
-| DSH 安装行 | `cordis.patch.yml` → `id: tolaria-notes`、`name: dsh-plugin-cloud-notes` |
+| DSH 安装行 | `cordis.patch.yml` → `id: gitnote-notes`、`name: dsh-plugin-cloud-notes` |
 | Host 运行时入口 | `package.json` → `main` / `exports["."]` → `dist/index.js`（由 `scripts/build-host.mjs` 打包，已提交） |
 | Web 客户端入口 | `exports["./client"]` → `client.js`（由 `scripts/build-client.mjs` 打包，已提交） |
 | 本地化与图标 | `locale/*.json`、`icon.svg`、`assets/icon.png` |
@@ -31,7 +31,7 @@ npm pack --dry-run
 - `npm run build` 重新生成 `dist/index.js` 与 `client.js`；如产物有变化，要和源码一起提交。
 - `npm pack --dry-run` 的文件列表只包含预期发布物，没有 `.env`、token、`node_modules/`、`src/`、`test/` 或 `.tmp/`。
 - `package.json`：`name` 为 `dsh-plugin-cloud-notes`，`version` 与计划发布的 tag 一致，`private` 为 `false`，`repository.url` 指向 `DSH-GitNote`，`license` 为 `MIT`。
-- `cordis.patch.yml` 中的 `name` 与 npm 包名完全一致；行 id `tolaria-notes` 与配置兼容性保持不变。
+- `cordis.patch.yml` 中的 `name` 与 npm 包名完全一致；行 id `gitnote-notes` 与配置兼容性保持不变。
 - `README.md`、`README.en.md`、本地化元数据与截图均为当前版本；截图来自真实 `client.js`，示例数据不含个人信息。
 - GitHub 仓库公开，至少 1 天龄，并已有 `dsh-plugin` topic。
 

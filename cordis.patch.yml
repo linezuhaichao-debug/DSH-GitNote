@@ -1,4 +1,4 @@
 - insert:
-    - id: tolaria-notes
+    - id: gitnote-notes
       name: dsh-plugin-cloud-notes
       config: {}

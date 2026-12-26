@@ -73,7 +73,7 @@ export function registerTools(ctx, engine) {
   const disposers = []
 
   disposers.push(ctx.tools.register({
-    name: 'tolaria_list',
+    name: 'gitnote_list',
     description: '列出或搜索用户的云端笔记库（只含 Markdown 笔记），可按 frontmatter 的 type 筛选。返回 path、标题、摘要、修改时间和 revision。整理文章前先用它查重、找相关笔记。',
     parameters: {
       type: 'object',
@@ -111,11 +111,11 @@ export function registerTools(ctx, engine) {
   }))
 
   disposers.push(ctx.tools.register({
-    name: 'tolaria_read',
+    name: 'gitnote_read',
     description: '读取一篇云端笔记的完整 Markdown 原文、标题、元数据和用于并发保护的 revision。修改或删除前先读取。',
     guidance: {
       order: 'TOOLS_SDK',
-      text: '用户的笔记库是云端笔记（Tolaria 兼容的本地 Markdown 知识库）。整理文章或保存到笔记库时，使用 tolaria_* 工具，而不是直接写 .md 文件。先用 tolaria_list 搜索查重与相关笔记，再用 tolaria_read 读取原文和 revision。tolaria_update 会整体替换原文，必须带最新的 expectedRevision；保留与本次整理无关的 YAML frontmatter、H1 和 [[wikilink]]。新文章用 tolaria_create，content 是完整 Markdown（可含 frontmatter 和 H1）。只有用户明确要求删除时才用 tolaria_delete。保存后会自动排队提交并推送到 GitHub，不需要每次调用 tolaria_sync；仅在用户要立即同步或检查同步状态时使用它。',
+      text: '用户的笔记库是云端笔记（GitNote 兼容的本地 Markdown 知识库）。整理文章或保存到笔记库时，使用 gitnote_* 工具，而不是直接写 .md 文件。先用 gitnote_list 搜索查重与相关笔记，再用 gitnote_read 读取原文和 revision。gitnote_update 会整体替换原文，必须带最新的 expectedRevision；保留与本次整理无关的 YAML frontmatter、H1 和 [[wikilink]]。新文章用 gitnote_create，content 是完整 Markdown（可含 frontmatter 和 H1）。只有用户明确要求删除时才用 gitnote_delete。保存后会自动排队提交并推送到 GitHub，不需要每次调用 gitnote_sync；仅在用户要立即同步或检查同步状态时使用它。',
     },
     parameters: {
       type: 'object',
@@ -145,7 +145,7 @@ export function registerTools(ctx, engine) {
   }))
 
   disposers.push(ctx.tools.register({
-    name: 'tolaria_create',
+    name: 'gitnote_create',
     description: '在云端笔记库中新建一篇 Markdown 笔记，并排队自动同步到 GitHub。content 是完整原文（可含 YAML frontmatter 和作为标题的第一个 H1）；不给 path 时用 H1 标题生成文件名。',
     parameters: {
       type: 'object',
@@ -181,14 +181,14 @@ export function registerTools(ctx, engine) {
   }))
 
   disposers.push(ctx.tools.register({
-    name: 'tolaria_update',
+    name: 'gitnote_update',
     description: '整体替换一篇云端笔记的 Markdown 原文，并排队自动同步到 GitHub。必须先读取笔记；expectedRevision 传上次读取得到的 revision。',
     parameters: {
       type: 'object',
       properties: {
         path: { type: 'string', description: '要更新的笔记路径。' },
         content: { type: 'string', description: '完整的新 Markdown 原文。请保留无关的 frontmatter、H1 和 wikilink。' },
-        expectedRevision: { type: 'string', description: 'tolaria_read 或 tolaria_list 返回的最新 revision，用于防止覆盖别处的修改。' },
+        expectedRevision: { type: 'string', description: 'gitnote_read 或 gitnote_list 返回的最新 revision，用于防止覆盖别处的修改。' },
       },
       required: ['path', 'content', 'expectedRevision'],
       additionalProperties: false,
@@ -219,13 +219,13 @@ export function registerTools(ctx, engine) {
   }))
 
   disposers.push(ctx.tools.register({
-    name: 'tolaria_delete',
-    description: '永久删除云端笔记库中的一篇 Markdown 笔记，并排队自动同步到 GitHub。仅在用户明确要求删除时使用。先用 tolaria_read 获取最新 revision。',
+    name: 'gitnote_delete',
+    description: '永久删除云端笔记库中的一篇 Markdown 笔记，并排队自动同步到 GitHub。仅在用户明确要求删除时使用。先用 gitnote_read 获取最新 revision。',
     parameters: {
       type: 'object',
       properties: {
         path: { type: 'string', description: '要删除的笔记路径。' },
-        expectedRevision: { type: 'string', description: 'tolaria_read 返回的最新 revision。' },
+        expectedRevision: { type: 'string', description: 'gitnote_read 返回的最新 revision。' },
       },
       required: ['path', 'expectedRevision'],
       additionalProperties: false,
@@ -259,7 +259,7 @@ export function registerTools(ctx, engine) {
   }))
 
   disposers.push(ctx.tools.register({
-    name: 'tolaria_sync',
+    name: 'gitnote_sync',
     description: '立即执行一次云端笔记库的 Git 同步（提交本地更改、拉取/合并 GitHub 更新、推送），返回最新状态。保存后本已自动排队同步，通常无需调用。',
     parameters: { type: 'object', properties: {}, additionalProperties: false },
     output: {

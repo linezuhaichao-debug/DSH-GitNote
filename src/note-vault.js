@@ -247,7 +247,7 @@ export class NoteVault {
   async _existing(relInput) {
     const requested = normalizeNotePath(relInput)
     if (!isManagedNotePath(requested)) {
-      throw new NoteError('reserved', '该路径不是可管理的笔记（Tolaria 指引文件、附件和隐藏文件不在笔记清单内）。')
+      throw new NoteError('reserved', '该路径不是可管理的笔记（GitNote 指引文件、附件和隐藏文件不在笔记清单内）。')
     }
     const rootReal = await this._rootReal()
     const abs = this._abs(requested)

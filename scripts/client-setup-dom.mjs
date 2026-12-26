@@ -12,8 +12,8 @@ import { pathToFileURL } from 'node:url'
 // remote clone network boundary; config persistence swaps to a new engine,
 // mirroring DSH restarting the plugin after configEditor.edit succeeds.
 const project = path.resolve(process.argv[2] || '.')
-const runtimeDir = process.env.TOLARIA_UI_TEST_RUNTIME
-  ? path.resolve(process.env.TOLARIA_UI_TEST_RUNTIME)
+const runtimeDir = process.env.GITNOTE_UI_TEST_RUNTIME
+  ? path.resolve(process.env.GITNOTE_UI_TEST_RUNTIME)
   : path.resolve(project, '..', '.client-test-runtime')
 const runtimeRequire = createRequire(path.join(runtimeDir, 'package.json'))
 const { JSDOM } = runtimeRequire('jsdom')
@@ -80,15 +80,15 @@ const plugin = loadedModule.factory((name) => {
   throw new Error('unexpected require ' + name)
 })
 plugin.apply(ctx)
-const Main = registered.get('main:tolaria-notes')
+const Main = registered.get('main:gitnote-notes')
 assert.ok(Main)
 
 const { resolveConfig } = await import(pathToFileURL(path.join(project, 'src/config.js')).href)
 const { NotesEngine } = await import(pathToFileURL(path.join(project, 'src/engine.js')).href)
-const { createTolariaHttpHandler } = await import(pathToFileURL(path.join(project, 'src/http.js')).href)
+const { createGitNoteHttpHandler } = await import(pathToFileURL(path.join(project, 'src/http.js')).href)
 const { cloneGitRepository, inspectVaultSetup } = await import(pathToFileURL(path.join(project, 'src/setup.js')).href)
 
-const rootDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-dom-'))
+const rootDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-setup-dom-'))
 const git = (cwd, ...args) => execFileSync('git', ['-C', cwd, ...args], {
   encoding: 'utf8',
   env: { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never', LANG: 'C', LC_ALL: 'C' },
@@ -98,8 +98,8 @@ async function makeRepo(name, noteName, title, body) {
   const repo = path.join(rootDir, name)
   await fs.mkdir(repo, { recursive: true })
   git(repo, 'init', '--initial-branch=main')
-  git(repo, 'config', 'user.name', 'Tolaria Setup UI Test')
-  git(repo, 'config', 'user.email', 'tolaria-setup-ui@example.invalid')
+  git(repo, 'config', 'user.name', 'GitNote Setup UI Test')
+  git(repo, 'config', 'user.email', 'gitnote-setup-ui@example.invalid')
   await fs.writeFile(path.join(repo, noteName), `# ${title}\n\n${body}\n`, 'utf8')
   git(repo, 'add', '.')
   git(repo, 'commit', '-m', 'seed notes')
@@ -146,7 +146,7 @@ let cloneImpl = async (options) => {
 }
 
 const server = http.createServer((req, res) => {
-  const handler = createTolariaHttpHandler(activeEngine, {
+  const handler = createGitNoteHttpHandler(activeEngine, {
     saveVaultPath: persistVaultPath,
     inspectSetup: () => inspectVaultSetup(activeEngine.config, { homeDir: rootDir }),
     cloneGitHub: (options) => cloneImpl(options),

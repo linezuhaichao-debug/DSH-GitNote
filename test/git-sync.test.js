@@ -35,7 +35,7 @@ async function waitUntil(fn, timeoutMs = 12000) {
 }
 
 async function setup(t, { withRemote = true } = {}) {
-  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-git-'))
+  const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-git-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const seed = path.join(root, 'seed')
   const vault = path.join(root, 'vault')
@@ -48,8 +48,8 @@ async function setup(t, { withRemote = true } = {}) {
   }
   for (const repo of [seed, vault]) {
     git(repo, 'init', '--initial-branch=main')
-    git(repo, 'config', 'user.name', 'Tolaria Notes Test')
-    git(repo, 'config', 'user.email', 'tolaria-notes-test@example.invalid')
+    git(repo, 'config', 'user.name', 'GitNote Notes Test')
+    git(repo, 'config', 'user.email', 'gitnote-notes-test@example.invalid')
   }
   await fs.writeFile(path.join(seed, 'README.md'), '# Seed\n\ninitial\n', 'utf8')
   git(seed, 'add', '.')
@@ -113,20 +113,20 @@ test('note create triggers automatic commit and push to a bare GitHub-like remot
   assert.ok(suspicious.includes('.git'))
 })
 
-test('external Tolaria-style file changes trigger the watcher and auto sync', async (t) => {
+test('external GitNote-style file changes trigger the watcher and auto sync', async (t) => {
   const { vault, remote } = await setup(t)
   const engine = engineFor(vault, { watchVault: true, syncDebounceMs: 120 })
   engine.start()
   t.after(() => engine.dispose())
   await waitUntil(() => engine.status().step === 'ready' || engine.status().state === 'pending')
-  // Simulate a Markdown file saved by Tolaria or another external editor.
-  await fs.writeFile(path.join(vault, '外部编辑器新建.md'), '# 外部编辑器新建\n\nTolaria 写的正文。\n', 'utf8')
+  // Simulate a Markdown file saved by GitNote or another external editor.
+  await fs.writeFile(path.join(vault, '外部编辑器新建.md'), '# 外部编辑器新建\n\nGitNote 写的正文。\n', 'utf8')
   await waitUntil(() => {
     const s = engine.status()
     return s.state === 'synced' && s.pendingFiles === 0 && s.lastSyncAt
   }, 12000)
   assert.match(gitDir(remote, 'log', '--pretty=%s', 'main'), /Add 外部编辑器新建/)
-  assert.match(gitDir(remote, 'show', 'main:外部编辑器新建.md'), /Tolaria 写的正文/)
+  assert.match(gitDir(remote, 'show', 'main:外部编辑器新建.md'), /GitNote 写的正文/)
   assert.equal(git(vault, 'status', '--porcelain'), '')
 })
 

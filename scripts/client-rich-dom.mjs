@@ -8,9 +8,9 @@ import { pathToFileURL } from 'node:url'
 
 // Real client.js + ReactDOM + jsdom against the real Host HTTP/NotesEngine.
 // No browser download is involved; this covers DOM interactions and state.
-const project = path.resolve(process.argv[2] || 'dsh-tolaria-notes')
-const runtimeDir = process.env.TOLARIA_UI_TEST_RUNTIME
-  ? path.resolve(process.env.TOLARIA_UI_TEST_RUNTIME)
+const project = path.resolve(process.argv[2] || 'dsh-gitnote-notes')
+const runtimeDir = process.env.GITNOTE_UI_TEST_RUNTIME
+  ? path.resolve(process.env.GITNOTE_UI_TEST_RUNTIME)
   : path.resolve(project, '..', '.client-test-runtime')
 const runtimeRequire = createRequire(path.join(runtimeDir, 'package.json'))
 const { JSDOM } = runtimeRequire('jsdom')
@@ -67,14 +67,14 @@ loadedModule.factory((name) => {
   if (name === 'react') return React
   throw new Error('unexpected require ' + name)
 }).apply(ctx)
-const Main = registered.get('main:tolaria-notes')
+const Main = registered.get('main:gitnote-notes')
 assert.ok(Main)
 
 const { resolveConfig } = await import(pathToFileURL(path.join(project, 'src/config.js')).href)
 const { NotesEngine } = await import(pathToFileURL(path.join(project, 'src/engine.js')).href)
-const { createTolariaHttpHandler } = await import(pathToFileURL(path.join(project, 'src/http.js')).href)
+const { createGitNoteHttpHandler } = await import(pathToFileURL(path.join(project, 'src/http.js')).href)
 
-const vault = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-rich-dom-'))
+const vault = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-rich-dom-'))
 await fs.mkdir(path.join(vault, 'attachments'), { recursive: true })
 await fs.writeFile(path.join(vault, 'attachments', '图 片.png'), Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]))
 const engine = new NotesEngine(resolveConfig({
@@ -116,7 +116,7 @@ const noteContent = [
 ].join('\n')
 await engine.createNote({ path: '测试笔记.md', content: noteContent })
 await engine.createNote({ path: '目标笔记.md', content: '# 目标笔记\n\n另一个页面。\n\n## 另一个小节\n\n目标小节内容。\n' })
-const server = http.createServer((req, res) => void createTolariaHttpHandler(engine, {
+const server = http.createServer((req, res) => void createGitNoteHttpHandler(engine, {
   inspectSetup: async () => ({ state: 'ready', configuredPath: vault, vaultPath: vault }),
 })(req, res, { principal: { kind: 'owner' } }))
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
@@ -129,7 +129,7 @@ globalThis.fetch = (input, init) => {
 
 const container = document.getElementById('root')
 const root = createRoot(container)
-window.localStorage.setItem('dsh.tolaria-notes.last', '测试笔记.md')
+window.localStorage.setItem('dsh.gitnote-notes.last', '测试笔记.md')
 try {
   await act(async () => { root.render(h(Main, {})) })
   await waitFor(() => document.querySelector('.tn-rich-body'))
@@ -208,11 +208,11 @@ try {
   await act(async () => { modeButton('源码').click() })
   await waitFor(() => document.querySelector('textarea.tn-textarea'))
   assert.match(document.querySelector('textarea.tn-textarea').value, /- \[x\] 任务一/)
-  assert.equal(window.localStorage.getItem('dsh.tolaria-notes.viewMode'), 'source')
+  assert.equal(window.localStorage.getItem('dsh.gitnote-notes.viewMode'), 'source')
   await act(async () => { modeButton('阅读').click() })
   await waitFor(() => document.querySelector('.tn-rich-body'))
   assert.equal(document.querySelector('input.tn-task-checkbox').checked, true)
-  assert.equal(window.localStorage.getItem('dsh.tolaria-notes.viewMode'), 'rich')
+  assert.equal(window.localStorage.getItem('dsh.gitnote-notes.viewMode'), 'rich')
 
   // The source textarea's caret/selection survives a round trip through reading.
   await act(async () => { modeButton('源码').click() })
@@ -235,7 +235,7 @@ try {
     title: document.querySelector('.tn-editor-title').textContent,
     properties: document.querySelectorAll('.tn-prop-key').length,
     images: document.querySelectorAll('img.tn-rich-img').length,
-    finalMode: window.localStorage.getItem('dsh.tolaria-notes.viewMode'),
+    finalMode: window.localStorage.getItem('dsh.gitnote-notes.viewMode'),
   }))
 } finally {
   await act(async () => { root.unmount() })

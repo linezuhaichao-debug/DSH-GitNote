@@ -38,7 +38,7 @@ test('manifest, localization metadata, icon and client syntax are installable', 
 })
 
 test('Host and Client JavaScript parse cleanly', () => {
-  for (const rel of ['index.js', 'client.js', 'src/note-vault.js', 'src/git-sync.js', 'src/http.js', 'src/tools.js', 'src/engine.js', 'src/config.js']) {
+  for (const rel of ['index.js', 'client.js', 'src/note-vault.js', 'src/git-sync.js', 'src/http.js', 'src/tools.js', 'src/engine.js', 'src/config.js', 'src/setup.js']) {
     execFileSync(process.execPath, ['--check', path.join(root, rel)], { stdio: 'pipe' })
   }
   for (const rel of ['src/client/entry.js', 'src/client/rich.js']) {

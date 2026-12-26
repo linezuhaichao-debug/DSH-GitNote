@@ -43,6 +43,7 @@ assert.equal(loadedModule.id, '@local/dsh-tolaria-notes')
 
 let dicts
 const registered = new Map()
+const registrationOptions = new Map()
 const layoutCalls = []
 const locale = {
   register(ns, dictionaries) { dicts = dictionaries; return () => {} },
@@ -60,7 +61,9 @@ const ctx = {
   slots: {
     inject(name, callback) { callback(); return () => {} },
     register(options, Component) {
-      registered.set(options.name + ':' + (options.key || options.id || ''), Component)
+      const key = options.name + ':' + (options.key || options.id || '')
+      registered.set(key, Component)
+      registrationOptions.set(key, options)
       return () => {}
     },
   },
@@ -72,9 +75,10 @@ const plugin = loadedModule.factory((name) => {
 assert.deepEqual(plugin.inject, ['slots', 'layout', 'locale'])
 plugin.apply(ctx)
 assert.ok(registered.has('main:tolaria-notes'))
-assert.ok(registered.has('sidebar.footer.action:tolaria-notes-open'))
+assert.ok(registered.has('sidebar.panellist:tolaria-notes'))
+assert.equal(registered.has('sidebar.footer.action:tolaria-notes-open'), false)
 const MainComponent = registered.get('main:tolaria-notes')
-const FooterComponent = registered.get('sidebar.footer.action:tolaria-notes-open')
+const PanelEntryIcon = registered.get('sidebar.panellist:tolaria-notes')
 
 const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-ui-'))
 const repo = path.join(root, 'vault')
@@ -292,13 +296,22 @@ try {
   await waitEngine('synced', 8000)
   assert.equal(storage.has('dsh.tolaria-notes.draft'), false)
 
-  // The footer action opens the registered main panel.
-  let footerRenderer
-  await act(async () => { footerRenderer = create(h(FooterComponent, { wide: true })) })
-  const footerButton = footerRenderer.root.findByType('button')
-  await act(async () => { footerButton.props.onClick() })
-  assert.deepEqual(layoutCalls, ['tolaria-notes'])
-  await act(async () => { footerRenderer.unmount() })
+  // A first-class global panel row above Plugins: the sidebar shell owns the
+  // interactive button/label, and our icon-only contribution uses the same id
+  // as the main-panel key so the shell opens the registered notes workspace.
+  const panelOptions = registrationOptions.get('sidebar.panellist:tolaria-notes')
+  assert.equal(panelOptions.id, 'tolaria-notes')
+  assert.equal(panelOptions.order, -10)
+  assert.equal(panelOptions.label(), '游戏笔记')
+  assert.ok(registrationOptions.has('main:tolaria-notes'))
+  let iconRenderer
+  await act(async () => { iconRenderer = create(h(PanelEntryIcon, { size: 20, active: false })) })
+  const iconSvg = iconRenderer.root.findByType('svg')
+  assert.equal(iconSvg.props.width, 20)
+  assert.equal(iconSvg.props.height, 20)
+  assert.equal(iconRenderer.root.findAllByType('button').length, 0, 'the sidebar owns the row button')
+  await act(async () => { iconRenderer.unmount() })
+  assert.deepEqual(layoutCalls, [])
 
   console.log('CLIENT_SMOKE_OK', JSON.stringify({
     title: initial.title,

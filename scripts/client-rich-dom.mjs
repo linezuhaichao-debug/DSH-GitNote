@@ -116,7 +116,9 @@ const noteContent = [
 ].join('\n')
 await engine.createNote({ path: '测试笔记.md', content: noteContent })
 await engine.createNote({ path: '目标笔记.md', content: '# 目标笔记\n\n另一个页面。\n\n## 另一个小节\n\n目标小节内容。\n' })
-const server = http.createServer((req, res) => void createTolariaHttpHandler(engine)(req, res, { principal: { kind: 'owner' } }))
+const server = http.createServer((req, res) => void createTolariaHttpHandler(engine, {
+  inspectSetup: async () => ({ state: 'ready', configuredPath: vault, vaultPath: vault }),
+})(req, res, { principal: { kind: 'owner' } }))
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const base = `http://127.0.0.1:${server.address().port}`
 const realFetch = globalThis.fetch

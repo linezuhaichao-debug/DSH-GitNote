@@ -70,6 +70,7 @@ function json(value) {
 }
 globalThis.fetch = async (input) => {
   const url = String(input)
+  if (url.endsWith('/setup')) return json({ ok: true, setup: { state: 'ready', configuredPath: 'C:/test-vault', vaultPath: 'C:/test-vault' } })
   if (url.endsWith('/status')) return json({ ok: true, status })
   if (url.includes('/notes?')) return json({ ok: true, vault: { name: 'test-vault', path: 'C:/test-vault' }, total: 0, matched: 0, skipped: 0, query: '', notes: [] })
   throw new Error('unexpected request ' + url)
@@ -123,10 +124,29 @@ try {
   await waitFor(() => !document.querySelector('.tn-modal'))
   assert.equal(document.activeElement, newButton, 'Cancel should restore focus to the trigger')
 
+  // Clicking the sync pill opens sync details as a transient hint. It must
+  // clear itself after a few seconds, and a second click must still collapse it.
+  const syncPill = document.querySelector('.tn-sync-status')
+  assert.ok(syncPill)
+  assert.equal(syncPill.getAttribute('aria-expanded'), 'false')
+  assert.equal(document.querySelector('.tn-sync-info'), null)
+  await act(async () => { syncPill.click() })
+  await waitFor(() => document.querySelector('.tn-sync-info'))
+  assert.equal(syncPill.getAttribute('aria-expanded'), 'true')
+  assert.match(document.querySelector('.tn-sync-info').textContent, /test\/repo/)
+  await waitFor(() => !document.querySelector('.tn-sync-info'), 7000)
+  assert.equal(syncPill.getAttribute('aria-expanded'), 'false')
+  await act(async () => { syncPill.click() })
+  await waitFor(() => document.querySelector('.tn-sync-info'))
+  await act(async () => { syncPill.click() })
+  await waitFor(() => !document.querySelector('.tn-sync-info'))
+  assert.equal(syncPill.getAttribute('aria-expanded'), 'false')
+
   console.log('CLIENT_DOM_FOCUS_OK', JSON.stringify({
     activeTag: document.activeElement.tagName,
     activeClass: document.activeElement.className,
     inertCleared: !document.querySelector('.tn-shell').hasAttribute('inert'),
+    syncInfoAutoHidden: true,
   }))
 } finally {
   await act(async () => { root.unmount() })

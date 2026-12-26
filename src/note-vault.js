@@ -206,7 +206,7 @@ function conflictError(currentRevision) {
  */
 export class NoteVault {
   constructor({ vaultPath, maxNoteBytes = 5 * 1024 * 1024, onChange = undefined }) {
-    this.vaultPath = path.resolve(vaultPath)
+    this.vaultPath = vaultPath ? path.resolve(vaultPath) : ''
     this.maxNoteBytes = maxNoteBytes
     this.onChange = onChange
   }
@@ -216,12 +216,15 @@ export class NoteVault {
   }
 
   async _rootReal() {
+    if (!this.vaultPath) {
+      throw new NoteError('vault_unavailable', '尚未配置游戏笔记的知识库。请先在游戏笔记页面选择一个 Git 仓库，或克隆 GitHub 仓库。', undefined, 503)
+    }
     try {
       const stat = await fs.stat(this.vaultPath)
       if (!stat.isDirectory()) throw new Error('not a directory')
       return await fs.realpath(this.vaultPath)
     } catch (error) {
-      throw new NoteError('vault_unavailable', `无法读取知识库目录：${this.vaultPath}`, undefined, 503)
+      throw new NoteError('vault_unavailable', `无法读取知识库目录：${this.vaultPath}。请在游戏笔记页面重新选择 Git 仓库，或克隆 GitHub 仓库。`, undefined, 503)
     }
   }
 

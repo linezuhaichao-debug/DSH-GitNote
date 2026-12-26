@@ -19,12 +19,53 @@ function createPlugin() {
     const DRAFT_KEY = 'dsh.tolaria-notes.draft'
     const VIEW_MODE_KEY = 'dsh.tolaria-notes.viewMode'
     const AUTOSAVE_MS = 800
+    const SYNC_INFO_AUTO_HIDE_MS = 5000
     const ATTACHMENT_BASE = API_PREFIX + '/attachment'
 
     const TEXT = {
-      footerLabel: ['游戏笔记', 'Game notes'],
+      entryLabel: ['游戏笔记', 'Game notes'],
       title: ['游戏笔记', 'Game notes'],
       back: ['返回对话', 'Back to conversation'],
+      setupChecking: ['正在检查知识库设置…', 'Checking note vault settings…'],
+      setupLoadFailed: ['无法读取知识库设置：{message}', 'Could not read note vault settings: {message}'],
+      setupTitle: ['先连接一个笔记仓库', 'Connect a notes repository'],
+      setupIntro: ['游戏笔记会直接读写本地 Markdown 文件，并通过 Git 与 GitHub 同步。首次使用，请选择一个已有的 Git 仓库目录，或粘贴 GitHub 仓库链接克隆到本机。', 'Game notes reads and writes local Markdown files directly and syncs them through Git and GitHub. To get started, choose an existing Git repository folder, or paste a GitHub repository link to clone it to this computer.'],
+      setupNoticeMissing: ['之前配置的知识库目录不存在：{path}。请重新选择 Git 仓库，或用 GitHub 链接克隆。', 'The previously configured vault folder does not exist: {path}. Choose a Git repository or clone one from GitHub to continue.'],
+      setupNoticeNotDirectory: ['之前配置的路径不是文件夹：{path}。请重新选择 Git 仓库，或用 GitHub 链接克隆。', 'The previously configured path is not a folder: {path}. Choose a Git repository or clone one from GitHub to continue.'],
+      setupNoticeNotGit: ['目录「{path}」不是 Git 仓库。请选择 Git 仓库目录，或改用 GitHub 链接克隆。', 'The folder “{path}” is not a Git repository. Choose a Git repository folder or clone one from GitHub instead.'],
+      setupNoticeGitUnavailable: ['找不到可用的 Git。请先安装 Git，并确保它已加入 PATH。', 'Git is not available. Install Git and make sure it is on PATH.'],
+      setupNoticeUnavailable: ['无法读取之前配置的知识库目录：{path}。请重新选择 Git 仓库，或改用 GitHub 链接克隆。', 'The previously configured vault folder cannot be read: {path}. Choose a Git repository or clone one from GitHub instead.'],
+      setupLocalTitle: ['选择本地 Git 仓库', 'Use a local Git repository'],
+      setupLocalDesc: ['如果已经在本机克隆了笔记仓库，请选择它的文件夹。插件会在该仓库内读写笔记并执行 Git 同步。', 'If you already have a notes repository on this computer, choose its folder. The plugin reads and writes notes and runs Git sync inside that repository.'],
+      setupChooseFolder: ['选择文件夹…', 'Choose folder…'],
+      setupCheckingFolder: ['正在检查目录…', 'Checking folder…'],
+      setupOr: ['或者直接填写本机仓库的绝对路径', 'Or enter the absolute path of a local repository'],
+      setupManualPlaceholder: ['例如 D:\\Notes\\game-notes', 'For example C:\\Users\\you\\GameNotes\\my-notes'],
+      setupUsePath: ['连接', 'Connect'],
+      setupManualRequired: ['请先填写仓库目录的绝对路径。', 'Enter the absolute path of the repository folder.'],
+      setupPickerUnavailable: ['当前界面无法打开系统文件夹选择器，请在下方手动填写仓库的绝对路径。', 'The system folder picker is not available here. Enter the repository’s absolute path below instead.'],
+      setupParentPickerUnavailable: ['当前界面无法打开系统文件夹选择器，请直接在输入框中填写保存位置的绝对路径，或留空使用默认位置。', 'The system folder picker is not available here. Enter an absolute save location in the field instead, or leave it empty to use the default.'],
+      setupGithubTitle: ['从 GitHub 克隆', 'Clone from GitHub'],
+      setupGithubDesc: ['粘贴 GitHub 仓库主页链接。插件会调用本机 Git 克隆仓库，并使用本机已有的 GitHub 凭据。', 'Paste a GitHub repository link. Game notes clones it with local Git and your existing GitHub credentials.'],
+      setupGithubLabel: ['GitHub 仓库链接', 'GitHub repository link'],
+      setupGithubPlaceholder: ['https://github.com/用户名/仓库名', 'https://github.com/user/repository'],
+      setupGithubRequired: ['请粘贴 GitHub 仓库链接。', 'Paste a GitHub repository link.'],
+      setupCloneLocation: ['保存位置（留空使用默认位置）', 'Save location (leave empty for default)'],
+      setupCloneParent: ['将在此位置创建以仓库名命名的文件夹：{path}', 'A folder named after the repository will be created here: {path}'],
+      setupChangeLocation: ['更改位置…', 'Change location…'],
+      setupCloneAction: ['克隆并连接', 'Clone and connect'],
+      setupCloning: ['正在克隆…', 'Cloning…'],
+      setupOpeningVault: ['正在打开知识库…', 'Opening vault…'],
+      setupReadyTimeout: ['设置已提交，但新知识库尚未就绪。请稍等片刻后重新检查，或重新打开「游戏笔记」。', 'The settings were submitted, but the new vault is not ready yet. Wait a moment and check again, or reopen Game notes.'],
+      setupPendingTitle: ['正在等待新知识库就绪', 'Waiting for the new vault'],
+      setupPendingBody: ['配置已提交，DSH 正在重新加载知识库。请点击「重新检查」；在确认之前请不要重复克隆同一个仓库。', 'The settings were submitted and DSH is reloading the vault. Choose “Check again”; do not clone the same repository again until it is confirmed.'],
+      setupPendingUncertainTitle: ['暂时无法确认连接结果', 'Connection result not confirmed yet'],
+      setupPendingUncertainBody: ['保存设置的请求在确认前中断。请点击「重新检查」查看状态；如果仍未连接，请返回后重新打开「游戏笔记」，再重新尝试连接。', 'The save request was interrupted before it could be confirmed. Choose “Check again”. If it is still not connected, go back, reopen Game notes, and try connecting again.'],
+      setupRecheck: ['重新检查', 'Check again'],
+      setupRechecking: ['正在检查状态…', 'Checking status…'],
+      setupSafetyTitle: ['连接前请留意自动同步范围', 'Important: auto-sync covers the whole repository'],
+      setupSafety: ['从 GitHub 克隆会将仓库写入你选择的保存位置。连接仓库后（默认开启自动同步），插件会自动提交并推送该仓库中的改动，包括你之前尚未提交或未跟踪的其他文件。请只选择专门用于笔记的仓库，或先提交/清理无关改动。', 'Cloning from GitHub writes the repository to the save location you choose. Once a repository is connected, auto-sync is on by default: the plugin automatically commits and pushes changes in that repository, including other files you had not committed or tracked yet. Choose a repository dedicated to notes, or commit and clean up unrelated changes first.'],
+      setupErrorGeneric: ['操作没有完成，请重试。', 'The operation did not finish. Try again.'],
       refreshList: ['刷新列表', 'Refresh list'],
       syncNow: ['立即同步', 'Sync now'],
       retry: ['重试', 'Retry'],
@@ -270,10 +311,49 @@ function createPlugin() {
 .tn-input:focus{border-color:var(--dsw-alias-brand-primary)}
 .tn-modal-error{margin:0;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.55;word-break:break-word}
 .tn-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+.tn-setup{flex:1;min-height:0;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:38px 24px 44px;scrollbar-width:thin}
+.tn-setup-inner{width:100%;max-width:840px;display:flex;flex-direction:column;gap:20px}
+.tn-setup-hero{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.tn-setup-badge{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-brand-primary);margin-bottom:2px}
+.tn-setup-title{margin:0;font-size:24px;line-height:1.35;font-weight:680;letter-spacing:-.01em}
+.tn-setup-intro{max-width:650px;margin:0;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.75}
+.tn-setup-notice{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary) 35%,transparent);border-radius:11px;background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 10%,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-state-warn-label);font-size:12.5px;line-height:1.65;overflow-wrap:anywhere}
+.tn-setup-notice-icon{display:inline-flex;flex:0 0 auto;margin-top:2px}
+.tn-setup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.tn-setup-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-bg-layer-1);box-shadow:0 10px 32px color-mix(in srgb,var(--dsw-alias-bg-base) 28%,transparent)}
+.tn-setup-card-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-brand-primary)}
+.tn-setup-card-title{margin:2px 0 0;font-size:15.5px;line-height:1.4;font-weight:650}
+.tn-setup-card-desc{margin:0;flex:1;color:var(--dsw-alias-label-tertiary);font-size:12.5px;line-height:1.7}
+.tn-setup-primary{width:100%;min-height:38px;font-size:13px;font-weight:600}
+.tn-setup-form{display:flex;flex-direction:column;gap:9px}
+.tn-setup-label{display:block;color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.5;font-weight:550}
+.tn-setup-form .tn-input{height:36px;font-size:12.5px}
+.tn-setup-form .tn-input::placeholder,.tn-setup-path .tn-input::placeholder{color:var(--dsw-alias-label-tertiary)}
+.tn-setup-form .tn-input:disabled,.tn-setup-path .tn-input:disabled{opacity:.6;cursor:not-allowed}
+.tn-setup-hint{display:block;color:var(--dsw-alias-label-tertiary);font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.tn-setup-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tn-setup-path{display:flex;align-items:center;gap:7px}
+.tn-setup-path .tn-input{flex:1;min-width:0;height:34px;font-size:12px}
+.tn-setup-path .tn-btn{flex:0 0 auto;min-height:34px;padding:6px 10px;font-size:11.5px}
+.tn-setup-error{margin:0;display:flex;align-items:flex-start;gap:6px;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.tn-setup-error-icon{display:inline-flex;flex:0 0 auto;margin-top:2px}
+.tn-setup-warning{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary) 38%,transparent);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 11%,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-label-primary);font-size:12.5px;line-height:1.7}
+.tn-setup-warning-icon{display:inline-flex;flex:0 0 auto;margin-top:3px;color:var(--dsw-alias-state-warn-primary)}
+.tn-setup-warning-title{display:block;margin-bottom:1px;color:var(--dsw-alias-state-warn-label);font-weight:650}
+.tn-setup-pending{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 24px;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-bg-layer-1);text-align:center}
+.tn-setup-pending-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-state-warn-primary)}
+.tn-setup-pending-title{margin:2px 0 0;font-size:16px;line-height:1.4;font-weight:650}
+.tn-setup-pending-desc{max-width:560px;margin:0;color:var(--dsw-alias-label-secondary);font-size:12.5px;line-height:1.75}
+.tn-setup-pending-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.tn-setup-card .tn-spinner{width:13px;height:13px;border-width:1.5px}
+.tn-setup-loading{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;color:var(--dsw-alias-label-tertiary);font-size:12.5px;text-align:center}
+.tn-setup-loading-title{color:var(--dsw-alias-label-secondary);font-size:13.5px;font-weight:600}
+.tn-setup-loading .tn-spinner{width:18px;height:18px}
 @keyframes tn-spin{to{transform:rotate(360deg)}}
 @keyframes tn-pulse{50%{opacity:.32}}
 @media (max-width:820px){.tn-sidebar{flex-basis:252px;width:252px}.tn-subtitle{max-width:200px}.tn-editor-head{padding:16px 18px 8px}.tn-textarea{padding:8px 18px 28px}.tn-note-banner{margin-left:18px;margin-right:18px}}
 @media (max-width:650px){.tn-sidebar{flex-basis:210px;width:210px}.tn-header{padding:10px 12px}.tn-header-right{gap:4px}.tn-sync-status{padding:0 8px}.tn-note-excerpt{display:none}.tn-editor-title{font-size:19px}}
+@media (max-width:760px){.tn-setup{padding:26px 16px 32px}.tn-setup-grid{grid-template-columns:1fr}.tn-setup-title{font-size:21px}.tn-setup-card-desc{flex:0 0 auto}}
 @media (max-width:620px){.tn-body{flex-direction:column}.tn-sidebar{flex:0 0 auto;width:100%;max-width:none;height:48%;min-height:330px;max-height:460px;border-right:0;border-bottom:1px solid var(--dsw-alias-border-l1)}.tn-header{flex-wrap:wrap;align-items:flex-start}.tn-header-left{flex:1 1 180px}.tn-header-right{flex-wrap:wrap;justify-content:flex-start}.tn-editor-head{flex-wrap:wrap}.tn-editor-actions{justify-content:flex-start;flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.tn-spinner,.tn-sync-status[data-state="syncing"] .tn-dot{animation:none}}
 `
@@ -400,15 +480,6 @@ function createPlugin() {
 @media (max-width:620px){.tn-rich-doc{padding:8px 16px 0}.tn-rich-scroll{padding-bottom:40px}.tn-rich-body{font-size:14.5px}.tn-rich-body h1{font-size:23px}.tn-rich-body h2{font-size:19px}.tn-rich-body h3{font-size:17px}.tn-props-body{grid-template-columns:1fr;gap:2px}.tn-prop-key{padding-top:6px}.tn-lightbox{padding:16px}.tn-lightbox-close{top:-12px;right:-6px}}
 `
 
-    const FOOTER_CSS = `
-.tn-footer-action{appearance:none;display:flex;align-items:center;gap:8px;width:100%;height:42px;margin:8px 0 0;padding:0 10px 0 8px;border:0;border-radius:12px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;cursor:pointer;overflow:hidden;text-align:left}
-.tn-footer-action:hover{background:var(--dsw-alias-interactive-bg-hover)}
-.tn-footer-action:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
-.tn-footer-action[data-wide="false"]{justify-content:center;width:36px;height:36px;margin:0;padding:0;border-radius:50%}
-.tn-footer-action[data-wide="false"] .tn-footer-label{display:none}
-.tn-footer-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-`
-
     function Icon({ children, size = 18 }) {
       return h('svg', {
         viewBox: '0 0 24 24', width: size, height: size, fill: 'none', stroke: 'currentColor',
@@ -434,6 +505,8 @@ function createPlugin() {
     function IconSave({ size = 16 }) { return h(Icon, { size }, h('path', { d: 'M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6' })) }
     function IconEye({ size = 14 }) { return h(Icon, { size }, h('path', { d: 'M2.5 12s3.5-6.5 9.5-6.5S21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z' }), h('circle', { cx: 12, cy: 12, r: 2.6 })) }
     function IconCode({ size = 14 }) { return h(Icon, { size }, h('path', { d: 'm8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16' })) }
+    function IconFolder({ size = 17 }) { return h(Icon, { size }, h('path', { d: 'M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z' })) }
+    function IconDownload({ size = 17 }) { return h(Icon, { size }, h('path', { d: 'M12 4v11m0 0 4-4m-4 4-4-4M5 20h14' })) }
 
     function Spinner() { return h('span', { className: 'tn-spinner', 'aria-hidden': true }) }
 
@@ -994,7 +1067,306 @@ function createPlugin() {
       })
     })
 
-    function MainPanel({ t, layout }) {
+    function setupNoticeText(setup, t) {
+      if (!setup) return null
+      switch (setup.state) {
+        case 'missing': return t('setupNoticeMissing', { path: setup.configuredPath })
+        case 'not_directory': return t('setupNoticeNotDirectory', { path: setup.configuredPath })
+        case 'not_git': return t('setupNoticeNotGit', { path: setup.configuredPath })
+        case 'git_unavailable': return t('setupNoticeGitUnavailable')
+        case 'unavailable': return t('setupNoticeUnavailable', { path: setup.configuredPath })
+        default: return null
+      }
+    }
+
+    function SetupChrome({ t, onBack, backDisabled = false, children }) {
+      return h('div', { className: 'tn-root' },
+        h('style', null, CSS),
+        h('div', { className: 'tn-shell' },
+          h('header', { className: 'tn-header' },
+            h('div', { className: 'tn-header-left' },
+              h('button', {
+                type: 'button', className: 'tn-icon-btn', title: t('back'), 'aria-label': t('back'),
+                disabled: backDisabled, onClick: onBack,
+              }, h(IconBack, { size: 17 })),
+              h('div', { className: 'tn-brand' },
+                h('div', { className: 'tn-brand-mark' }, h(IconBook, { size: 20 })),
+                h('div', { className: 'tn-brand-text' },
+                  h('h1', { className: 'tn-title' }, t('title')))))),
+          children))
+    }
+
+    function SetupView({ t, setup, onBack, onConnected, onProbeReady, pickDirectory }) {
+      const [localPath, setLocalPath] = useState('')
+      const [githubUrl, setGithubUrl] = useState('')
+      const [cloneParent, setCloneParent] = useState('')
+      const [busy, setBusy] = useState('')
+      const [localError, setLocalError] = useState(null)
+      const [cloneError, setCloneError] = useState(null)
+      // Set only after a save request that may have reached the Host. While
+      // pending, the forms stay hidden so nobody repeats a clone that already
+      // succeeded; the single action below only re-reads setup state.
+      const [pending, setPending] = useState(null)
+      const localInputRef = useRef(null)
+      const githubInputRef = useRef(null)
+      const parentInputRef = useRef(null)
+      const locked = Boolean(busy)
+      const notice = setupNoticeText(setup, t)
+      const effectiveParent = cloneParent.trim() || setup.defaultCloneParent || ''
+      const errorText = (error) => (error?.message ? String(error.message) : t('setupErrorGeneric'))
+
+      const connectLocal = async (selectedPath) => {
+        setLocalError(null)
+        setCloneError(null)
+        setPending(null)
+        setBusy('local')
+        let data
+        try {
+          data = await apiRequest('/setup/local', { method: 'POST', body: { path: selectedPath } })
+        } catch (error) {
+          if (error?.code === 'network_error') {
+            // Saving restarts the plugin. A dropped response does not prove
+            // failure, so ask the new instance; never resubmit automatically.
+            setBusy('opening-local')
+            try { await onConnected(); return } catch {
+              setPending({ source: 'local', uncertain: true })
+              setBusy('')
+              return
+            }
+          }
+          // Even an HTTP failure can race a successful restart. One read-only
+          // probe decides whether the vault already became ready.
+          if (typeof onProbeReady === 'function' && await onProbeReady()) return
+          setLocalError(errorText(error))
+          setBusy('')
+          return
+        }
+        setBusy('opening-local')
+        try {
+          await onConnected(data)
+          return
+        } catch {
+          // The POST returned success, so the path was accepted. If the new
+          // Host is slow, keep that fact visible and offer only a re-check.
+          setPending({ source: 'local', uncertain: false })
+          setBusy('')
+        }
+      }
+
+      const chooseLocal = async () => {
+        if (busy) return
+        setLocalError(null)
+        setCloneError(null)
+        if (typeof pickDirectory !== 'function') {
+          setLocalError(t('setupPickerUnavailable'))
+          try { localInputRef.current?.focus() } catch { /* focus is best-effort */ }
+          return
+        }
+        setBusy('picking-local')
+        let picked
+        try {
+          picked = await pickDirectory()
+        } catch {
+          setLocalError(t('setupPickerUnavailable'))
+          setBusy('')
+          // The input was disabled while the picker was pending. Focus it
+          // after React has committed busy='' and re-enabled it.
+          setTimeout(() => { try { localInputRef.current?.focus() } catch { /* focus is best-effort */ } }, 0)
+          return
+        }
+        if (typeof picked !== 'string' || !picked.trim()) {
+          setBusy('')
+          return
+        }
+        await connectLocal(picked)
+      }
+
+      const submitLocal = (event) => {
+        event.preventDefault()
+        if (busy) return
+        const value = localPath.trim()
+        if (!value) {
+          setLocalError(t('setupManualRequired'))
+          try { localInputRef.current?.focus() } catch { /* focus is best-effort */ }
+          return
+        }
+        void connectLocal(value)
+      }
+
+      const chooseCloneParent = async () => {
+        if (busy) return
+        setCloneError(null)
+        if (typeof pickDirectory !== 'function') {
+          setCloneError(t('setupParentPickerUnavailable'))
+          try { parentInputRef.current?.focus() } catch { /* focus is best-effort */ }
+          return
+        }
+        setBusy('parent')
+        let picked
+        try {
+          picked = await pickDirectory()
+        } catch {
+          setCloneError(t('setupParentPickerUnavailable'))
+          setBusy('')
+          setTimeout(() => { try { parentInputRef.current?.focus() } catch { /* focus is best-effort */ } }, 0)
+          return
+        }
+        if (typeof picked === 'string' && picked.trim()) setCloneParent(picked.trim())
+        setBusy('')
+      }
+
+      const submitClone = async (event) => {
+        event.preventDefault()
+        if (busy) return
+        const value = githubUrl.trim()
+        if (!value) {
+          setCloneError(t('setupGithubRequired'))
+          try { githubInputRef.current?.focus() } catch { /* focus is best-effort */ }
+          return
+        }
+        setLocalError(null)
+        setCloneError(null)
+        setPending(null)
+        setBusy('clone')
+        const body = { url: value }
+        const parent = cloneParent.trim()
+        if (parent) body.parentDir = parent
+        let data
+        try {
+          data = await apiRequest('/setup/clone', { method: 'POST', body })
+        } catch (error) {
+          if (error?.code === 'network_error') {
+            // The repository may already be cloned and saved even though the
+            // restart interrupted this response. Confirm, never auto-retry.
+            setBusy('opening-clone')
+            try { await onConnected(); return } catch {
+              setPending({ source: 'clone', uncertain: true })
+              setBusy('')
+              return
+            }
+          }
+          if (typeof onProbeReady === 'function' && await onProbeReady()) return
+          setCloneError(errorText(error))
+          setBusy('')
+          return
+        }
+        setBusy('opening-clone')
+        try {
+          await onConnected(data)
+          return
+        } catch {
+          setPending({ source: 'clone', uncertain: false })
+          setBusy('')
+        }
+      }
+
+      const recheckPending = async () => {
+        if (busy) return
+        setBusy('recheck')
+        try {
+          await onConnected()
+        } catch {
+          setBusy('')
+        }
+      }
+
+      let localLabel = t('setupChooseFolder')
+      if (busy === 'local') localLabel = t('setupCheckingFolder')
+      else if (busy === 'opening-local') localLabel = t('setupOpeningVault')
+      let cloneLabel = t('setupCloneAction')
+      if (busy === 'clone') cloneLabel = t('setupCloning')
+      else if (busy === 'opening-clone') cloneLabel = t('setupOpeningVault')
+      const localBusy = busy === 'picking-local' || busy === 'local' || busy === 'opening-local'
+      const cloneBusy = busy === 'clone' || busy === 'opening-clone'
+      const recheckBusy = busy === 'recheck'
+
+      return h(SetupChrome, { t, onBack, backDisabled: locked },
+        h('main', { className: 'tn-setup', 'aria-busy': locked ? 'true' : undefined },
+          h('div', { className: 'tn-setup-inner' },
+            h('div', { className: 'tn-setup-hero' },
+              h('div', { className: 'tn-setup-badge' }, h(IconBook, { size: 28 })),
+              h('h2', { id: 'tn-setup-title', className: 'tn-setup-title' }, t('setupTitle')),
+              h('p', { className: 'tn-setup-intro' }, t('setupIntro'))),
+            notice ? h('div', { className: 'tn-setup-notice', role: 'status' },
+              h('span', { className: 'tn-setup-notice-icon' }, h(IconAlert, { size: 16 })),
+              h('span', null, notice)) : null,
+            pending
+              ? h('div', { className: 'tn-setup-pending', role: 'status', 'aria-live': 'polite' },
+                h('div', { className: 'tn-setup-pending-icon' }, recheckBusy ? h(Spinner) : h(IconAlert, { size: 22 })),
+                h('h3', { className: 'tn-setup-pending-title' },
+                  t(pending.uncertain ? 'setupPendingUncertainTitle' : 'setupPendingTitle')),
+                h('p', { className: 'tn-setup-pending-desc' },
+                  t(pending.uncertain ? 'setupPendingUncertainBody' : 'setupPendingBody')),
+                h('div', { className: 'tn-setup-pending-actions' },
+                  h('button', {
+                    type: 'button', className: 'tn-btn tn-btn-primary', disabled: locked,
+                    onClick: () => { void recheckPending() },
+                  }, recheckBusy ? h(Spinner) : h(IconRefresh, { size: 15 }),
+                    h('span', null, recheckBusy ? t('setupRechecking') : t('setupRecheck'))),
+                  h('button', { type: 'button', className: 'tn-btn', disabled: locked, onClick: onBack }, t('back'))))
+              : h(React.Fragment, null,
+                h('div', { className: 'tn-setup-grid' },
+                  h('section', { className: 'tn-setup-card', 'aria-labelledby': 'tn-setup-local-title' },
+                    h('div', { className: 'tn-setup-card-icon' }, h(IconFolder, { size: 19 })),
+                    h('h3', { id: 'tn-setup-local-title', className: 'tn-setup-card-title' }, t('setupLocalTitle')),
+                    h('p', { className: 'tn-setup-card-desc' }, t('setupLocalDesc')),
+                    h('button', {
+                      type: 'button', className: 'tn-btn tn-btn-primary tn-setup-primary',
+                      disabled: locked, onClick: () => { void chooseLocal() },
+                    }, localBusy ? h(Spinner) : h(IconFolder, { size: 16 }), h('span', null, localLabel)),
+                    localError ? h('p', { className: 'tn-setup-error', role: 'alert' },
+                      h('span', { className: 'tn-setup-error-icon' }, h(IconAlert, { size: 14 })),
+                      h('span', null, localError)) : null,
+                    h('label', { className: 'tn-setup-label', htmlFor: 'tn-setup-local-path' }, t('setupOr')),
+                    h('form', { className: 'tn-setup-path', onSubmit: submitLocal, noValidate: true },
+                      h('input', {
+                        ref: localInputRef, id: 'tn-setup-local-path', className: 'tn-input', type: 'text',
+                        value: localPath, placeholder: t('setupManualPlaceholder'), disabled: locked,
+                        autoComplete: 'off', spellCheck: false,
+                        onChange: (event) => { setLocalPath(event.target.value); if (localError) setLocalError(null) },
+                      }),
+                      h('button', { type: 'submit', className: 'tn-btn', disabled: locked }, t('setupUsePath')))),
+                  h('section', { className: 'tn-setup-card', 'aria-labelledby': 'tn-setup-github-title' },
+                    h('div', { className: 'tn-setup-card-icon' }, h(IconDownload, { size: 19 })),
+                    h('h3', { id: 'tn-setup-github-title', className: 'tn-setup-card-title' }, t('setupGithubTitle')),
+                    h('p', { className: 'tn-setup-card-desc' }, t('setupGithubDesc')),
+                    h('form', { className: 'tn-setup-form', onSubmit: submitClone, noValidate: true },
+                      h('label', { className: 'tn-setup-label', htmlFor: 'tn-setup-github-url' }, t('setupGithubLabel')),
+                      h('input', {
+                        ref: githubInputRef, id: 'tn-setup-github-url', className: 'tn-input', type: 'url',
+                        value: githubUrl, placeholder: t('setupGithubPlaceholder'), disabled: locked,
+                        autoComplete: 'off', spellCheck: false,
+                        onChange: (event) => { setGithubUrl(event.target.value); if (cloneError) setCloneError(null) },
+                      }),
+                      h('div', { className: 'tn-setup-field' },
+                        h('label', { className: 'tn-setup-label', htmlFor: 'tn-setup-clone-parent' }, t('setupCloneLocation')),
+                        h('div', { className: 'tn-setup-path' },
+                          h('input', {
+                            ref: parentInputRef, id: 'tn-setup-clone-parent', className: 'tn-input', type: 'text',
+                            value: cloneParent, placeholder: setup.defaultCloneParent || '', disabled: locked,
+                            autoComplete: 'off', spellCheck: false,
+                            onChange: (event) => { setCloneParent(event.target.value); if (cloneError) setCloneError(null) },
+                          }),
+                          h('button', {
+                            type: 'button', className: 'tn-btn', disabled: locked,
+                            onClick: () => { void chooseCloneParent() },
+                          }, busy === 'parent' ? h(Spinner) : h(IconFolder, { size: 15 }),
+                            h('span', null, t('setupChangeLocation')))),
+                        h('span', { className: 'tn-setup-hint', title: effectiveParent },
+                          t('setupCloneParent', { path: effectiveParent }))),
+                      cloneError ? h('p', { className: 'tn-setup-error', role: 'alert' },
+                        h('span', { className: 'tn-setup-error-icon' }, h(IconAlert, { size: 14 })),
+                        h('span', null, cloneError)) : null,
+                      h('button', { type: 'submit', className: 'tn-btn tn-btn-primary tn-setup-primary', disabled: locked },
+                        cloneBusy ? h(Spinner) : h(IconDownload, { size: 16 }), h('span', null, cloneLabel)))))),
+                h('aside', { className: 'tn-setup-warning', role: 'note', 'aria-label': t('setupSafetyTitle') },
+                  h('span', { className: 'tn-setup-warning-icon' }, h(IconAlert, { size: 17 })),
+                  h('div', null,
+                    h('strong', { className: 'tn-setup-warning-title' }, t('setupSafetyTitle')),
+                    h('span', null, t('setupSafety')))))))
+    }
+
+    function NotesWorkspace({ t, layout }) {
       const [notes, setNotes] = useState([])
       const [noteIndex, setNoteIndex] = useState([])
       const [summary, setSummary] = useState({ total: 0, matched: 0, skipped: 0 })
@@ -1128,6 +1500,15 @@ function createPlugin() {
         const timer = setInterval(() => setNowTick((value) => value + 1), 30000)
         return () => clearInterval(timer)
       }, [])
+
+      // The sync-details strip is a transient hint, not a persistent banner.
+      // It dismisses itself five seconds after opening; toggling it closed or
+      // unmounting clears the pending timer through this effect's cleanup.
+      useEffect(() => {
+        if (!showSyncInfo) return undefined
+        const timer = setTimeout(() => setShowSyncInfo(false), SYNC_INFO_AUTO_HIDE_MS)
+        return () => clearTimeout(timer)
+      }, [showSyncInfo])
 
       const saveNow = useCallback(async () => {
         if (!selectedPathRef.current || !dirtyRef.current) return true
@@ -1893,19 +2274,97 @@ function createPlugin() {
       )
     }
 
+    function MainPanel({ t, layout, pickDirectory }) {
+      const [setup, setSetup] = useState(null)
+      const [setupError, setSetupError] = useState(null)
+      const [bootAttempt, setBootAttempt] = useState(0)
+      const goBack = useCallback(() => layout.selectPanel(null), [layout])
+
+      useEffect(() => {
+        let alive = true
+        setSetup(null)
+        setSetupError(null)
+        apiRequest('/setup').then((data) => {
+          if (!alive) return
+          if (!data?.setup || typeof data.setup.state !== 'string') {
+            setSetupError(t('setupErrorGeneric'))
+            return
+          }
+          setSetup(data.setup)
+        }).catch((error) => {
+          if (alive) setSetupError(error?.message || t('setupErrorGeneric'))
+        })
+        return () => { alive = false }
+      }, [bootAttempt, t])
+
+      // Saving through the Host config editor restarts the plugin. Wait for
+      // the new instance to report the chosen vault as ready before swapping
+      // in the notes workspace, so the first list request never races it.
+      const handleConnected = useCallback(async () => {
+        for (let attempt = 0; attempt < 80; attempt++) {
+          try {
+            const data = await apiRequest('/setup')
+            if (data?.setup?.state === 'ready') {
+              setSetup(data.setup)
+              setSetupError(null)
+              return
+            }
+          } catch {
+            // The route is briefly unavailable while the plugin restarts.
+          }
+          await new Promise((resolve) => setTimeout(resolve, attempt === 0 ? 150 : 250))
+        }
+        const error = new Error(t('setupReadyTimeout'))
+        error.code = 'setup_not_ready'
+        throw error
+      }, [t])
+
+      // A single read-only probe used after an HTTP-level failure: if the new
+      // Host is already ready, finish the connection rather than showing an
+      // error for work that actually succeeded.
+      const probeReady = useCallback(async () => {
+        try {
+          const data = await apiRequest('/setup')
+          if (data?.setup?.state === 'ready') {
+            setSetup(data.setup)
+            setSetupError(null)
+            return true
+          }
+        } catch {
+          // Not knowing yet is not success; the caller keeps its real error.
+        }
+        return false
+      }, [])
+
+      if (setupError && !setup) {
+        return h(SetupChrome, { t, onBack: goBack },
+          h('div', { className: 'tn-setup-loading', role: 'alert' },
+            h('div', { className: 'tn-empty-icon' }, h(IconAlert, { size: 26 })),
+            h('div', { className: 'tn-setup-loading-title' }, t('setupLoadFailed', { message: setupError })),
+            h('button', { type: 'button', className: 'tn-btn', onClick: () => setBootAttempt((value) => value + 1) }, t('retry'))))
+      }
+      if (!setup) {
+        return h(SetupChrome, { t, onBack: goBack },
+          h('div', { className: 'tn-setup-loading', role: 'status' },
+            h(Spinner), h('span', null, t('setupChecking'))))
+      }
+      if (setup.state !== 'ready') {
+        return h(SetupView, { t, setup, onBack: goBack, onConnected: handleConnected, onProbeReady: probeReady, pickDirectory })
+      }
+      return h(NotesWorkspace, { t, layout })
+    }
+
     function errorMessageForSave(message, t) {
       if (!message) return t('saveFailedShort')
       return t('saveErrorRetry', { message })
     }
 
-    function FooterAction({ t, wide, openNotes }) {
-      return h(React.Fragment, null,
-        h('style', null, FOOTER_CSS),
-        h('button', {
-          type: 'button', className: 'tn-footer-action', 'data-wide': String(wide !== false),
-          title: t('footerLabel'), 'aria-label': t('footerLabel'), onClick: openNotes,
-        }, h(IconBook, { size: 19 }), h('span', { className: 'tn-footer-label' }, t('footerLabel'))),
-      )
+    // DSH's sidebar.panellist owns the global-panel button row (including
+    // label, selected state and collapsed-rail behaviour). An occupant only
+    // supplies the icon; the same id addresses our main-panel registration.
+    function PanelEntryIcon({ size = 18 }) {
+      const edge = Number.isFinite(size) && size > 0 ? Math.min(size, 48) : 18
+      return h(IconBook, { size: edge })
     }
 
     function createLocalized(Component, ctx) {
@@ -1921,16 +2380,26 @@ function createPlugin() {
       apply(ctx) {
         const disposers = []
         disposers.push(ctx.locale.register(NS, { zh, en }))
+        // Match DSH's own native picker surface: in Desktop, prefer the narrow
+        // preload bridge (a window-owned native dialog). Ordinary Web has no
+        // bridge and falls back to the uiWorkspace picker service.
+        const pickDirectory = async () => {
+          const desktop = globalThis.__DSH_DIRECTORY_PICKER__
+          if (desktop && typeof desktop.pick === 'function') return desktop.pick()
+          const workspace = typeof ctx.get === 'function' ? (ctx.get('uiWorkspace') ?? ctx.uiWorkspace) : ctx.uiWorkspace
+          if (typeof workspace?.pickDirectory === 'function') return workspace.pickDirectory()
+          const error = new Error(ctx.locale.bind(NS)('setupPickerUnavailable'))
+          error.code = 'picker_unavailable'
+          throw error
+        }
         const LocalizedMain = createLocalized(function MainHost(props) {
-          return h(MainPanel, { ...props, layout: ctx.layout })
+          return h(MainPanel, { ...props, layout: ctx.layout, pickDirectory })
         }, ctx)
-        const openNotes = () => ctx.layout.selectPanel(MAIN_KEY)
-        const LocalizedFooter = createLocalized(function FooterHost(props) {
-          return h(FooterAction, { ...props, openNotes })
-        }, ctx)
-        disposers.push(ctx.slots.inject('sidebar.footer.action', () => ctx.slots.register({
-          name: 'sidebar.footer.action', id: 'tolaria-notes-open', order: 15, label: () => ctx.locale.bind(NS)('footerLabel'),
-        }, LocalizedFooter)))
+        // A first-class global panel row at the top of the sidebar navigation,
+        // above the shipped Plugins (order 0) and Automation tasks (10) rows.
+        disposers.push(ctx.slots.inject('sidebar.panellist', () => ctx.slots.register({
+          name: 'sidebar.panellist', id: MAIN_KEY, order: -10, label: () => ctx.locale.bind(NS)('entryLabel'),
+        }, PanelEntryIcon)))
         disposers.push(ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: MAIN_KEY }, LocalizedMain)))
         return () => {
           for (const dispose of disposers.reverse()) {

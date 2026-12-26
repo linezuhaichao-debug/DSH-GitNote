@@ -1,4 +1,5 @@
 import { NoteError, errorPayload } from './errors.js'
+import { cloneGitHubVault, inspectVaultSetup, parseGitHubRepoUrl, validateLocalVault } from './setup.js'
 
 export const HTTP_PREFIX = '/api/game-notes'
 export const HTTP_HEADER = 'x-dsh-tolaria-notes'
@@ -72,7 +73,24 @@ function requireString(body, key) {
 }
 
 /** The Node-style handler used by DSH's authenticated Web server. */
-export function createTolariaHttpHandler(engine, { logger = undefined } = {}) {
+export function createTolariaHttpHandler(engine, {
+  logger = undefined,
+  saveVaultPath = undefined,
+  cloneGitHub = cloneGitHubVault,
+  inspectSetup = inspectVaultSetup,
+} = {}) {
+  async function persistVaultPath(vaultPath) {
+    if (typeof saveVaultPath !== 'function') {
+      throw new NoteError('setup_unavailable', '当前 DSH 环境无法保存知识库位置。', undefined, 503)
+    }
+    try {
+      await saveVaultPath(vaultPath)
+    } catch (error) {
+      if (error instanceof NoteError) throw error
+      throw new NoteError('setup_save_failed', `无法保存知识库位置：${error?.message || error}`, undefined, 409)
+    }
+  }
+
   return async function handleTolariaRequest(req, res, peer) {
     try {
       if (peer?.principal?.kind !== 'owner') {
@@ -88,6 +106,48 @@ export function createTolariaHttpHandler(engine, { logger = undefined } = {}) {
       const isAttachmentRead = method === 'GET' && suffix === '/attachment'
       if (req.headers?.[HTTP_HEADER] !== '1' && !isAttachmentRead) {
         sendJson(res, 403, { ok: false, error: { code: 'forbidden', message: '缺少本插件请求标记。' } })
+        return
+      }
+
+      if (method === 'GET' && suffix === '/setup') {
+        const setup = await inspectSetup(engine.config)
+        sendJson(res, 200, { ok: true, setup })
+        return
+      }
+      if (method === 'POST' && suffix === '/setup/local') {
+        const body = await readJson(req)
+        if (typeof body.path !== 'string' || !body.path.trim()) {
+          throw new NoteError('invalid_input', 'path 必须是仓库目录的绝对路径。', undefined, 400)
+        }
+        const validated = await validateLocalVault(body.path, engine.config)
+        await persistVaultPath(validated.vaultPath)
+        sendJson(res, 200, { ok: true, vaultPath: validated.vaultPath })
+        return
+      }
+      if (method === 'POST' && suffix === '/setup/clone') {
+        const body = await readJson(req)
+        if (typeof body.url !== 'string') {
+          throw new NoteError('invalid_input', 'url 必须是 GitHub 仓库链接。', undefined, 400)
+        }
+        if (body.parentDir !== undefined && body.parentDir !== null && typeof body.parentDir !== 'string') {
+          throw new NoteError('invalid_input', 'parentDir 必须是文件夹路径。', undefined, 400)
+        }
+        const repository = parseGitHubRepoUrl(body.url)
+        const cloned = await cloneGitHub({
+          url: repository.webUrl,
+          parentDir: typeof body.parentDir === 'string' && body.parentDir.trim() ? body.parentDir : undefined,
+          gitBinary: engine.config.gitBinary,
+          timeoutMs: Math.max(180000, Number(engine.config.gitTimeoutMs) || 0),
+        })
+        try {
+          await persistVaultPath(cloned.vaultPath)
+        } catch (error) {
+          if (error && typeof error === 'object') {
+            error.message = `${error.message || error}（仓库已克隆到 ${cloned.vaultPath}，也可以直接选择该文件夹。）`
+          }
+          throw error
+        }
+        sendJson(res, 200, { ok: true, vaultPath: cloned.vaultPath, repository: cloned.webUrl || null })
         return
       }
 
@@ -187,11 +247,11 @@ export function createTolariaHttpHandler(engine, { logger = undefined } = {}) {
   }
 }
 
-export function registerTolariaRoutes(ctx, engine, { logger = undefined } = {}) {
+export function registerTolariaRoutes(ctx, engine, { logger = undefined, ...options } = {}) {
   return ctx.webServer.register({
     kind: 'prefix',
     path: HTTP_PREFIX,
     auth: 'required',
-    handler: createTolariaHttpHandler(engine, { logger }),
+    handler: createTolariaHttpHandler(engine, { logger, ...options }),
   })
 }

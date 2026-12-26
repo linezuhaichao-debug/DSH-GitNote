@@ -82,7 +82,9 @@ await engine.createNote({ path: '苹果设计.md', content: '---\ntype: 设计�
 await engine.createNote({ path: '香蕉设计.md', content: '---\ntype: 设计理论\n---\n\n# 香蕉设计\n\n香蕉味的设计笔记。\n' })
 await engine.createNote({ path: '技术苹果.md', content: '---\ntype: 技术笔记\n---\n\n# 技术苹果\n\n苹果味的技术笔记。\n' })
 await engine.createNote({ path: '无类型笔记.md', content: '# 无类型笔记\n\n苹果味的未分类笔记。\n' })
-const server = http.createServer((req, res) => void createTolariaHttpHandler(engine)(req, res, { principal: { kind: 'owner' } }))
+const server = http.createServer((req, res) => void createTolariaHttpHandler(engine, {
+  inspectSetup: async () => ({ state: 'ready', configuredPath: vault, vaultPath: vault }),
+})(req, res, { principal: { kind: 'owner' } }))
 await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const base = `http://127.0.0.1:${server.address().port}`
 const realFetch = globalThis.fetch

@@ -40,9 +40,9 @@ var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__ge
 ));
 var __toCommonJS = (mod) => __copyProps(__defProp({}, "__esModule", { value: true }), mod);
 
-// node_modules/highlight.js/lib/core.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/core.js
 var require_core = __commonJS({
-  "node_modules/highlight.js/lib/core.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/core.js"(exports, module2) {
     var Response = class {
       /**
        * @param {CompiledMode} mode
@@ -1590,9 +1590,9 @@ var require_core = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/xml.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/xml.js
 var require_xml = __commonJS({
-  "node_modules/highlight.js/lib/languages/xml.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/xml.js"(exports, module2) {
     function xml(hljs) {
       const regex = hljs.regex;
       const TAG_NAME_RE = regex.concat(/[\p{L}_]/u, regex.optional(/[\p{L}0-9_.-]*:/u), /[\p{L}0-9_.-]*/u);
@@ -1814,9 +1814,9 @@ var require_xml = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/bash.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/bash.js
 var require_bash = __commonJS({
-  "node_modules/highlight.js/lib/languages/bash.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/bash.js"(exports, module2) {
     function bash(hljs) {
       const regex = hljs.regex;
       const VAR = {};
@@ -2220,9 +2220,9 @@ var require_bash = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/c.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/c.js
 var require_c = __commonJS({
-  "node_modules/highlight.js/lib/languages/c.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/c.js"(exports, module2) {
     function c(hljs) {
       const regex = hljs.regex;
       const C_LINE_COMMENT_MODE = hljs.COMMENT("//", "$", { contains: [{ begin: /\\\n/ }] });
@@ -2688,9 +2688,9 @@ var require_c = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/cpp.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/cpp.js
 var require_cpp = __commonJS({
-  "node_modules/highlight.js/lib/languages/cpp.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/cpp.js"(exports, module2) {
     function cpp(hljs) {
       const regex = hljs.regex;
       const C_LINE_COMMENT_MODE = hljs.COMMENT("//", "$", { contains: [{ begin: /\\\n/ }] });
@@ -3306,9 +3306,9 @@ var require_cpp = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/csharp.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/csharp.js
 var require_csharp = __commonJS({
-  "node_modules/highlight.js/lib/languages/csharp.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/csharp.js"(exports, module2) {
     function csharp(hljs) {
       const BUILT_IN_KEYWORDS = [
         "bool",
@@ -3715,9 +3715,9 @@ var require_csharp = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/css.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/css.js
 var require_css = __commonJS({
-  "node_modules/highlight.js/lib/languages/css.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/css.js"(exports, module2) {
     var ESCAPE_RE = "\\\\(?:[\\da-fA-F]{6}(?=[\\da-fA-F])|[\\da-fA-F]{1,6}(?![\\da-fA-F]) ?|[^\\da-fA-F\\r\\n])";
     var SELECTOR_IDENT_RE = (first, rest) => "(?:" + first + "|" + ESCAPE_RE + ")(?:" + rest + "|" + ESCAPE_RE + ")*";
     var CSS_LENGTH_UNITS = [
@@ -4875,9 +4875,9 @@ var require_css = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/markdown.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/markdown.js
 var require_markdown = __commonJS({
-  "node_modules/highlight.js/lib/languages/markdown.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/markdown.js"(exports, module2) {
     function markdown(hljs) {
       const INLINE_HTML = {
         begin: /<\/?[A-Za-z_]/,
@@ -5161,9 +5161,9 @@ var require_markdown = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/diff.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/diff.js
 var require_diff = __commonJS({
-  "node_modules/highlight.js/lib/languages/diff.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/diff.js"(exports, module2) {
     function diff(hljs) {
       const regex = hljs.regex;
       return {
@@ -5226,9 +5226,9 @@ var require_diff = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/ruby.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/ruby.js
 var require_ruby = __commonJS({
-  "node_modules/highlight.js/lib/languages/ruby.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/ruby.js"(exports, module2) {
     function ruby(hljs) {
       const regex = hljs.regex;
       const RUBY_METHOD_RE = "([a-zA-Z_]\\w*[!?=]?|[-+~]@|<<|>>|=~|===?|<=>|[<>]=?|\\*\\*|[-/+%^&*~`|]|\\[\\]=?)";
@@ -5655,9 +5655,9 @@ var require_ruby = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/go.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/go.js
 var require_go = __commonJS({
-  "node_modules/highlight.js/lib/languages/go.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/go.js"(exports, module2) {
     function go(hljs) {
       const regex = hljs.regex;
       const LITERALS = [
@@ -5831,9 +5831,9 @@ var require_go = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/graphql.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/graphql.js
 var require_graphql = __commonJS({
-  "node_modules/highlight.js/lib/languages/graphql.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/graphql.js"(exports, module2) {
     function graphql(hljs) {
       const regex = hljs.regex;
       const GQL_NAME = /[_A-Za-z][_0-9A-Za-z]*/;
@@ -5906,9 +5906,9 @@ var require_graphql = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/ini.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/ini.js
 var require_ini = __commonJS({
-  "node_modules/highlight.js/lib/languages/ini.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/ini.js"(exports, module2) {
     function ini(hljs) {
       const regex = hljs.regex;
       function VALUE_BOUNDARY_CALLBACK(matchdata, response) {
@@ -6040,9 +6040,9 @@ var require_ini = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/java.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/java.js
 var require_java = __commonJS({
-  "node_modules/highlight.js/lib/languages/java.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/java.js"(exports, module2) {
     var decimalDigits = "[0-9](_*[0-9])*";
     var frac = `\\.(${decimalDigits})`;
     var hexDigits = "[0-9a-fA-F](_*[0-9a-fA-F])*";
@@ -6312,9 +6312,9 @@ var require_java = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/javascript.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/javascript.js
 var require_javascript = __commonJS({
-  "node_modules/highlight.js/lib/languages/javascript.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/javascript.js"(exports, module2) {
     var IDENT_RE = "[A-Za-z$_][0-9A-Za-z$_]*";
     var KEYWORDS = [
       "as",
@@ -7034,9 +7034,9 @@ var require_javascript = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/json.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/json.js
 var require_json = __commonJS({
-  "node_modules/highlight.js/lib/languages/json.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/json.js"(exports, module2) {
     var EXTENDED_NUMBER_RE = "([-+]?)(\\b0[xX][a-fA-F0-9]+|(\\b\\d+(\\.\\d*)?|\\.\\d+)([eE][-+]?\\d+)?)|NaN|[-+]?Infinity";
     var EXTENDED_NUMBER_MODE = {
       scope: "number",
@@ -7086,9 +7086,9 @@ var require_json = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/kotlin.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/kotlin.js
 var require_kotlin = __commonJS({
-  "node_modules/highlight.js/lib/languages/kotlin.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/kotlin.js"(exports, module2) {
     function kotlin(hljs) {
       const KEYWORDS = {
         keyword: "abstract as val var vararg get set class object open private protected public noinline crossinline dynamic final enum if else do while for when throw try catch finally import package is in fun override companion reified inline lateinit init interface annotation data sealed internal infix operator out by constructor super tailrec where const inner suspend typealias external expect actual",
@@ -7341,9 +7341,9 @@ var require_kotlin = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/less.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/less.js
 var require_less = __commonJS({
-  "node_modules/highlight.js/lib/languages/less.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/less.js"(exports, module2) {
     var ESCAPE_RE = "\\\\(?:[\\da-fA-F]{6}(?=[\\da-fA-F])|[\\da-fA-F]{1,6}(?![\\da-fA-F]) ?|[^\\da-fA-F\\r\\n])";
     var SELECTOR_IDENT_RE = (first, rest) => "(?:" + first + "|" + ESCAPE_RE + ")(?:" + rest + "|" + ESCAPE_RE + ")*";
     var CSS_LENGTH_UNITS = [
@@ -8648,9 +8648,9 @@ var require_less = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/lua.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/lua.js
 var require_lua = __commonJS({
-  "node_modules/highlight.js/lib/languages/lua.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/lua.js"(exports, module2) {
     function lua(hljs) {
       const OPENING_LONG_BRACKET = "\\[=*\\[";
       const CLOSING_LONG_BRACKET = "\\]=*\\]";
@@ -8714,9 +8714,9 @@ var require_lua = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/makefile.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/makefile.js
 var require_makefile = __commonJS({
-  "node_modules/highlight.js/lib/languages/makefile.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/makefile.js"(exports, module2) {
     function makefile(hljs) {
       const VARIABLE = {
         className: "variable",
@@ -8790,9 +8790,9 @@ var require_makefile = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/perl.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/perl.js
 var require_perl = __commonJS({
-  "node_modules/highlight.js/lib/languages/perl.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/perl.js"(exports, module2) {
     function perl(hljs) {
       const regex = hljs.regex;
       const KEYWORDS = [
@@ -9280,9 +9280,9 @@ var require_perl = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/objectivec.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/objectivec.js
 var require_objectivec = __commonJS({
-  "node_modules/highlight.js/lib/languages/objectivec.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/objectivec.js"(exports, module2) {
     function objectivec(hljs) {
       const API_CLASS = {
         className: "built_in",
@@ -9528,9 +9528,9 @@ var require_objectivec = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/php.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/php.js
 var require_php = __commonJS({
-  "node_modules/highlight.js/lib/languages/php.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/php.js"(exports, module2) {
     function php(hljs) {
       const regex = hljs.regex;
       const NOT_PERL_ETC = /(?![A-Za-z0-9])(?![$])/;
@@ -10143,9 +10143,9 @@ var require_php = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/php-template.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/php-template.js
 var require_php_template = __commonJS({
-  "node_modules/highlight.js/lib/languages/php-template.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/php-template.js"(exports, module2) {
     function phpTemplate(hljs) {
       return {
         name: "PHP template",
@@ -10201,9 +10201,9 @@ var require_php_template = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/plaintext.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/plaintext.js
 var require_plaintext = __commonJS({
-  "node_modules/highlight.js/lib/languages/plaintext.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/plaintext.js"(exports, module2) {
     function plaintext(hljs) {
       return {
         name: "Plain text",
@@ -10218,9 +10218,9 @@ var require_plaintext = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/python.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/python.js
 var require_python = __commonJS({
-  "node_modules/highlight.js/lib/languages/python.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/python.js"(exports, module2) {
     function python(hljs) {
       const regex = hljs.regex;
       const IDENT_RE = new RegExp("[\\p{XID_Start}_]\\p{XID_Continue}*", "u");
@@ -10770,9 +10770,9 @@ var require_python = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/python-repl.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/python-repl.js
 var require_python_repl = __commonJS({
-  "node_modules/highlight.js/lib/languages/python-repl.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/python-repl.js"(exports, module2) {
     function pythonRepl(hljs) {
       return {
         aliases: ["pycon"],
@@ -10800,9 +10800,9 @@ var require_python_repl = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/r.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/r.js
 var require_r = __commonJS({
-  "node_modules/highlight.js/lib/languages/r.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/r.js"(exports, module2) {
     function r(hljs) {
       const regex = hljs.regex;
       const IDENT_RE = /(?:(?:[a-zA-Z]|\.[._a-zA-Z])[._a-zA-Z0-9]*)|\.(?!\d)/;
@@ -11015,9 +11015,9 @@ var require_r = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/rust.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/rust.js
 var require_rust = __commonJS({
-  "node_modules/highlight.js/lib/languages/rust.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/rust.js"(exports, module2) {
     function rust(hljs) {
       const regex = hljs.regex;
       const RAW_IDENTIFIER = /(r#)?/;
@@ -11373,9 +11373,9 @@ var require_rust = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/scss.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/scss.js
 var require_scss = __commonJS({
-  "node_modules/highlight.js/lib/languages/scss.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/scss.js"(exports, module2) {
     var ESCAPE_RE = "\\\\(?:[\\da-fA-F]{6}(?=[\\da-fA-F])|[\\da-fA-F]{1,6}(?![\\da-fA-F]) ?|[^\\da-fA-F\\r\\n])";
     var SELECTOR_IDENT_RE = (first, rest) => "(?:" + first + "|" + ESCAPE_RE + ")(?:" + rest + "|" + ESCAPE_RE + ")*";
     var CSS_LENGTH_UNITS = [
@@ -12540,9 +12540,9 @@ var require_scss = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/shell.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/shell.js
 var require_shell = __commonJS({
-  "node_modules/highlight.js/lib/languages/shell.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/shell.js"(exports, module2) {
     function shell(hljs) {
       return {
         name: "Shell Session",
@@ -12569,9 +12569,9 @@ var require_shell = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/sql.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/sql.js
 var require_sql = __commonJS({
-  "node_modules/highlight.js/lib/languages/sql.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/sql.js"(exports, module2) {
     function sql(hljs) {
       const regex = hljs.regex;
       const COMMENT_MODE = hljs.COMMENT("--", "$");
@@ -13217,9 +13217,9 @@ var require_sql = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/swift.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/swift.js
 var require_swift = __commonJS({
-  "node_modules/highlight.js/lib/languages/swift.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/swift.js"(exports, module2) {
     function source(re) {
       if (!re) return null;
       if (typeof re === "string") return re;
@@ -14151,9 +14151,9 @@ var require_swift = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/yaml.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/yaml.js
 var require_yaml = __commonJS({
-  "node_modules/highlight.js/lib/languages/yaml.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/yaml.js"(exports, module2) {
     function yaml(hljs) {
       const regex = hljs.regex;
       const LITERALS = "true false yes no null";
@@ -14406,9 +14406,9 @@ var require_yaml = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/typescript.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/typescript.js
 var require_typescript = __commonJS({
-  "node_modules/highlight.js/lib/languages/typescript.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/typescript.js"(exports, module2) {
     var IDENT_RE = "[A-Za-z$_][0-9A-Za-z$_]*";
     var KEYWORDS = [
       "as",
@@ -15266,9 +15266,9 @@ var require_typescript = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/vbnet.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/vbnet.js
 var require_vbnet = __commonJS({
-  "node_modules/highlight.js/lib/languages/vbnet.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/vbnet.js"(exports, module2) {
     function vbnet(hljs) {
       const regex = hljs.regex;
       const CHARACTER = {
@@ -15404,9 +15404,9 @@ var require_vbnet = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/languages/wasm.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/wasm.js
 var require_wasm = __commonJS({
-  "node_modules/highlight.js/lib/languages/wasm.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/languages/wasm.js"(exports, module2) {
     function wasm(hljs) {
       hljs.regex;
       const BLOCK_COMMENT = hljs.COMMENT(/\(;/, /;\)/);
@@ -15530,9 +15530,9 @@ var require_wasm = __commonJS({
   }
 });
 
-// node_modules/highlight.js/lib/common.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/common.js
 var require_common = __commonJS({
-  "node_modules/highlight.js/lib/common.js"(exports, module2) {
+  "node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/lib/common.js"(exports, module2) {
     var hljs = require_core();
     hljs.registerLanguage("xml", require_xml());
     hljs.registerLanguage("bash", require_bash());
@@ -15584,7 +15584,7 @@ __export(entry_exports, {
 module.exports = __toCommonJS(entry_exports);
 var ReactNS = __toESM(require("react"), 1);
 
-// node_modules/mdurl/index.mjs
+// node_modules/.pnpm/mdurl@2.1.0/node_modules/mdurl/index.mjs
 var mdurl_exports = {};
 __export(mdurl_exports, {
   decode: () => decode_default,
@@ -15593,7 +15593,7 @@ __export(mdurl_exports, {
   parse: () => parse_default
 });
 
-// node_modules/mdurl/lib/decode.mjs
+// node_modules/.pnpm/mdurl@2.1.0/node_modules/mdurl/lib/decode.mjs
 var decodeCache = {};
 function getDecodeCache(exclude) {
   let cache = decodeCache[exclude];
@@ -15676,7 +15676,7 @@ decode.defaultChars = ";/?:@&=+$,#";
 decode.componentChars = "";
 var decode_default = decode;
 
-// node_modules/mdurl/lib/encode.mjs
+// node_modules/.pnpm/mdurl@2.1.0/node_modules/mdurl/lib/encode.mjs
 var encodeCache = {};
 function getEncodeCache(exclude) {
   let cache = encodeCache[exclude];
@@ -15740,7 +15740,7 @@ encode.defaultChars = ";/?:@&=+$,-_.!~*'()#";
 encode.componentChars = "-_.!~*'()";
 var encode_default = encode;
 
-// node_modules/mdurl/lib/format.mjs
+// node_modules/.pnpm/mdurl@2.1.0/node_modules/mdurl/lib/format.mjs
 function format(url) {
   let result = "";
   result += url.protocol || "";
@@ -15758,7 +15758,7 @@ function format(url) {
   return result;
 }
 
-// node_modules/mdurl/lib/parse.mjs
+// node_modules/.pnpm/mdurl@2.1.0/node_modules/mdurl/lib/parse.mjs
 function Url() {
   this.protocol = null;
   this.slashes = null;
@@ -15940,7 +15940,7 @@ Url.prototype.parseHost = function(host) {
 };
 var parse_default = urlParse;
 
-// node_modules/uc.micro/build/index.mjs
+// node_modules/.pnpm/uc.micro@3.0.0/node_modules/uc.micro/build/index.mjs
 var build_exports = {};
 __export(build_exports, {
   Any: () => Any,
@@ -15957,7 +15957,7 @@ var P = /[!-#%-\*,-\/:;\?@\[-\]_\{\}\xA1\xA7\xAB\xB6\xB7\xBB\xBF\u037E\u0387\u05
 var S = /[\$\+<->\^`\|~\xA2-\xA6\xA8\xA9\xAC\xAE-\xB1\xB4\xB8\xD7\xF7\u02C2-\u02C5\u02D2-\u02DF\u02E5-\u02EB\u02ED\u02EF-\u02FF\u0375\u0384\u0385\u03F6\u0482\u058D-\u058F\u0606-\u0608\u060B\u060E\u060F\u06DE\u06E9\u06FD\u06FE\u07F6\u07FE\u07FF\u0888\u09F2\u09F3\u09FA\u09FB\u0AF1\u0B70\u0BF3-\u0BFA\u0C7F\u0D4F\u0D79\u0E3F\u0F01-\u0F03\u0F13\u0F15-\u0F17\u0F1A-\u0F1F\u0F34\u0F36\u0F38\u0FBE-\u0FC5\u0FC7-\u0FCC\u0FCE\u0FCF\u0FD5-\u0FD8\u109E\u109F\u1390-\u1399\u166D\u17DB\u1940\u19DE-\u19FF\u1B61-\u1B6A\u1B74-\u1B7C\u1FBD\u1FBF-\u1FC1\u1FCD-\u1FCF\u1FDD-\u1FDF\u1FED-\u1FEF\u1FFD\u1FFE\u2044\u2052\u207A-\u207C\u208A-\u208C\u20A0-\u20C1\u2100\u2101\u2103-\u2106\u2108\u2109\u2114\u2116-\u2118\u211E-\u2123\u2125\u2127\u2129\u212E\u213A\u213B\u2140-\u2144\u214A-\u214D\u214F\u218A\u218B\u2190-\u2307\u230C-\u2328\u232B-\u2429\u2440-\u244A\u249C-\u24E9\u2500-\u2767\u2794-\u27C4\u27C7-\u27E5\u27F0-\u2982\u2999-\u29D7\u29DC-\u29FB\u29FE-\u2B73\u2B76-\u2BFF\u2CE5-\u2CEA\u2E50\u2E51\u2E80-\u2E99\u2E9B-\u2EF3\u2F00-\u2FD5\u2FF0-\u2FFF\u3004\u3012\u3013\u3020\u3036\u3037\u303E\u303F\u309B\u309C\u3190\u3191\u3196-\u319F\u31C0-\u31E5\u31EF\u3200-\u321E\u322A-\u3247\u3250\u3260-\u327F\u328A-\u32B0\u32C0-\u33FF\u4DC0-\u4DFF\uA490-\uA4C6\uA700-\uA716\uA720\uA721\uA789\uA78A\uA828-\uA82B\uA836-\uA839\uAA77-\uAA79\uAB5B\uAB6A\uAB6B\uFB29\uFBB2-\uFBD2\uFD40-\uFD4F\uFD90\uFD91\uFDC8-\uFDCF\uFDFC-\uFDFF\uFE62\uFE64-\uFE66\uFE69\uFF04\uFF0B\uFF1C-\uFF1E\uFF3E\uFF40\uFF5C\uFF5E\uFFE0-\uFFE6\uFFE8-\uFFEE\uFFFC\uFFFD]|\uD800[\uDD37-\uDD3F\uDD79-\uDD89\uDD8C-\uDD8E\uDD90-\uDD9C\uDDA0\uDDD0-\uDDFC]|\uD802[\uDC77\uDC78\uDEC8]|\uD803[\uDD8E\uDD8F\uDED1-\uDED8]|\uD805\uDF3F|\uD807[\uDFD5-\uDFF1]|\uD81A[\uDF3C-\uDF3F\uDF45]|\uD82F\uDC9C|\uD833[\uDC00-\uDCEF\uDCFA-\uDCFC\uDD00-\uDEB3\uDEBA-\uDED0\uDEE0-\uDEF0\uDF50-\uDFC3]|\uD834[\uDC00-\uDCF5\uDD00-\uDD26\uDD29-\uDD64\uDD6A-\uDD6C\uDD83\uDD84\uDD8C-\uDDA9\uDDAE-\uDDEA\uDE00-\uDE41\uDE45\uDF00-\uDF56]|\uD835[\uDEC1\uDEDB\uDEFB\uDF15\uDF35\uDF4F\uDF6F\uDF89\uDFA9\uDFC3]|\uD836[\uDC00-\uDDFF\uDE37-\uDE3A\uDE6D-\uDE74\uDE76-\uDE83\uDE85\uDE86]|\uD838[\uDD4F\uDEFF]|\uD83B[\uDCAC\uDCB0\uDD2E\uDEF0\uDEF1]|\uD83C[\uDC00-\uDC2B\uDC30-\uDC93\uDCA0-\uDCAE\uDCB1-\uDCBF\uDCC1-\uDCCF\uDCD1-\uDCF5\uDD0D-\uDDAD\uDDE6-\uDE02\uDE10-\uDE3B\uDE40-\uDE48\uDE50\uDE51\uDE60-\uDE65\uDF00-\uDFFF]|\uD83D[\uDC00-\uDED8\uDEDC-\uDEEC\uDEF0-\uDEFC\uDF00-\uDFD9\uDFE0-\uDFEB\uDFF0]|\uD83E[\uDC00-\uDC0B\uDC10-\uDC47\uDC50-\uDC59\uDC60-\uDC87\uDC90-\uDCAD\uDCB0-\uDCBB\uDCC0\uDCC1\uDCD0-\uDCD8\uDD00-\uDE57\uDE60-\uDE6D\uDE70-\uDE7C\uDE80-\uDE8A\uDE8E-\uDEC6\uDEC8\uDECD-\uDEDC\uDEDF-\uDEEA\uDEEF-\uDEF8\uDF00-\uDF92\uDF94-\uDFEF\uDFFA]/;
 var Z = /[ \xA0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]/;
 
-// node_modules/entities/dist/decode-codepoint.js
+// node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/decode-codepoint.js
 var c1 = [
   8364,
   0,
@@ -16008,7 +16008,7 @@ function codePointToString(codePoint) {
   return codePoint - 1 >>> 0 < 127 || codePoint - 160 >>> 0 < 55136 ? String.fromCharCode(codePoint) : String.fromCodePoint(replaceCodePoint(codePoint));
 }
 
-// node_modules/entities/dist/internal/decode-shared.js
+// node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/internal/decode-shared.js
 var BASE91_INVERSE = /* @__PURE__ */ (() => {
   const table2 = new Uint8Array(127);
   let code2 = 0;
@@ -16113,10 +16113,10 @@ function decodeTrieDict(input, resultLength, atomCount, dict1AtomCount, ngramCou
   return out;
 }
 
-// node_modules/entities/dist/generated/decode-data-html.js
+// node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/generated/decode-data-html.js
 var htmlDecodeTree = /* @__PURE__ */ decodeTrieDict("!}.&u%}'&}*'~!6*)%&,~!J~!J~%L~y<~!R,~~%Lu~~#GD~~#|)1#%}^%}2%+#.##%##%}&%##%'#%##&%#%#'%#&#%#&#'#%%#&#%##%#)%''%&%#%#'%#%%#%%}%%%#%#&(23#%%#&-%0%('1#(##%#'##+%'*.:1}#%#6-+(%'%%#%%%}#L'2351&('%}&/N'(0(/*-%(%%}#'+&T%7.2}#&%&#%#36/5##%&%%#&#%%#))2%%##%&&'0~!#*+&'%1~!%).'3q?&%'1~!.##%6(~!+%%%(Gw'rT~!E#<nA%#jZ~!H%(~!42##~!*31&~!G%U~#)5~#`3~!J~!Z~%]~%Y~%C~!q~!u~#kz~%#~!6'~!D~!U~!?~#T~!c%~!G#'~%7|~!G~!J~!G&~#pb~(Df}#%}*&}#%##%##%##&#-}&'#'&%#.++}%mI,#,@&(}*%}*'%&##&#%##%}&0}#.},U},%}+%}&%}#%##&}B%(}(%}+%)})%##%#&}&%##%&}<%}>%#%&}*%}(%}9%}/%})%}*%}*%}?&}&%}3%}&*#%})%#%#)}#&#-#+*%E%%'%'#%}#*V##&##I}#&&##%&%#&&Qf%%))w/0+&%#(#.%-''''++++7}>%4'',##1,#%#&%##&#'##&#*#9)%&%}#*}%,#+P(%A&%#'&##wSD',9E00#y#@}(+}&%&>~!#~!X}#*}(&&}(&}(,%}%&#+&}#&}I%#%}%)#(},'%#*}4%%#%}(''}#/##(##),%-##%%)#&}(.}&%#&}%%}*&#%},&&}&%}#%*'#%})%}D&}&%}-&}6&#&}-,%}#%})-(~+`~,=?~I9'9%~!,#%})%})%}@%}?%}(~!?~#<~#pP~#BG~#=1#%K+~#?#~%;)~#A~#mF1~#A'~'X%'~#lR~#N~'N~#r~#m#-~#i'?%#'%~#B%##%,%#~#_%#0%~#]732~,w~2+#:&#%&'0%&>%}#>##F+)#%&&#(+_}4&}-%}(&}@&}O7Fdf0@+/v4}&WU##&/0#&'('B#%}.%}'+#%}#%%&#&%#%##+#&#)#6#'#.},%}c%},%#%##%&#&%#&~#>'*-.%##%##%}#%%}%'~#)D1}#%*&~#_%%'(~#S2%'.}#~#=##*'*-%}&'%'##&&~'E%.#&~#M4}%%##&'%#~#O1##%&#'+~#<B%##%%'%+~#;#@%}#&%#&&%#(~#H1}'%'##&&~#?A}&'~#D#%32}'&&&&~#[}'(#%}'~#;C})&}%%#%~#=&%,3}%'(#%%~#^'#&&)#%'~#Y%-~#d-%'~#^%%&#&&&}#~#b~2t*&'~&(~&@~0%~e~3}%*''0})&}+~!9##-}#%-hD*)1fC#%/&/fB#40~!+#)*4~!+~!K'&:~!/*7~!.#~!H~!L':~%x&~!H#~!*~%1~!I#~!+A~#p'~!F~~#-#~,,(~.Z~!V~%;'B'mq-W~!N~%I%#&&#&}#%},%%}'%}+X#%}#&}(%}'%}<%}#%}%%'}'%}:~![)9@~%>~#UA%-%##&~!C%~!-.9:~!1~!-^2/:a~!y,D*J#-5)/4~%23,~#G~!L1~!0X3`~!2+~!!0-~&E~!W~!o,>Y&]~%cZx_&~#O*9#A#'#+I'%#)~!0B*-5A+-((F&*M#)(-7-5+'-3a5Vi~!Y~!?+[)%3),ERHm~!+:D,VG.+)?fB%%*(%)'(#&80%1'8`K8?`+'Z#&O&'H5#*9)A%%5&3))0%39+.*7#()&&*=4@**L)<'_&*+..;(#*+)./&0#3)%')-8(4ixD(&.}%,('aI:,)%,k2231T)I'#/-W7,/'Q#.'Y24+h')37</31&83##&0#),H(?'&?/1##%#&&#%''-%&&&#(&''&#.-'%#%%(,')*'&#&#'##%(%(#%('#&##%%%%('%#%#%%#%#&%##h>w+v<ayvyvcg.uuhKr}g/v|g>u9i[~>g5uI~=RvdwEg;v/g;uk!!TTSx]@RT!U!#!@VBRUU!'UTe-d0c`e&gSdicedFcrdTaqb.kYcAohdYd@a3e+d}dMdtd.aJ#bqcK`dle/e.e'dwdPdodddjbEb}ogd^ofdpduc6j?l%d{drdqc)d7bacOdQ%T#Y)X.sR[yH>6Vyv3[xwLu>vo'!*.[yBacahoj>6Rew3[xqdZa#!a&#^(X-[yG>6Vyu3[xvg3sEr|g.u/Ri9db0T#^(Xa)!-[y;>6Vylg4wKs{JwNZt3@3r=c4Z([xlg;wKt!cpq's@v7A'*a(a+!-a#[y<3Dt?3Dt'>6Vym3[xmg9rxsNJwLZt4~?r?db1T#`-!(Xa,!0[yS>6Vz%NuQs.g4wKtnJwNZtS@3r>c4Z([y%g;wKtrdga8!a(!#&T*Y-Xa#!a0<or[yc3Dtq>6Vz43[y3JwNZtf@3s!Ju}!%Dti:pm3c_%X#tjB5pkd6q!r]u?voC'*-a.a2!0a&a+[yI3DtI3Ds~3DtH>6Vyw3[xx;:s#~<5pKJwNZtE@3r~d`a)!a2T#a.(!+U.X1[yT3Dt`3Dtv>6Vz&3[y&g9rxwzcxstPu.<rAJwLZtT~?r@dZa%!a.&^*Za(/Reu[ya>6Vz23[y1g3sEr}wkg{NuQRg{ci(U#5@b`~,cg#U(2WnH5wugcRh7dX#T(Y,a'Ta!!a,[yZ<]mj>6Vz,3[y+Pv#5ReZKu+=,%!H}7ABwkaS?Rh:BcW(X#<]mrj:ubv/ARekdg%!(!a.*Ta(Y.X1!#sP>Rl*Dt6[y>>6Vyo3Wf*jOvuumvuRgRJuq*!:9<B@bX~3jVv&v@s@5Re[d/rQt{uAvo&a&a*)a2!,0Wf!3Dt0=Bs'>6Re}3[xy~<5s%JwJZt1~Gs)c;&!#2sJkNuXvzq7rxu,Re8dka4!a8(aEZ+a@Y.X1Xa)[yd=Bs(3DtP>6Vz53[y4cX#X&Re:avRe9~<5s&JwJZtQ~Gs*i^rzvdRg+Jv{%!2sbB@bX}kdga,!Za?&^*T1/!a'Dt+[y6>6Vyf3Wf%g/u;s4hGu6?Rh-JvZ,!c%#&RoX54Rivj7uyvf8RgTKvZB%*!2sGh<vu5Rgq<=C::9bb~#dZ#T&Ta6Y.X*Dt>[y93Wf)coZ(T,6VyifluvRgC@95@B@bX~/hFu34cC#T,k/unq8w8Q5RkUklwQuzunq8w8Q5Rk8d/rJu?v8w9)-&!a0a;a&aIWejg3sEr/h1s<DtDJvyZqY5aws3Jvy!&Wei~Hr1:au5@Bag>23E~5c:Z&bX};kKv?w&unuVu5Rjc;>bs)#~@:Rh.=ay<a]C;b`}Vd6s/t{uAvoaxa()!a,a7%-a#a2Dt,[yF2Wo[>6Vyt3[xuNuPRi&NuPwpi#RoWh?vf8Ri%Jv]!%Ri:KvxD!.'2WeAjZu`q9rxu,Re7woeAg-unLq(qA_/*2Wg_g3u5q^9:4E}/jTrxrzv=Wkkd~0UX#^^Xa-a1a5T&a=U1a'*aEa]!a*aPaA-adok[y54Rn>;:p3~Dp5g9rpsFNvZqjg3uJp4~<5p0Pw;5qlJwNZt*@3p1Pw:5p/Ou!5p2JvG'!6Vye=<qnJvh_[xhg3v,Rh3kOwOw-sDuev/Re^dha[a%!%!a+#Ta7)-5TaCaO!aka!a)sf[yb2>Rl!9ARiq5E}Qg=ucRkBE|oJrJ_@Wk~@Wk{JrJ_@Wk|@WkyJrJ_@Wk}@WkzJvO_[y2g-vMRmiKuYC!)&>Ri;>Ri<@3RkNc](X#@9Rk=g5vuRmhKvDB!+'=]meg3u4Rmgd)#Y'Vz3CARmfd`a+!%T'!+#Ta1Ta6TaM-sTDt9[yA9sYd'%Y#s[[xpj:ueunaXRgEjRq,v-vuqdd2'`#6Rev<32@5>:2<E}5xIo9a*X#Y(;5RePJvD_g>vyRgNj8w)v8<wggs:RgXiZt|vjx,hSq3ah!-(~@:Ro/Ou!5RhWj^v(pyw8unRhUdx-UY#^Ua.a3a70!)%UX1TaDa)'omRiRRhE[y:3Dsz=Br,>6Vyj3[xkg6ruwjcqsrPw;5r*Ku]D'Zt-@3r(~?r.i[vwv]dU1a--U#`a4(g/vsRhPOu!5RhLj:rmu9Wo!~@:wdh@g/vsRiTjXuvvNr}:RhBj^v(pyw8unRn]dz1UYa'a+^Y(!aETZalaRY.Ta?a4[yDJw1!#qLsW>6Vyrfzq-pLflpwRe|Js>%!Dt@3Dt&Jvy_[xs~HrnjMuwpsw'RecKu+D#'!t<~Grl~?rjg5u-x,gwp{ah!-(~@:Rg~Ou!5Rh'jXuvvNr}:Rh#cW#X/c;&!#2sLi[v7u7RgpJv)(!iLrxu,Re6j7v@s@5Se[e7d`aW!Za(a`T.a#!a3!&aDa-!9)Dt_=6s+3[x~~DR|h~DS6avhGun5RkZj3w)v-]mkKunB!&*]kb97R|i<ARk<c:Z(6Vy}Juh'!wziMRoS:F|vkLuauJv5vtvQRh1d='T+Y#VyO~DR|jcF#T'7R|g97R|kJv3'!ay<Rj,Jvh&!:ReXcsa6*a+#a#_aIRf9aLRf?c,Z&Rf5Rf7c.Z&Rf;Rf>cQ#%T'p-Rf8Rf=ct#%'(*!,p,Rf4p+Rf6Rf:Rf<d~'Ua%U*^UYa(!a,-!#a4YaTalaEX0a8a<Weo3Dt/3Dsx=Br93Wen~Dr;~<5p<JwNZt2@3p=Pw:5p;Ou!5r3c7&!#:p>3Ds}KvGB)_6Vyk2sM=<r7x'eovA(!hFu1ARf}cV#X&@r5j6rvwQa^Rf3c=Za'wkghJv__g;unRggA53B9=b^}%j6uduo5Jq;!(hIv%2Re`Ou4ARe_e%a#^^^Xa&!a*a2!&a6YaP!*ad!#a:aE/5Rn?[y@>6Vyp;:pE~DrY~<5pBJwNZt8@3pCh=rt3rWPw:5pAJup_[xoNuPpF9c!#'45pD5ARn)d8#X'X*3@rU72s]h>v<<sSjJpqvewOJq/(!hNw'5ReBk0s2u3w/w'5ReE5@Jq.!a+JQ!&WeU23d(#Y&RjG5]jBk!u7w&u0udARjEe#+^^^Ub#!a2/a`Z(agT1!a-a;|@TaG!aS[yV=Re~fow'RguNuPRe?bz#'>RoUWeL>:Cbb|?JwPZtVg6ruRmzJvD'!6Vz(g/vmRh~Jvy_[y(g9voRgyx*cy(#2>Ri2B9b]~9kIw9u7rluJu3Rg]dI#a%UY'@=p%CAx.gQZ&RhwwygtRm{x5g_Z'+ABqR9Woa=Bp&dV#^*Xa'!&@o{g4v]Rk;Jv{!%Rk[wkkiA5RkiwwfUB=x,fUuqC&*!>RfTg8v0RfV~ARfSd;rJsAuAv9wR'ae+/aO!a@aza/a#[yQ@Wg!2Wemg3sEr0JvB_g>uvReWg2v+Re=KupB_+[y!2AbY~-~Hr2AJwD!(h<~El>h<~El?Kun@+_:9b`}Kg-v/Ri3g;vtwyk_9]k_d=&T#*U.6qh@Ab`|K9:H|CJv[!&3Dtex'fDwC%!Rf[9WlMd[(^X,!a%Z06Vz!@WgBg=v~Rgvg,QRe@awd,#Y+jTv|Q~EfWj]uNr|~FRfXdy#Y&^Ua%!aO.!(a)Ua;=!a@aKap!a-,a!Ta]a[rSa]p?[y82sK=Bq~;:p:~<5p8Pw:5p7d'#Y'Wf(;RnRi[u4w&RgJJvG'!6Vyh=<r#ijuuv/sIKuYD'ZtG@3p9~Gr&d2#`(g<vtRgFj`u5w&rqpxRf2CJuY!+:wfnTOu!5Rg}jNs1ucv&RfwJvA!&3@q|BDcC#T,k/unq8w8Q5RkTklwQuzunq8w8Q5Rk9dga#!a'!a=#a0!:+Tb*b@aO.a4!aba8aFJv^}?!VyR~Dr<g;u%Rn.~<5p[x'e`wNZtR@3p]Pw:5pZhNvjBp.woe_g5u-r4JwF!%DtO3:ooc7&!#:p^3DtpLuGw(!+%)Dtk6Vz#2sd=<r8d'#Y([y#<x3gJt`w@!)%}MRiowzikRij=]ilxAf3,U(#B2Rf#g0v-Rm[ck{`U#]giKv3>)!&6Ri154s,KuGB_%@r68r:dJ|t`#X(9<E|u2@H|rx3gJu?w'!+'1Nu7Reg4=H~+9<wxgY95Rm]xLggZ-`(X}U2:Ri4h<uOawRmsJv__5@bb{jbV~3dka#a'a]!,#a+U=a>b6a3b%!/aKa/)!arwve^VyJ;:pR~DpTg3uJpS~<5pOPw;5qmPw:5pNOu!5pQJvG'!6Vyx=<qoJvA!{~Jup!%@qk7Rn/KvyD!}''[xz;>wkh'?Rh,x8gyt`w5D!&),(SgyccRgztJ@3pPB5p#d'(Y#<]mmifubw&RgoJvE&!82s^JvF&!8Rf,ADb]~;x=h'rNu]vK!,%'*0RnORh)4Rh*AqQg-vaRnNg;wHwkh'ba~4cE#Ta*x3gctyw@'!+%RnFRnD<4Rn@hFvK5RnCxWg[#`&a0Ua()`1Rm75Rg[c]%X#qi8Rg^NvdRj>BwzgZauwji7Rm6A4wgg]d1#&(*,.0a#Rm;Rm<Rm=Rm>Rm?Rm@RmARmBe%#^^^Xaea?aC/b+(,!a+a#!a/!>a&Ta<aKbD!2wphBRnk[yPw}hE|.=Br-3Dtm>6Vy~g6urRf.x,hPrNav!%'RnqRo%Ro#Nu;q[Pw;5r+JwNZtM@3r)d'#Y'Weh;xChL#`&RnmRnoKu}>%(!Rne~Bs-;2wjcussJv+'!aYSO}6@B<5?ba~8LrNvj!.%*ROwungw~ng~:9;Ri^>wtnig;wHRnixDh@|(UZ.x1h@|)!#:2<H|*xHn]#-UX'3Ro)z=iT}6ARns=Bwsn_wpnaRncw]aR(#UXa&Ua*a/=]iPd'#Y&Ro'WnXf{QRm2hNvj]nZd`'T~&1`{|`#9b]{}c:'!#Wl{>@=be}]?cl{{U#:5Abb}Jds#^YaF!a*b4a#a3aPa>&Tb!bH!*a_!Eau?/a&RjY<]gj>6Vz*;:pe~DrZg,QRj1JwNZtX@wihspcJvZ&!VyX9WmOJu|!|N2WmHJvh&!]ht~Bpbcn&T(!#RmQ<s7Nu;padH#X'`+WmJ@>RmKCARhnKup=!)&Wf+:RhqNuPpf9c!#'45pd5AwghpARn(Ls@w!%,)!RmP@Wfe<E|IJva!&WmNg8vsRmLd`*.`#Y'Xa!axRn*]hrA8Rhug5s@rXg8u!RmMd8#X'X*3@rV72smdI*#UY&RmICARho~GsgxVgd)Ta'U-Y&Xa!T#RnEWnA@Wffg1uDRi0hFvK5RnBxGnG&#`%owp)@wsf+bX}Ze-*1!a*^^^Ua|!#a.aq&Ya2!a>.a6!a:aO`aJDtL[y`@Wg#>6Vz12@wzoYRoZNuPRi!NuPRhzg=ucRi,@=b`{Yg=ucRi-ACJvB!&Sh[ebSh]ebi`wUuFRm4Jw2_[y0JvB!.<Ju(!&SoG}6Shd}6<Ju(!&SoH}6She}6Kur@._g5vHRieJvx!{L2G{Kx6gd'T#?Rh82Wi5cZ#X(g1w)Rm5dW-Y(Ta#!a)!#aYa=wnfE=su2>>bU{0j9udv:<svj8uQv-7RgHdE%#^'sq9sp=>Bb_{TJv`!&g/r|snj6v(us5d,#Y(56H}[978H}]Jw5!&g1rushJvB!+j;v{u5?zDhd}6}bj;v{u5?zDhe}6}ce*#`(^^^a[aea!=!a6a*aoXb1a.!aAbL!b>,b'aL!aV@Wf|2Wlg3[y/JwNZt^@3piPw:5pgJunZou3@rsJva&!Vy_g<v~Rm#JvG'!6Vz0=<r{Ju{%!:pj@WfsiXuJu3Rm:JvZ&!WfA~Bph@c4Z&Dtwax5rubx(#:awRk1@d,#Y&RfjRfid1#,Y(@Wfp2Wlrg5s@ryKu[@!,'=]ig9wlk?Rk>g5u-rqJvy'!@9RkQcH(T#=>Ri~@<wkj(Wj(KuZB*!&<7rw@9RkRcH(T#=>Ri}@<wkj)Wj)dg(Ta2Xa9X#`-!a*CARhg@@=I}d9x;c~#X%so=<sj>2@@=aybb}XjWv0Q~EfEj3vLv;<d,#Y(56H}`978H}_dgaPaFa'a/!#a3Y0a_a;a|!1(a7-[yE3[xt;:pJNvZrrg3uJrvJwNZt=@3pIh=rt3rxPw:5pGOu!5rpJvG'!6Vys=<rz@c4Z&Dt(ax5rtJvZ!&~BpH@wsfNg-vaRlNci*U#=<wei<F}a5@Jq.!a*JQ!%@qZ23d(#Y&RjH5]jCk!u7w&u0udARjFd/prq=tyvpaEa(a:.!a1aZ(@@=I}:9wpd%=<sX55w_h}@@=I{t=ay<aU@@=I}T=ay<2@@=I})?C9:9au@9Cb]}DP~=x-fAZ(2Wl1=ay<aU@@=I}>5@d##Y+jTv|vV~EfFj]uNpn~FRfGdgaK!Z2&!a8a-Tb({E!acTbM*!a(DtY[yYd'%Y#sl[y*hHvh>Re5x2c{Z}.j4uCvcawRiMd+#X+_x&d!},<5RkX;2Hzw@x,gavfB-!{CcF&T#Roe;RodwWbBg5urRgaKvHC*_6Vz+<4opieuew&Rmq@d]&Y)X,T#X0Rh}<BqP=4qS9:ReMg/ujReNJw0!/<Jui%!bd{kawwnemRelAxUa?a3#*.&UX(Ya+a/RhvRnQ<o}9Wmtd-#Y&RgSRmw9;Rmxay=Rmyg-vaRmuxEhSrNu,v-voC!%(aR.a(a7+1Ro1>Ro5CE{A9b]{@;5x#eO{:g;urRi+KrNA!%(Ro3>Ro79;Ri_Ku@>{;&!x%gX|{KunA_+g5QRj/g3u5Rj#g>uERj%wio/xRhS&!,!#^1U}wba{8>>@=be}qC@:D5ba{7Ku+A&!}x?ba}t>>@=be}se(aA^^^Uat!b0#{pa+awUazbGa#aLb9bgaWac'a5TbS=Br!d1#`%scp_Jvl!#rT>Re0JvX&!VyN=H{Fcm#U&:pY=ReaJv2&!]h0=]nUJvG'!6Vy|=<r%JrM_=]h2@Wlud'#)U'Wf'b]{i=]h/Jvh!&~BpWg=v]RnMx+ny#'Nu;pVwjnu=]nwxJnx,T#`&Reqwjnt=]nvieu9vrRjLLuYwP(#+!th@wih5pX~Gr'g5v/Rh4KunA'!-CARnP@wwiN:Rm_9x'cvw>!|l=<saKvAA!0&3@q}>w^e1bp#&Re2Re3BDx7gH#T|f5H|eKuZ>!%(:qNAH{]Jv6!+3B2B9=b^{X<5<B92:E{ZLvhwA(a;a%!igQuyRmad+#Y}m@3Rh5d8#X'X*:AqUAHzmaxwbh<aXRnVcF}RT#Nw&cj#U(BWnug/vsRntdka)(a3+.Zb7aYYan1!bVa@Xa}[y^@b[{G=H{+hFu73Rj&Pv#5ReQcK%T#sig1v{Rj'Ku+D#'!t]~Grm~?rkKuMB!01d5#`'Vy.ta3Dtu~Hroc8#'{^45s85AwZbP&!#Rn!wghxWn#KvEA!)&2RlA2RlBx:h|#(T,=]j09Wobz>x]z/@awRoTd+#Y(az]hFhCrm4d,#Y+jTv|Q~EfMj]uNr|~FRfOdCa!Xa9_X#@<plJvf!%b`{(9;Rgwc;.!#2x7cw#T|UDb]|T5Ju={(!=@E{&Jv)&!Ab`{'awJvf!~*>>@=be{#KuY>!+&4Ezyi[ugv&RjIdea+T)#UXa&T-T&a!Rh9auRmW=]kLg5vuRn+g3u4Rn-Ow6ARn,hHus5xNk?#UX(U~)/g8v0RkD~AwkkF?Ri.OuNBwkkA?Ri/d|a2`a*^UYa.!aBTZaTa'Xa;!(!2!-a#b2[yC>6Vyq3[xr2Wi?g1rusVh%s?DtF~<5rbJs;%!DtBfswKtCj[uvuSsEu3RgVx3o:u+wN'*Zt;@3rd~Grh~?rfg8w)Lq)qE&-a%!>bI|`jWv0vV~EfCjTv|vV~Ef@j]uNpn~FRfBcK#T']gWNu7x,k7q4ai(0!hHv8<RhmkMu9vrsBuev/RhlCJvB!,g<v{wchh~@:Rhji[vrv{wchi~@:RhkdS&a5UY#Ta!RgPwwiI5BwciI~@:Rh`x'iJvj'!5]iJPu8Bwch]~@:Rhach)U#h3rp]gLh@t|Ax,hTq3ah!-(~@:Ro0Ou!5RhXj^v(pyw8unRhVd|)`,^UYas!a?/a2Z'a^Ta{Tb7Ta(a#!a,Wf&9sZ3DtAadamov=Bqt3[xig8vsRm~>waiL2b`{QJv*_Ouv2qgj<v]v2BqfdR'X*X#Y-@3qr~Gqv~?p6hHv-]glPup5Lq+q?_%*b_{qF{n9b^{rOu4ARhpKvCD!+&~Bqp:5Dbb}nwoiKl&unuTuBv]v+ueunaXRf0=Jvh!0nKufu8v1w&w7q%w&uHrz:Rgnj5w,uxDJq/(!hNw'5ReCk0s2u3w/w'5ReFd>Za&!*UaA=<wkgsRnSJv^!%Refifw3vyRgOKu_B'!,<]gkiiu:w&Rh<=C@a^<B57@2F{[<B5@aW:=3away9A5aW=<B=C@a^<B57@2F{Ie-#`(^^^bCara.b8aza6!/bZ,!adTbnTbOb+aFaS!aAT9@Wf~2Wli3Dtl2@d,#Y&RfnRfmJwJZtN~GqyJva&!VyMg<v~Rm%iXuJu3Rm9Jv[_=]ih9wlkDRkCd1#`(@Wg>2Wls3cH#T(@<Rj*=>Ri|b~'#23s9h<~El.d'#Y&Dtxi^rzvdRl#d*#U%(o|B2s`hJwSaxRmDKv4B&!1:Rmdd5#`'Vx}to~Hq{x'f1v3(!BA5ba|bJv_&!Wfug1v]ReIdO+U/Y#&G}-8wze=Rh{g1v]ReHg/uQRf/by#)ibQwERl/cH#T(@<Rj+=>Ri{cNu+vlax-!(#a0qa9<Rii2;;bU{H;x<i=&X#Rk`<4wwi=C9H~8xAI(Y#<azRi@45wXI<B9;5bb~7dL(X#Xa(+!aL6Vy{g5QqOau:5au2@ay547EzbxOcU(UX-T#Ta#:Cbb|A?wjh/b_|SOw6ARgtihr}u7Rhy<d1#T)X1@@=I|~=ay<2@@=aybb}Sj3vLv;<d,#Y(56H}A978H}@dGpvs@uAu`vcw9*!aFa+ai%(b!aXa8.a?a[ozWey=sU2@G}Nch&U#Rf_WexKu+D#'!t:~Gr`~?r^j]uNr|~FRg*j^psurwJt|RmcKv)@&!)7Rkv~Br[@wxfO:Rl3co#U'6Rezj_q#vIuavjRltwzeyh@vr5JqD0!>aY?C9:9au@9Cb]}9cl#U*5;5<H||jbuus1ucv&Rfvg1v~d/pppzqFr^a--a~!aMat1(hFv;Wiz@@=Izoj5uuv-7Rix~Cw`fk2WlVcZ#X,k)u3vWs@u2]ktg;wEx'fBq(_2Wg/jTv|vV~EfoJv]!15x'hzqG!(P~EfU~CRl_j6v(us5x4i-#T(2WmZ?C2F|d>Kq<aj1!*jTqIsBv=Wl`~Cw`fi2WlWj`v0u*~>RlR=c>Z,k#u3vWs@u2]kr<c1Z+jTqIsBv=Wla~Cw`fm2WlXdmb3!a{(arZa`bkTa%TbQTa-a9+c'!aM!/[yL=Bqug.w'RifhFvyDRj.g>vgwyk^9]k^Jv3_@WfbAARkhJw2_[x|JvB_wkoIRoKwkoJRoLd'(Y#<]gm=<9<H|yd'%_X#skDtb3awwqkgNulRkgdB#^',9:p'hJwSaxRmEBwVb8@4=H|qLu+w50&!)@3qs~?pU>Awwn;;Rn=c:Z'ARn<=<qwKvC@!/&~BqqJv6!&]eVb^z^xRge'/a%+^`#Sge}6<4Rn3=]n0Pw2>Rn8Jw0!&>Rn:>Rn6cY#a7+!a&=<wkaNw~h3z_c5Z{=wjh#=]nLKv^D!&)Vyz=bW|swYb<WetcG#T(2wxa@qVx@gD#Y&b^|V5JwG&!5bb|pg/w&RgD@x=kHs=uAvn!a%%/'+RmSRh694Ro`g-vaRmRhHv-]mlxCcS#`&ba~.5cD#Ta)P~=d,#Y(56H{>978H{Dd_#{2^Y%_+qbbb{6g3sERhsbU{?dfa.,`a(Xa<!aiX#(55RiG54RiHcI#T'WiU3RiVNvdwtfcRlKNvdd,#Y&RlHRlExQgf.1*^T'X#Sgf}6Wn4=]hfPrk>Rn7Jw0!&>Rn5>Rn9Lunw?&a2!,5<oq@@wqfdRlJj5Q~=d,#Y(~ARfcOuN]fdDKw;ay(}i!547E}j?cI#T(@5bV}iCbV}hdv(^^Tb?a40,b##Tbo!a*bR!a<b|a/!aKai!aU[yK=]o^g:v>ReGJwPZtK<7Rh+h<~El,Pv#5ReR@awwxjCg,ulRjDJv6&!]j!z?aQeeg>w=Sh<eeJw;!&axEzOg,Qosc!#*:wkeJ]eJ>x'h-u(!%Ro.w~h.zPdNZ(X,Ya![x{;9ReY;wkgxRiF:x?ap#Y&RmUg<s2Rkod]+UY0TZ'!a&A9sw<=bczLNvuw{gqzNhJwSaxRmCKuLay!#&s_Rf-55b^{uJvZa!!c%#(55Ri654wmiu5RiuawLu,vp!+}^%b_}Y9;wkgxba}o>A9:=b^}zKuh=a''!3awRk3c*'!#aHRk6c+Z&Rk5Rk4Jv)&!awRjSawd9*`#0?C2@EzMj8u<uJ5RmbjQrquJu3x,k>uq@_+=ayb^|W~ARkEOuN]k@7dhzV^X/X&a-#zRzSb`zXcJzTT#2WkVKvDBzW!%FzY9;5bbzWjQrquJu3Jw3%!b`zU=ayb^zQd:#X(T-a!6Vyywxh}=b]{Jg=u1RiAdGp~qHtzv!w(wA+a+a;<!aJaYai'anasb(=azRmV:Cbb{MLq2vb!%')RjuRjrRjtRjqx3jnqCw3!%')Rk(Rk+Rk&Rk)Lq2vb!%')Rj{RjxRjzRjwLq2vb!%')RjsRjpRjfRjex3jcqCw3!%')Rk'Rk*RjkRjl9<CbbzfOu4ARhxLq2vb!%')RjyRjvRjhRjgx=joq*uKvb!%')+-Rk.Rk%Rj~Rk-Rk#Rj}x=jdq*uKvb!%')+-Rk,Rk!Rj|RjmRjjRjidAq&qKs@uAv8Aa.'*-a@a&0!aM@a5[y73Dsy3Ds|3Dt):wxgI2sHJwJZt.~Gqxwsf0ikrzt}Rl0Jvy_[xj~HqzKv_A|D!&WfP8axRoVcf,U#k(v]v+ueunaXRf1Ju}'!g8u#Ri=jQw!sCunLprq>!,')~<5qeGzq9F{W=c##%s5au:5aU3CBE|;d4#X(D!a&6Vygx(b;#(=]ed?C2F{N<capoq2r[a&!aPa9,'Pw;5s:@@=I|,55w_h|@@=IzcP~=x'fCqB_2Wl2>aU@@=I|1OuNBc1Z+jTqIsBv=Wlc~Cw`fl2WlZ~AcTa%!Z+jTqIsBv=Wlb~Cw`fh2WlYk+uNqJsBv=WlSg,u3dca3#UXaMYa)TaB-=cM|7T#<bI}l5@B932:aV2G{BOuNBJq:|M!5Ezt=<B=C@a^<B57@2F{v>cB{/T#=ay<bI{3Jv6!a.6BKq0ah&+!5E}HP~Ef{978BaU@@=Iza<7d#.Y#978BaU@@=IzH~AJq0!(@@=IzG978BaU@@=IzFe,aU*Y&^^^bvJb,b:bFad!a,c2Ta>aL.bo6!a#CbTa'T#Re{2Wlh2@G{yg6t~Ro_NvdRfticuRQRllJv3&!x&c|zs@Jw3!%RflwpfkRlpKuL;%(!Re<@G|C2GzdhIvuBwgjAg-u0RjAKQB%!(GzZ@G|5NuuRl7d='T+Y#Vy[g<v~Rm!==G|>JvA!)@wma=]m1ifuaw&RmnLs@vT'!|/+[y,g:v>ReTJw1!#qX=x!eC{bLu+wT&)ZtZauq_~Graci&U#F|89:r_Lupvq!.)&2RlG8RfaC=x!eF{_h?rpWlmd&'!#X|&]k::xJey#`'T|+<E|&2@H|%dE#(^,g;u.RiEg6vjRiC9xCkA{O|zY#g=ucRmXKs0@!&*@G|m@awRknJuh!,3d(}gY}eJvj!%Rm):Jw3!%Rm+Rm-Ls0w(&!a(a#@b[|6cZ#X'7RkxWgAOu4ARn'dH'U#Y*Vz-Wm'CARm}d]*#a%^a*T'aK!a<9bV{PC=p*Jw4!&SgxcbB5r]idw(wBRmF7xFkt#&`(Rm/Rm8E|!JuY_9:Rl5=wrgr2:bbxd@xXfB(a*#T+!.X0X1Ta/a'T&RlDRfL>RlyARl9b[z[>RfZ:RlL:RfRwlg/ARl;9;RlxKv,A/!%7s69<74=BA5ba{-8Bde#`a<XaKYa1,a'P~=wxfB2bZ}}?C972@@=I}r8@55B9;5bb}G978B2@@=aybb}3j3vLv;<Jw3&!>Rfk=ayb^}4~Ad1#`*@@=aybb{w2@>==<bbz]dx+UY#^UaF!a9!bB'Ya1.!ajXa#%olRhD[y=3Dt#Ov5BrHKuMB%!(Rf^Wep~HrJwkiQjKr|~FRg)Ku+D#'!t5~GrF~?rDdV)UY,Z/_7RkuG{<~BrBg,rlsO:235B@bX}|d?a1!#`(6Vyn5@d##Y+jTv|vV~EfIj]uNpn~FRfH7Lq2vb1!a9-978BaU@@=Iz9978BbU}#~AJq0!(@@=Iz8978BaU@@=Iz7~AJQ|}!978BbU}!JvkaK!AdUa21-U#`a+(g/vsRn~Ou!5RPj:rmu9WhOjXuvvNr}:RhAj^v(pyw8unRn[kPr}p|u7vwv]RiSBd;pppzq@qHQa?(b.!a.a`@.|xa(hFv;Wiyj5uuv-7Riw~Cw`fg2WlU978BbU|wOuNBJqG!(P~EfD~CRlQcZ#X,k)u3vWs@u2]ksg;wEx'f@q1_2Wg.j]uNpn~FRfqJv]!15x'h{qG!(@@=IzK~CRl^j6v(us5x4i,#T(2WmY?C2F{1>Kq<aj1!*jTqIsBv=Wld~Cw`fj2Wl[j`v0u*~>RlT=c>Z,k#u3vWs@u2]kq<c1Z+jTqIsBv=Wle~Cw`fn2Wl]dn1#c(a(b^a2!b/bAT(bj!aDa7bu,a_a{c0!2T0g:v>ReD2@G{42@G{5~DpM~<5rc=Bx6i>{RT#RnI@zCx]y]z:2Jv[!zr5Awyk]9]k]dD(Y+X#6Vz.g=wKtgwhaCwgmTWj2Lu,w%_+/[y-B;b^xeg3u3Rj-2@bX{*KrJ<!+'@Wg(g?QRlC@Jv`!%b[zIwsfII}8JQ_@w|kW|=Jv(%!AqcOuNBJvEzh!bYzjLs@wP#(0!oy@>RkdJwMZtc3Dtd@BcG#T'9bWxg2@2Fznd*#Y+;2x'c}w<zizixNgwa#Z'U+!/!a'!a+w~g~z6wcn{Rn}wcnzRn|5Rh%=]nJg5vuRmvNvdRlvcprJu}w*az*a#!%.a.'Bot9qT]kj@Wg'ay2Gzv@Jv`!%b[zEwsfHI}1;ck#Ux`<Cbbx_Lu+w!a&0*!wko*wwo,So,}6Juqxf!E}PigQuyRm`d3(`#8>Rn%:A5B;bZ~%KvhCa!a2!x>k7#Uxb@b{#xaRk7Jw0!)>wwhlShl}6>wwhmShm}6CJvB!.x'hhvj{!!5Bwkhhbaz}x'hivjz~!5Bwkhibaz|xEhTrNu,v-vpD!a%&/)a3a.,%Ro2t[CE{)@3re9b]{%wjo09:rgc:Z&Ro6=<riifuaw&RmoKrNA!%(Ro4>Ro89;Ri`dSaL'UYzxZb)7Rka3xRhT&!,!#^1U}vbaz{>>@=be}yC@:D5bazzKu+A&!}{?ba}y>>@=be}wxBh[t`u~vJvr!%a!a()a,a0a4RoC=]o;Ju(!%RoGRhdwjh`=]oAg>w#Ro?g5vuRo=NvdRl|Ku]C.!&;RoEJvB!%RoORoMBx'h[v+_?w~h`}~5?w~hd~!xKh]oiptu-utv.vp!#%&a30a@a'a+(a/aOp(o~p!RoDJu(!%RoHRhewjha=]oBNvdRl}g>w#Ro@g5vuRo>c[#X']o<CauRoRAd-#Y':RkpauRoQKu]C.!&;RoFJvB!%RoNRoPBx'h]v+_?w~ha}t5?w~he}ue!/UbhYacXaW^Tc&a;b:a-c/#b&aja1(!cL+!bKbt!bmcRc9aIc?8[yW3Dtt94Rg`Jv}!&SiRMzBhEebShEMNuPRe>x7gL#TzuwjirRipc<Z&>on;>z=h-MSh.Mwqczx'a7vj&!>Re4@=ResJt__NuPRi*NuPRi)j]uNr|~FRfzKrJ>_+@Wfy@Wf]2WocKrJ<!+'@Wg%g/QRl@@Jv`!&awRl<wsfFIzgLu(w*!.*&ShBMwvhIRhI9;RhNx1hK'!#Sn]Mx1hK~0!#:2<H~7cNu+w7D*'1ZtW>Rn1~?rOc:Z&Rn2=<rQ<7wjh&=BSnLMc]#X(6Vz)w[b=a!U#9wzgMc3#&(RgMRitRis<x,gKt`ax!&+SioM=BSilMc3#&(RgKRinRimKurB,!&SiQMzBhDebShDM6BJQ!(P~Efx978B2@@=I}WLrJw!!,a*&@G}O@9wkibRid@@x'fKwC!&SlDMSfLMjUv~Q~EfKKv3@a+!(hFv-]mpx/hYZ(C5RiWz<o/MwkhY?So/M@x,gbvfB*&!SgEM:SoeeehFu3:Rgbda(,^TZa)X/7Sg[eb:2RgI~BrMC@wgkc:wwkcRerx3h(uUvK!&*,SnOM4Sh*MArRg;wHRh(x=h;rJvPwI!a4',a'0@Wg&=BSh/Mg>w=Rh=g3w*wwgGRgGcW(X#;Sg}M2Gzk@Jv`!&awRl=wsfGIz`dKZ*T'Y-:RhR7RhQg5u-p`j6v(us5d,#Y+~Awkia?RicOuNBwkibba}Ld6p~tyu_vbAa'a+!a/'a3aEa8a!>Sh,ebJv{!&Sh@ebSaReb9;SgwebNuPRi(NvdRl)NuPRi'hHu^<Rm^Jvv_@Wl(g;u1Si/ebKu'B&!*Sh?eb@Wl'z@aPeb95Si.ebcpputyvjB)!,&a+0a%ShAMWeK@G}C@WfJ9;RhMwvhH9w{ia}ix,hJvRA1(!zAn[MRhHx1hJ~*!#hFv(BSn[MBJQ!(@@=I~'978B2@@=I}2db.Ua<'X}+T#a0XaG2G}E;wkg|wuh!Rh!x,hZu,@)!&So0MVy)C5RiXACJvB!&5RiY5RiZg8w)cG}*T#2@bU}=KsA>(!a.3wkhZba~(x,h^u(A!&(SoCMRhb5Bz=h[eb?w~hb~6x,h_u(A!&(SoDMRhc5Bz=h]eb?w~hc~6e)aA1T#T,^^^c-bMb&blcPaP(a/!0!bA=b5c@a(!bfbrc#2afwmhARnjwchORnp2Wlf3DtsNvdRl-2@wpa<]m0bx(#:awRk2@Jw3!%RfhwpfgRlnKQB%!(G{V@G|'NuuRl6d='T+Y#VyUg<v~Rl~==G|<Jv+'!aYShC}6@B<5?ba~8@Jw3'!g2QRljhLrpWlOd+#Y'g.w'rIg>w*wgj@g-u0Rj@Lu+wT&)ZtUauq]~GrGci&U#F|39:rELrNvj!.%*RhCwunfw~nf~:9;Ri]>wtnhg;wHRnhx3hDs@v~!/+'@Wfr@9RkSNu&Rlo=@<5GzoKs0@_+@Wl+@awRkmJuh!-3d(}pY#qWJvj!%Rm(:Jw3!%Rm,Rm*de&!1U-U#`)Re;@G|.@9Ri82@wjfvRlq=@<5GzpLvOvr!).&2RlF8Rf`C=x!eE{.Jw3_g2QRlkhLrpWlPde(!#U{s,UXa*Ta'[y'g:v>ReS;x0PZ&RnlRnn~HrKJw1}f!=x!eB|2w]aP(#Xa&a*Ta.Ua2a7=]iOd'#Y&Ro&WnWg;u.RiDg6vjRiBNvdRlzhNvj]nYJuW_2Wm3x)kFze{9d])!a.!,Y01!#&aC!a3RndC=ox~BrC@2b^{pg,rlse7x'ksuq!%Rm.E{xidw(wBRmGx9o+)X#wwo-So-}69:Rl4@xSf@a#XZ'X)X,Ta(/ARl8b[xc>RfY:RlI:RfQwlg.ARl:9;Rlwdn'#^XafaQa1X1TaHTa)@b[{zcZ#X'7RkwWg@Ou4ARn&x)kG#{,g7u/RkGdH'U#Y*Vz'Wm&CARm|bx#(A]gUbUzJj9Q~=d,#Y(56H}l978H{U7d,0#U*2>ABb_xZ978BbU{e~AJQ{g!978BbU{hxMh?ad{oUYZ.x1h?{l!#:2<H{mx3n[t{vl!,&a%3Ro(z=iS}6ARnr=Bwsn^wvn`Rnbd`*T}B0!#^X'BG{c9b]{a>>@=be}F?JvS!&BG{d7BG}(Bde#`a1X,Ya@!a'P~=wxf@2bZ}I56B2@@=aybb}08@55B9;5bb}<j3vLv;<Jw3&!>Rfg=ayb^}&OuNBKuLA!)a!P~=x#fD{f2@>==<bbzl?C972@@=Ix^d6rSu,v7w*C(0a)a6#B+a%!sQ[y?3Dt%3[xn~<5rLOu!5p@Ku+D#'!t7~GrP~?rNKvlaya7'!h+v-5qMg=t|cd,U#5AAaa5Abb{S@52B5@a[@52B5Gx[iXueu;d<#`a(!/549C;ag>23ExY5@Dah89b^~689Jv)!~2b[~1Lv'w(%*!a#bX|aPrmawRe]keu7uhv-q6rxu,q`xTo]/a5aU!bNaDXbi!b-!ao!b<bwA!#5@B932:aV2G|:d-)Y#hJrL>RhG<7@C5<H|_=Cau:5aj5@B932:bJ|ng>vIbs)#?C2F|9jPv0w.vISh-MKvUaz(.!9ABbb|[5;5<H|Eg>unwfh;9:4E|YjQsBt|vjx'hYq3!(?C2F|J:2<BaY?C2F|GOu!5x,g|p{ah!-(?C2F|c9:4E|OjXuvvNr}:Rh&i[w*t|cd+U#jJvsu)vsSn~Mkfrmu9p}u7vwv]So!McW#Xa!ax5@A5aY:5;5<H|>kJv~vYrquJu3x4ib#T)2@SmZM?C2F|Bj:rmu9@xPhI(a*a#U#`a3-5Abb|L~@:RhK9:4E|0@52B5G|#C::aY?C2F|-:2<BaY?C2F|.5Jvk!a)javYrquJu3x4ia#T)2@SmYM?C2F|HAxPhH(!a#U#`a*-5Abb|4~@:RhJ9:4E|R@52B5G|F:2<BaY?C2F|Sc^#Xa2j=Qq5CJvB!-g<v{z;hhM?C2F|Zi[vrv{z;hiM?C2F|XKsA>!a)-g<v{z;h[eb?C2F|]i[vrv{z;h]eb?C2F|^iZu.vix,hZq3ah!.(?C2F|QOu!5ShXM:2<BaY?C2F|P", 13494, 2713, 49, 25, 61);
 
-// node_modules/entities/dist/internal/bin-trie-flags.js
+// node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/internal/bin-trie-flags.js
 var BinTrieFlags;
 (function(BinTrieFlags2) {
   BinTrieFlags2[BinTrieFlags2["VALUE_LENGTH"] = 49152] = "VALUE_LENGTH";
@@ -16126,7 +16126,7 @@ var BinTrieFlags;
   BinTrieFlags2[BinTrieFlags2["VALUE_MASK"] = 8191] = "VALUE_MASK";
 })(BinTrieFlags || (BinTrieFlags = {}));
 
-// node_modules/entities/dist/decode.js
+// node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/decode.js
 var CharCodes;
 (function(CharCodes2) {
   CharCodes2[CharCodes2["AMP"] = 38] = "AMP";
@@ -16400,7 +16400,7 @@ function decodeHTMLStrict(htmlString) {
   return decodeWithTrie(htmlString, true, false);
 }
 
-// node_modules/entities/dist/index.js
+// node_modules/.pnpm/entities@8.1.0/node_modules/entities/dist/index.js
 var EntityLevel;
 (function(EntityLevel2) {
   EntityLevel2[EntityLevel2["XML"] = 0] = "XML";
@@ -16415,7 +16415,7 @@ var EncodingMode;
   EncodingMode2[EncodingMode2["Text"] = 4] = "Text";
 })(EncodingMode || (EncodingMode = {}));
 
-// node_modules/linkify-it/build/index.mjs
+// node_modules/.pnpm/linkify-it@6.1.2/node_modules/linkify-it/build/index.mjs
 var REBuilder = class {
   src_Any = Any.source;
   src_Cc = Cc.source;
@@ -16990,7 +16990,7 @@ var LinkifyIt = class {
   }
 };
 
-// node_modules/punycode.js/punycode.es6.js
+// node_modules/.pnpm/punycode.js@2.3.1/node_modules/punycode.js/punycode.es6.js
 var maxInt = 2147483647;
 var base = 36;
 var tMin = 1;
@@ -17224,7 +17224,7 @@ var punycode = {
 };
 var punycode_es6_default = punycode;
 
-// node_modules/markdown-it/dist/markdown-it.mjs
+// node_modules/.pnpm/markdown-it@15.2.1/node_modules/markdown-it/dist/markdown-it.mjs
 var __defProp2 = Object.defineProperty;
 var __exportAll = (all, flags) => {
   let target = Object.setPrototypeOf({}, null);
@@ -20989,7 +20989,7 @@ _defineProperty(MarkdownIt, "ParserInline", ParserInline);
 _defineProperty(MarkdownIt, "StateInline", StateInline);
 var MarkdownItCallable = callable(MarkdownIt);
 
-// node_modules/markdown-it-mark/index.mjs
+// node_modules/.pnpm/markdown-it-mark@4.0.0/node_modules/markdown-it-mark/index.mjs
 function ins_plugin(md2) {
   function tokenize(state, silent) {
     const start = state.pos;
@@ -21088,7 +21088,7 @@ function ins_plugin(md2) {
   });
 }
 
-// node_modules/highlight.js/es/common.js
+// node_modules/.pnpm/highlight.js@11.13.0/node_modules/highlight.js/es/common.js
 var import_common = __toESM(require_common(), 1);
 var common_default = import_common.default;
 
@@ -21629,11 +21629,52 @@ function createPlugin() {
   const DRAFT_KEY = "dsh.tolaria-notes.draft";
   const VIEW_MODE_KEY = "dsh.tolaria-notes.viewMode";
   const AUTOSAVE_MS = 800;
+  const SYNC_INFO_AUTO_HIDE_MS = 5e3;
   const ATTACHMENT_BASE2 = API_PREFIX + "/attachment";
   const TEXT = {
-    footerLabel: ["\u6E38\u620F\u7B14\u8BB0", "Game notes"],
+    entryLabel: ["\u6E38\u620F\u7B14\u8BB0", "Game notes"],
     title: ["\u6E38\u620F\u7B14\u8BB0", "Game notes"],
     back: ["\u8FD4\u56DE\u5BF9\u8BDD", "Back to conversation"],
+    setupChecking: ["\u6B63\u5728\u68C0\u67E5\u77E5\u8BC6\u5E93\u8BBE\u7F6E\u2026", "Checking note vault settings\u2026"],
+    setupLoadFailed: ["\u65E0\u6CD5\u8BFB\u53D6\u77E5\u8BC6\u5E93\u8BBE\u7F6E\uFF1A{message}", "Could not read note vault settings: {message}"],
+    setupTitle: ["\u5148\u8FDE\u63A5\u4E00\u4E2A\u7B14\u8BB0\u4ED3\u5E93", "Connect a notes repository"],
+    setupIntro: ["\u6E38\u620F\u7B14\u8BB0\u4F1A\u76F4\u63A5\u8BFB\u5199\u672C\u5730 Markdown \u6587\u4EF6\uFF0C\u5E76\u901A\u8FC7 Git \u4E0E GitHub \u540C\u6B65\u3002\u9996\u6B21\u4F7F\u7528\uFF0C\u8BF7\u9009\u62E9\u4E00\u4E2A\u5DF2\u6709\u7684 Git \u4ED3\u5E93\u76EE\u5F55\uFF0C\u6216\u7C98\u8D34 GitHub \u4ED3\u5E93\u94FE\u63A5\u514B\u9686\u5230\u672C\u673A\u3002", "Game notes reads and writes local Markdown files directly and syncs them through Git and GitHub. To get started, choose an existing Git repository folder, or paste a GitHub repository link to clone it to this computer."],
+    setupNoticeMissing: ["\u4E4B\u524D\u914D\u7F6E\u7684\u77E5\u8BC6\u5E93\u76EE\u5F55\u4E0D\u5B58\u5728\uFF1A{path}\u3002\u8BF7\u91CD\u65B0\u9009\u62E9 Git \u4ED3\u5E93\uFF0C\u6216\u7528 GitHub \u94FE\u63A5\u514B\u9686\u3002", "The previously configured vault folder does not exist: {path}. Choose a Git repository or clone one from GitHub to continue."],
+    setupNoticeNotDirectory: ["\u4E4B\u524D\u914D\u7F6E\u7684\u8DEF\u5F84\u4E0D\u662F\u6587\u4EF6\u5939\uFF1A{path}\u3002\u8BF7\u91CD\u65B0\u9009\u62E9 Git \u4ED3\u5E93\uFF0C\u6216\u7528 GitHub \u94FE\u63A5\u514B\u9686\u3002", "The previously configured path is not a folder: {path}. Choose a Git repository or clone one from GitHub to continue."],
+    setupNoticeNotGit: ["\u76EE\u5F55\u300C{path}\u300D\u4E0D\u662F Git \u4ED3\u5E93\u3002\u8BF7\u9009\u62E9 Git \u4ED3\u5E93\u76EE\u5F55\uFF0C\u6216\u6539\u7528 GitHub \u94FE\u63A5\u514B\u9686\u3002", "The folder \u201C{path}\u201D is not a Git repository. Choose a Git repository folder or clone one from GitHub instead."],
+    setupNoticeGitUnavailable: ["\u627E\u4E0D\u5230\u53EF\u7528\u7684 Git\u3002\u8BF7\u5148\u5B89\u88C5 Git\uFF0C\u5E76\u786E\u4FDD\u5B83\u5DF2\u52A0\u5165 PATH\u3002", "Git is not available. Install Git and make sure it is on PATH."],
+    setupNoticeUnavailable: ["\u65E0\u6CD5\u8BFB\u53D6\u4E4B\u524D\u914D\u7F6E\u7684\u77E5\u8BC6\u5E93\u76EE\u5F55\uFF1A{path}\u3002\u8BF7\u91CD\u65B0\u9009\u62E9 Git \u4ED3\u5E93\uFF0C\u6216\u6539\u7528 GitHub \u94FE\u63A5\u514B\u9686\u3002", "The previously configured vault folder cannot be read: {path}. Choose a Git repository or clone one from GitHub instead."],
+    setupLocalTitle: ["\u9009\u62E9\u672C\u5730 Git \u4ED3\u5E93", "Use a local Git repository"],
+    setupLocalDesc: ["\u5982\u679C\u5DF2\u7ECF\u5728\u672C\u673A\u514B\u9686\u4E86\u7B14\u8BB0\u4ED3\u5E93\uFF0C\u8BF7\u9009\u62E9\u5B83\u7684\u6587\u4EF6\u5939\u3002\u63D2\u4EF6\u4F1A\u5728\u8BE5\u4ED3\u5E93\u5185\u8BFB\u5199\u7B14\u8BB0\u5E76\u6267\u884C Git \u540C\u6B65\u3002", "If you already have a notes repository on this computer, choose its folder. The plugin reads and writes notes and runs Git sync inside that repository."],
+    setupChooseFolder: ["\u9009\u62E9\u6587\u4EF6\u5939\u2026", "Choose folder\u2026"],
+    setupCheckingFolder: ["\u6B63\u5728\u68C0\u67E5\u76EE\u5F55\u2026", "Checking folder\u2026"],
+    setupOr: ["\u6216\u8005\u76F4\u63A5\u586B\u5199\u672C\u673A\u4ED3\u5E93\u7684\u7EDD\u5BF9\u8DEF\u5F84", "Or enter the absolute path of a local repository"],
+    setupManualPlaceholder: ["\u4F8B\u5982 D:\\Notes\\game-notes", "For example C:\\Users\\you\\GameNotes\\my-notes"],
+    setupUsePath: ["\u8FDE\u63A5", "Connect"],
+    setupManualRequired: ["\u8BF7\u5148\u586B\u5199\u4ED3\u5E93\u76EE\u5F55\u7684\u7EDD\u5BF9\u8DEF\u5F84\u3002", "Enter the absolute path of the repository folder."],
+    setupPickerUnavailable: ["\u5F53\u524D\u754C\u9762\u65E0\u6CD5\u6253\u5F00\u7CFB\u7EDF\u6587\u4EF6\u5939\u9009\u62E9\u5668\uFF0C\u8BF7\u5728\u4E0B\u65B9\u624B\u52A8\u586B\u5199\u4ED3\u5E93\u7684\u7EDD\u5BF9\u8DEF\u5F84\u3002", "The system folder picker is not available here. Enter the repository\u2019s absolute path below instead."],
+    setupParentPickerUnavailable: ["\u5F53\u524D\u754C\u9762\u65E0\u6CD5\u6253\u5F00\u7CFB\u7EDF\u6587\u4EF6\u5939\u9009\u62E9\u5668\uFF0C\u8BF7\u76F4\u63A5\u5728\u8F93\u5165\u6846\u4E2D\u586B\u5199\u4FDD\u5B58\u4F4D\u7F6E\u7684\u7EDD\u5BF9\u8DEF\u5F84\uFF0C\u6216\u7559\u7A7A\u4F7F\u7528\u9ED8\u8BA4\u4F4D\u7F6E\u3002", "The system folder picker is not available here. Enter an absolute save location in the field instead, or leave it empty to use the default."],
+    setupGithubTitle: ["\u4ECE GitHub \u514B\u9686", "Clone from GitHub"],
+    setupGithubDesc: ["\u7C98\u8D34 GitHub \u4ED3\u5E93\u4E3B\u9875\u94FE\u63A5\u3002\u63D2\u4EF6\u4F1A\u8C03\u7528\u672C\u673A Git \u514B\u9686\u4ED3\u5E93\uFF0C\u5E76\u4F7F\u7528\u672C\u673A\u5DF2\u6709\u7684 GitHub \u51ED\u636E\u3002", "Paste a GitHub repository link. Game notes clones it with local Git and your existing GitHub credentials."],
+    setupGithubLabel: ["GitHub \u4ED3\u5E93\u94FE\u63A5", "GitHub repository link"],
+    setupGithubPlaceholder: ["https://github.com/\u7528\u6237\u540D/\u4ED3\u5E93\u540D", "https://github.com/user/repository"],
+    setupGithubRequired: ["\u8BF7\u7C98\u8D34 GitHub \u4ED3\u5E93\u94FE\u63A5\u3002", "Paste a GitHub repository link."],
+    setupCloneLocation: ["\u4FDD\u5B58\u4F4D\u7F6E\uFF08\u7559\u7A7A\u4F7F\u7528\u9ED8\u8BA4\u4F4D\u7F6E\uFF09", "Save location (leave empty for default)"],
+    setupCloneParent: ["\u5C06\u5728\u6B64\u4F4D\u7F6E\u521B\u5EFA\u4EE5\u4ED3\u5E93\u540D\u547D\u540D\u7684\u6587\u4EF6\u5939\uFF1A{path}", "A folder named after the repository will be created here: {path}"],
+    setupChangeLocation: ["\u66F4\u6539\u4F4D\u7F6E\u2026", "Change location\u2026"],
+    setupCloneAction: ["\u514B\u9686\u5E76\u8FDE\u63A5", "Clone and connect"],
+    setupCloning: ["\u6B63\u5728\u514B\u9686\u2026", "Cloning\u2026"],
+    setupOpeningVault: ["\u6B63\u5728\u6253\u5F00\u77E5\u8BC6\u5E93\u2026", "Opening vault\u2026"],
+    setupReadyTimeout: ["\u8BBE\u7F6E\u5DF2\u63D0\u4EA4\uFF0C\u4F46\u65B0\u77E5\u8BC6\u5E93\u5C1A\u672A\u5C31\u7EEA\u3002\u8BF7\u7A0D\u7B49\u7247\u523B\u540E\u91CD\u65B0\u68C0\u67E5\uFF0C\u6216\u91CD\u65B0\u6253\u5F00\u300C\u6E38\u620F\u7B14\u8BB0\u300D\u3002", "The settings were submitted, but the new vault is not ready yet. Wait a moment and check again, or reopen Game notes."],
+    setupPendingTitle: ["\u6B63\u5728\u7B49\u5F85\u65B0\u77E5\u8BC6\u5E93\u5C31\u7EEA", "Waiting for the new vault"],
+    setupPendingBody: ["\u914D\u7F6E\u5DF2\u63D0\u4EA4\uFF0CDSH \u6B63\u5728\u91CD\u65B0\u52A0\u8F7D\u77E5\u8BC6\u5E93\u3002\u8BF7\u70B9\u51FB\u300C\u91CD\u65B0\u68C0\u67E5\u300D\uFF1B\u5728\u786E\u8BA4\u4E4B\u524D\u8BF7\u4E0D\u8981\u91CD\u590D\u514B\u9686\u540C\u4E00\u4E2A\u4ED3\u5E93\u3002", "The settings were submitted and DSH is reloading the vault. Choose \u201CCheck again\u201D; do not clone the same repository again until it is confirmed."],
+    setupPendingUncertainTitle: ["\u6682\u65F6\u65E0\u6CD5\u786E\u8BA4\u8FDE\u63A5\u7ED3\u679C", "Connection result not confirmed yet"],
+    setupPendingUncertainBody: ["\u4FDD\u5B58\u8BBE\u7F6E\u7684\u8BF7\u6C42\u5728\u786E\u8BA4\u524D\u4E2D\u65AD\u3002\u8BF7\u70B9\u51FB\u300C\u91CD\u65B0\u68C0\u67E5\u300D\u67E5\u770B\u72B6\u6001\uFF1B\u5982\u679C\u4ECD\u672A\u8FDE\u63A5\uFF0C\u8BF7\u8FD4\u56DE\u540E\u91CD\u65B0\u6253\u5F00\u300C\u6E38\u620F\u7B14\u8BB0\u300D\uFF0C\u518D\u91CD\u65B0\u5C1D\u8BD5\u8FDE\u63A5\u3002", "The save request was interrupted before it could be confirmed. Choose \u201CCheck again\u201D. If it is still not connected, go back, reopen Game notes, and try connecting again."],
+    setupRecheck: ["\u91CD\u65B0\u68C0\u67E5", "Check again"],
+    setupRechecking: ["\u6B63\u5728\u68C0\u67E5\u72B6\u6001\u2026", "Checking status\u2026"],
+    setupSafetyTitle: ["\u8FDE\u63A5\u524D\u8BF7\u7559\u610F\u81EA\u52A8\u540C\u6B65\u8303\u56F4", "Important: auto-sync covers the whole repository"],
+    setupSafety: ["\u4ECE GitHub \u514B\u9686\u4F1A\u5C06\u4ED3\u5E93\u5199\u5165\u4F60\u9009\u62E9\u7684\u4FDD\u5B58\u4F4D\u7F6E\u3002\u8FDE\u63A5\u4ED3\u5E93\u540E\uFF08\u9ED8\u8BA4\u5F00\u542F\u81EA\u52A8\u540C\u6B65\uFF09\uFF0C\u63D2\u4EF6\u4F1A\u81EA\u52A8\u63D0\u4EA4\u5E76\u63A8\u9001\u8BE5\u4ED3\u5E93\u4E2D\u7684\u6539\u52A8\uFF0C\u5305\u62EC\u4F60\u4E4B\u524D\u5C1A\u672A\u63D0\u4EA4\u6216\u672A\u8DDF\u8E2A\u7684\u5176\u4ED6\u6587\u4EF6\u3002\u8BF7\u53EA\u9009\u62E9\u4E13\u95E8\u7528\u4E8E\u7B14\u8BB0\u7684\u4ED3\u5E93\uFF0C\u6216\u5148\u63D0\u4EA4/\u6E05\u7406\u65E0\u5173\u6539\u52A8\u3002", "Cloning from GitHub writes the repository to the save location you choose. Once a repository is connected, auto-sync is on by default: the plugin automatically commits and pushes changes in that repository, including other files you had not committed or tracked yet. Choose a repository dedicated to notes, or commit and clean up unrelated changes first."],
+    setupErrorGeneric: ["\u64CD\u4F5C\u6CA1\u6709\u5B8C\u6210\uFF0C\u8BF7\u91CD\u8BD5\u3002", "The operation did not finish. Try again."],
     refreshList: ["\u5237\u65B0\u5217\u8868", "Refresh list"],
     syncNow: ["\u7ACB\u5373\u540C\u6B65", "Sync now"],
     retry: ["\u91CD\u8BD5", "Retry"],
@@ -21877,10 +21918,49 @@ function createPlugin() {
 .tn-input:focus{border-color:var(--dsw-alias-brand-primary)}
 .tn-modal-error{margin:0;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.55;word-break:break-word}
 .tn-modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:2px}
+.tn-setup{flex:1;min-height:0;overflow-y:auto;display:flex;justify-content:center;align-items:flex-start;padding:38px 24px 44px;scrollbar-width:thin}
+.tn-setup-inner{width:100%;max-width:840px;display:flex;flex-direction:column;gap:20px}
+.tn-setup-hero{display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center}
+.tn-setup-badge{width:54px;height:54px;display:flex;align-items:center;justify-content:center;border-radius:17px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-brand-primary);margin-bottom:2px}
+.tn-setup-title{margin:0;font-size:24px;line-height:1.35;font-weight:680;letter-spacing:-.01em}
+.tn-setup-intro{max-width:650px;margin:0;color:var(--dsw-alias-label-secondary);font-size:13px;line-height:1.75}
+.tn-setup-notice{display:flex;align-items:flex-start;gap:9px;padding:10px 12px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary) 35%,transparent);border-radius:11px;background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 10%,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-state-warn-label);font-size:12.5px;line-height:1.65;overflow-wrap:anywhere}
+.tn-setup-notice-icon{display:inline-flex;flex:0 0 auto;margin-top:2px}
+.tn-setup-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.tn-setup-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:20px;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-bg-layer-1);box-shadow:0 10px 32px color-mix(in srgb,var(--dsw-alias-bg-base) 28%,transparent)}
+.tn-setup-card-icon{width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:11px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-brand-primary)}
+.tn-setup-card-title{margin:2px 0 0;font-size:15.5px;line-height:1.4;font-weight:650}
+.tn-setup-card-desc{margin:0;flex:1;color:var(--dsw-alias-label-tertiary);font-size:12.5px;line-height:1.7}
+.tn-setup-primary{width:100%;min-height:38px;font-size:13px;font-weight:600}
+.tn-setup-form{display:flex;flex-direction:column;gap:9px}
+.tn-setup-label{display:block;color:var(--dsw-alias-label-secondary);font-size:11.5px;line-height:1.5;font-weight:550}
+.tn-setup-form .tn-input{height:36px;font-size:12.5px}
+.tn-setup-form .tn-input::placeholder,.tn-setup-path .tn-input::placeholder{color:var(--dsw-alias-label-tertiary)}
+.tn-setup-form .tn-input:disabled,.tn-setup-path .tn-input:disabled{opacity:.6;cursor:not-allowed}
+.tn-setup-hint{display:block;color:var(--dsw-alias-label-tertiary);font-size:11px;line-height:1.6;overflow-wrap:anywhere}
+.tn-setup-field{display:flex;flex-direction:column;gap:5px;min-width:0}
+.tn-setup-path{display:flex;align-items:center;gap:7px}
+.tn-setup-path .tn-input{flex:1;min-width:0;height:34px;font-size:12px}
+.tn-setup-path .tn-btn{flex:0 0 auto;min-height:34px;padding:6px 10px;font-size:11.5px}
+.tn-setup-error{margin:0;display:flex;align-items:flex-start;gap:6px;color:var(--dsw-alias-state-error-primary);font-size:12px;line-height:1.6;overflow-wrap:anywhere}
+.tn-setup-error-icon{display:inline-flex;flex:0 0 auto;margin-top:2px}
+.tn-setup-warning{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid color-mix(in srgb,var(--dsw-alias-state-warn-primary) 38%,transparent);border-radius:12px;background:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 11%,var(--dsw-alias-bg-layer-1));color:var(--dsw-alias-label-primary);font-size:12.5px;line-height:1.7}
+.tn-setup-warning-icon{display:inline-flex;flex:0 0 auto;margin-top:3px;color:var(--dsw-alias-state-warn-primary)}
+.tn-setup-warning-title{display:block;margin-bottom:1px;color:var(--dsw-alias-state-warn-label);font-weight:650}
+.tn-setup-pending{display:flex;flex-direction:column;align-items:center;gap:10px;padding:28px 24px;border:1px solid var(--dsw-alias-border-l1);border-radius:16px;background:var(--dsw-alias-bg-layer-1);text-align:center}
+.tn-setup-pending-icon{width:42px;height:42px;display:flex;align-items:center;justify-content:center;border-radius:12px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-state-warn-primary)}
+.tn-setup-pending-title{margin:2px 0 0;font-size:16px;line-height:1.4;font-weight:650}
+.tn-setup-pending-desc{max-width:560px;margin:0;color:var(--dsw-alias-label-secondary);font-size:12.5px;line-height:1.75}
+.tn-setup-pending-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:4px}
+.tn-setup-card .tn-spinner{width:13px;height:13px;border-width:1.5px}
+.tn-setup-loading{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:32px;color:var(--dsw-alias-label-tertiary);font-size:12.5px;text-align:center}
+.tn-setup-loading-title{color:var(--dsw-alias-label-secondary);font-size:13.5px;font-weight:600}
+.tn-setup-loading .tn-spinner{width:18px;height:18px}
 @keyframes tn-spin{to{transform:rotate(360deg)}}
 @keyframes tn-pulse{50%{opacity:.32}}
 @media (max-width:820px){.tn-sidebar{flex-basis:252px;width:252px}.tn-subtitle{max-width:200px}.tn-editor-head{padding:16px 18px 8px}.tn-textarea{padding:8px 18px 28px}.tn-note-banner{margin-left:18px;margin-right:18px}}
 @media (max-width:650px){.tn-sidebar{flex-basis:210px;width:210px}.tn-header{padding:10px 12px}.tn-header-right{gap:4px}.tn-sync-status{padding:0 8px}.tn-note-excerpt{display:none}.tn-editor-title{font-size:19px}}
+@media (max-width:760px){.tn-setup{padding:26px 16px 32px}.tn-setup-grid{grid-template-columns:1fr}.tn-setup-title{font-size:21px}.tn-setup-card-desc{flex:0 0 auto}}
 @media (max-width:620px){.tn-body{flex-direction:column}.tn-sidebar{flex:0 0 auto;width:100%;max-width:none;height:48%;min-height:330px;max-height:460px;border-right:0;border-bottom:1px solid var(--dsw-alias-border-l1)}.tn-header{flex-wrap:wrap;align-items:flex-start}.tn-header-left{flex:1 1 180px}.tn-header-right{flex-wrap:wrap;justify-content:flex-start}.tn-editor-head{flex-wrap:wrap}.tn-editor-actions{justify-content:flex-start;flex-wrap:wrap}}
 @media (prefers-reduced-motion:reduce){.tn-spinner,.tn-sync-status[data-state="syncing"] .tn-dot{animation:none}}
 `;
@@ -22005,14 +22085,6 @@ function createPlugin() {
 @media (max-width:820px){.tn-rich-doc{padding:8px 20px 0}.tn-rich-body{font-size:14.5px}.tn-rich-body h1{font-size:26px}.tn-rich-body h2{font-size:21px}}
 @media (max-width:620px){.tn-rich-doc{padding:8px 16px 0}.tn-rich-scroll{padding-bottom:40px}.tn-rich-body{font-size:14.5px}.tn-rich-body h1{font-size:23px}.tn-rich-body h2{font-size:19px}.tn-rich-body h3{font-size:17px}.tn-props-body{grid-template-columns:1fr;gap:2px}.tn-prop-key{padding-top:6px}.tn-lightbox{padding:16px}.tn-lightbox-close{top:-12px;right:-6px}}
 `;
-  const FOOTER_CSS = `
-.tn-footer-action{appearance:none;display:flex;align-items:center;gap:8px;width:100%;height:42px;margin:8px 0 0;padding:0 10px 0 8px;border:0;border-radius:12px;background:transparent;color:var(--dsw-alias-label-primary);font:inherit;font-size:14px;cursor:pointer;overflow:hidden;text-align:left}
-.tn-footer-action:hover{background:var(--dsw-alias-interactive-bg-hover)}
-.tn-footer-action:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:2px}
-.tn-footer-action[data-wide="false"]{justify-content:center;width:36px;height:36px;margin:0;padding:0;border-radius:50%}
-.tn-footer-action[data-wide="false"] .tn-footer-label{display:none}
-.tn-footer-label{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-`;
   function Icon({ children, size = 18 }) {
     return h("svg", {
       viewBox: "0 0 24 24",
@@ -22072,6 +22144,12 @@ function createPlugin() {
   }
   function IconCode({ size = 14 }) {
     return h(Icon, { size }, h("path", { d: "m8.5 7-5 5 5 5M15.5 7l5 5-5 5M13.5 4l-3 16" }));
+  }
+  function IconFolder({ size = 17 }) {
+    return h(Icon, { size }, h("path", { d: "M3.5 7.5a2 2 0 0 1 2-2h4l2 2h7a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-13a2 2 0 0 1-2-2z" }));
+  }
+  function IconDownload({ size = 17 }) {
+    return h(Icon, { size }, h("path", { d: "M12 4v11m0 0 4-4m-4 4-4-4M5 20h14" }));
   }
   function Spinner() {
     return h("span", { className: "tn-spinner", "aria-hidden": true });
@@ -22815,7 +22893,453 @@ function createPlugin() {
       dangerouslySetInnerHTML: { __html: html }
     });
   });
-  function MainPanel({ t, layout }) {
+  function setupNoticeText(setup, t) {
+    if (!setup) return null;
+    switch (setup.state) {
+      case "missing":
+        return t("setupNoticeMissing", { path: setup.configuredPath });
+      case "not_directory":
+        return t("setupNoticeNotDirectory", { path: setup.configuredPath });
+      case "not_git":
+        return t("setupNoticeNotGit", { path: setup.configuredPath });
+      case "git_unavailable":
+        return t("setupNoticeGitUnavailable");
+      case "unavailable":
+        return t("setupNoticeUnavailable", { path: setup.configuredPath });
+      default:
+        return null;
+    }
+  }
+  function SetupChrome({ t, onBack, backDisabled = false, children }) {
+    return h(
+      "div",
+      { className: "tn-root" },
+      h("style", null, CSS),
+      h(
+        "div",
+        { className: "tn-shell" },
+        h(
+          "header",
+          { className: "tn-header" },
+          h(
+            "div",
+            { className: "tn-header-left" },
+            h("button", {
+              type: "button",
+              className: "tn-icon-btn",
+              title: t("back"),
+              "aria-label": t("back"),
+              disabled: backDisabled,
+              onClick: onBack
+            }, h(IconBack, { size: 17 })),
+            h(
+              "div",
+              { className: "tn-brand" },
+              h("div", { className: "tn-brand-mark" }, h(IconBook, { size: 20 })),
+              h(
+                "div",
+                { className: "tn-brand-text" },
+                h("h1", { className: "tn-title" }, t("title"))
+              )
+            )
+          )
+        ),
+        children
+      )
+    );
+  }
+  function SetupView({ t, setup, onBack, onConnected, onProbeReady, pickDirectory }) {
+    const [localPath, setLocalPath] = useState("");
+    const [githubUrl, setGithubUrl] = useState("");
+    const [cloneParent, setCloneParent] = useState("");
+    const [busy, setBusy] = useState("");
+    const [localError, setLocalError] = useState(null);
+    const [cloneError, setCloneError] = useState(null);
+    const [pending, setPending] = useState(null);
+    const localInputRef = useRef(null);
+    const githubInputRef = useRef(null);
+    const parentInputRef = useRef(null);
+    const locked = Boolean(busy);
+    const notice = setupNoticeText(setup, t);
+    const effectiveParent = cloneParent.trim() || setup.defaultCloneParent || "";
+    const errorText = (error2) => error2?.message ? String(error2.message) : t("setupErrorGeneric");
+    const connectLocal = async (selectedPath) => {
+      setLocalError(null);
+      setCloneError(null);
+      setPending(null);
+      setBusy("local");
+      let data;
+      try {
+        data = await apiRequest("/setup/local", { method: "POST", body: { path: selectedPath } });
+      } catch (error2) {
+        if (error2?.code === "network_error") {
+          setBusy("opening-local");
+          try {
+            await onConnected();
+            return;
+          } catch {
+            setPending({ source: "local", uncertain: true });
+            setBusy("");
+            return;
+          }
+        }
+        if (typeof onProbeReady === "function" && await onProbeReady()) return;
+        setLocalError(errorText(error2));
+        setBusy("");
+        return;
+      }
+      setBusy("opening-local");
+      try {
+        await onConnected(data);
+        return;
+      } catch {
+        setPending({ source: "local", uncertain: false });
+        setBusy("");
+      }
+    };
+    const chooseLocal = async () => {
+      if (busy) return;
+      setLocalError(null);
+      setCloneError(null);
+      if (typeof pickDirectory !== "function") {
+        setLocalError(t("setupPickerUnavailable"));
+        try {
+          localInputRef.current?.focus();
+        } catch {
+        }
+        return;
+      }
+      setBusy("picking-local");
+      let picked;
+      try {
+        picked = await pickDirectory();
+      } catch {
+        setLocalError(t("setupPickerUnavailable"));
+        setBusy("");
+        setTimeout(() => {
+          try {
+            localInputRef.current?.focus();
+          } catch {
+          }
+        }, 0);
+        return;
+      }
+      if (typeof picked !== "string" || !picked.trim()) {
+        setBusy("");
+        return;
+      }
+      await connectLocal(picked);
+    };
+    const submitLocal = (event) => {
+      event.preventDefault();
+      if (busy) return;
+      const value = localPath.trim();
+      if (!value) {
+        setLocalError(t("setupManualRequired"));
+        try {
+          localInputRef.current?.focus();
+        } catch {
+        }
+        return;
+      }
+      void connectLocal(value);
+    };
+    const chooseCloneParent = async () => {
+      if (busy) return;
+      setCloneError(null);
+      if (typeof pickDirectory !== "function") {
+        setCloneError(t("setupParentPickerUnavailable"));
+        try {
+          parentInputRef.current?.focus();
+        } catch {
+        }
+        return;
+      }
+      setBusy("parent");
+      let picked;
+      try {
+        picked = await pickDirectory();
+      } catch {
+        setCloneError(t("setupParentPickerUnavailable"));
+        setBusy("");
+        setTimeout(() => {
+          try {
+            parentInputRef.current?.focus();
+          } catch {
+          }
+        }, 0);
+        return;
+      }
+      if (typeof picked === "string" && picked.trim()) setCloneParent(picked.trim());
+      setBusy("");
+    };
+    const submitClone = async (event) => {
+      event.preventDefault();
+      if (busy) return;
+      const value = githubUrl.trim();
+      if (!value) {
+        setCloneError(t("setupGithubRequired"));
+        try {
+          githubInputRef.current?.focus();
+        } catch {
+        }
+        return;
+      }
+      setLocalError(null);
+      setCloneError(null);
+      setPending(null);
+      setBusy("clone");
+      const body = { url: value };
+      const parent = cloneParent.trim();
+      if (parent) body.parentDir = parent;
+      let data;
+      try {
+        data = await apiRequest("/setup/clone", { method: "POST", body });
+      } catch (error2) {
+        if (error2?.code === "network_error") {
+          setBusy("opening-clone");
+          try {
+            await onConnected();
+            return;
+          } catch {
+            setPending({ source: "clone", uncertain: true });
+            setBusy("");
+            return;
+          }
+        }
+        if (typeof onProbeReady === "function" && await onProbeReady()) return;
+        setCloneError(errorText(error2));
+        setBusy("");
+        return;
+      }
+      setBusy("opening-clone");
+      try {
+        await onConnected(data);
+        return;
+      } catch {
+        setPending({ source: "clone", uncertain: false });
+        setBusy("");
+      }
+    };
+    const recheckPending = async () => {
+      if (busy) return;
+      setBusy("recheck");
+      try {
+        await onConnected();
+      } catch {
+        setBusy("");
+      }
+    };
+    let localLabel = t("setupChooseFolder");
+    if (busy === "local") localLabel = t("setupCheckingFolder");
+    else if (busy === "opening-local") localLabel = t("setupOpeningVault");
+    let cloneLabel = t("setupCloneAction");
+    if (busy === "clone") cloneLabel = t("setupCloning");
+    else if (busy === "opening-clone") cloneLabel = t("setupOpeningVault");
+    const localBusy = busy === "picking-local" || busy === "local" || busy === "opening-local";
+    const cloneBusy = busy === "clone" || busy === "opening-clone";
+    const recheckBusy = busy === "recheck";
+    return h(
+      SetupChrome,
+      { t, onBack, backDisabled: locked },
+      h(
+        "main",
+        { className: "tn-setup", "aria-busy": locked ? "true" : void 0 },
+        h(
+          "div",
+          { className: "tn-setup-inner" },
+          h(
+            "div",
+            { className: "tn-setup-hero" },
+            h("div", { className: "tn-setup-badge" }, h(IconBook, { size: 28 })),
+            h("h2", { id: "tn-setup-title", className: "tn-setup-title" }, t("setupTitle")),
+            h("p", { className: "tn-setup-intro" }, t("setupIntro"))
+          ),
+          notice ? h(
+            "div",
+            { className: "tn-setup-notice", role: "status" },
+            h("span", { className: "tn-setup-notice-icon" }, h(IconAlert, { size: 16 })),
+            h("span", null, notice)
+          ) : null,
+          pending ? h(
+            "div",
+            { className: "tn-setup-pending", role: "status", "aria-live": "polite" },
+            h("div", { className: "tn-setup-pending-icon" }, recheckBusy ? h(Spinner) : h(IconAlert, { size: 22 })),
+            h(
+              "h3",
+              { className: "tn-setup-pending-title" },
+              t(pending.uncertain ? "setupPendingUncertainTitle" : "setupPendingTitle")
+            ),
+            h(
+              "p",
+              { className: "tn-setup-pending-desc" },
+              t(pending.uncertain ? "setupPendingUncertainBody" : "setupPendingBody")
+            ),
+            h(
+              "div",
+              { className: "tn-setup-pending-actions" },
+              h(
+                "button",
+                {
+                  type: "button",
+                  className: "tn-btn tn-btn-primary",
+                  disabled: locked,
+                  onClick: () => {
+                    void recheckPending();
+                  }
+                },
+                recheckBusy ? h(Spinner) : h(IconRefresh, { size: 15 }),
+                h("span", null, recheckBusy ? t("setupRechecking") : t("setupRecheck"))
+              ),
+              h("button", { type: "button", className: "tn-btn", disabled: locked, onClick: onBack }, t("back"))
+            )
+          ) : h(
+            React.Fragment,
+            null,
+            h(
+              "div",
+              { className: "tn-setup-grid" },
+              h(
+                "section",
+                { className: "tn-setup-card", "aria-labelledby": "tn-setup-local-title" },
+                h("div", { className: "tn-setup-card-icon" }, h(IconFolder, { size: 19 })),
+                h("h3", { id: "tn-setup-local-title", className: "tn-setup-card-title" }, t("setupLocalTitle")),
+                h("p", { className: "tn-setup-card-desc" }, t("setupLocalDesc")),
+                h("button", {
+                  type: "button",
+                  className: "tn-btn tn-btn-primary tn-setup-primary",
+                  disabled: locked,
+                  onClick: () => {
+                    void chooseLocal();
+                  }
+                }, localBusy ? h(Spinner) : h(IconFolder, { size: 16 }), h("span", null, localLabel)),
+                localError ? h(
+                  "p",
+                  { className: "tn-setup-error", role: "alert" },
+                  h("span", { className: "tn-setup-error-icon" }, h(IconAlert, { size: 14 })),
+                  h("span", null, localError)
+                ) : null,
+                h("label", { className: "tn-setup-label", htmlFor: "tn-setup-local-path" }, t("setupOr")),
+                h(
+                  "form",
+                  { className: "tn-setup-path", onSubmit: submitLocal, noValidate: true },
+                  h("input", {
+                    ref: localInputRef,
+                    id: "tn-setup-local-path",
+                    className: "tn-input",
+                    type: "text",
+                    value: localPath,
+                    placeholder: t("setupManualPlaceholder"),
+                    disabled: locked,
+                    autoComplete: "off",
+                    spellCheck: false,
+                    onChange: (event) => {
+                      setLocalPath(event.target.value);
+                      if (localError) setLocalError(null);
+                    }
+                  }),
+                  h("button", { type: "submit", className: "tn-btn", disabled: locked }, t("setupUsePath"))
+                )
+              ),
+              h(
+                "section",
+                { className: "tn-setup-card", "aria-labelledby": "tn-setup-github-title" },
+                h("div", { className: "tn-setup-card-icon" }, h(IconDownload, { size: 19 })),
+                h("h3", { id: "tn-setup-github-title", className: "tn-setup-card-title" }, t("setupGithubTitle")),
+                h("p", { className: "tn-setup-card-desc" }, t("setupGithubDesc")),
+                h(
+                  "form",
+                  { className: "tn-setup-form", onSubmit: submitClone, noValidate: true },
+                  h("label", { className: "tn-setup-label", htmlFor: "tn-setup-github-url" }, t("setupGithubLabel")),
+                  h("input", {
+                    ref: githubInputRef,
+                    id: "tn-setup-github-url",
+                    className: "tn-input",
+                    type: "url",
+                    value: githubUrl,
+                    placeholder: t("setupGithubPlaceholder"),
+                    disabled: locked,
+                    autoComplete: "off",
+                    spellCheck: false,
+                    onChange: (event) => {
+                      setGithubUrl(event.target.value);
+                      if (cloneError) setCloneError(null);
+                    }
+                  }),
+                  h(
+                    "div",
+                    { className: "tn-setup-field" },
+                    h("label", { className: "tn-setup-label", htmlFor: "tn-setup-clone-parent" }, t("setupCloneLocation")),
+                    h(
+                      "div",
+                      { className: "tn-setup-path" },
+                      h("input", {
+                        ref: parentInputRef,
+                        id: "tn-setup-clone-parent",
+                        className: "tn-input",
+                        type: "text",
+                        value: cloneParent,
+                        placeholder: setup.defaultCloneParent || "",
+                        disabled: locked,
+                        autoComplete: "off",
+                        spellCheck: false,
+                        onChange: (event) => {
+                          setCloneParent(event.target.value);
+                          if (cloneError) setCloneError(null);
+                        }
+                      }),
+                      h(
+                        "button",
+                        {
+                          type: "button",
+                          className: "tn-btn",
+                          disabled: locked,
+                          onClick: () => {
+                            void chooseCloneParent();
+                          }
+                        },
+                        busy === "parent" ? h(Spinner) : h(IconFolder, { size: 15 }),
+                        h("span", null, t("setupChangeLocation"))
+                      )
+                    ),
+                    h(
+                      "span",
+                      { className: "tn-setup-hint", title: effectiveParent },
+                      t("setupCloneParent", { path: effectiveParent })
+                    )
+                  ),
+                  cloneError ? h(
+                    "p",
+                    { className: "tn-setup-error", role: "alert" },
+                    h("span", { className: "tn-setup-error-icon" }, h(IconAlert, { size: 14 })),
+                    h("span", null, cloneError)
+                  ) : null,
+                  h(
+                    "button",
+                    { type: "submit", className: "tn-btn tn-btn-primary tn-setup-primary", disabled: locked },
+                    cloneBusy ? h(Spinner) : h(IconDownload, { size: 16 }),
+                    h("span", null, cloneLabel)
+                  )
+                )
+              )
+            )
+          ),
+          h(
+            "aside",
+            { className: "tn-setup-warning", role: "note", "aria-label": t("setupSafetyTitle") },
+            h("span", { className: "tn-setup-warning-icon" }, h(IconAlert, { size: 17 })),
+            h(
+              "div",
+              null,
+              h("strong", { className: "tn-setup-warning-title" }, t("setupSafetyTitle")),
+              h("span", null, t("setupSafety"))
+            )
+          )
+        )
+      )
+    );
+  }
+  function NotesWorkspace({ t, layout }) {
     const [notes, setNotes] = useState([]);
     const [noteIndex, setNoteIndex] = useState([]);
     const [summary, setSummary] = useState({ total: 0, matched: 0, skipped: 0 });
@@ -22948,6 +23472,11 @@ function createPlugin() {
       const timer = setInterval(() => setNowTick((value) => value + 1), 3e4);
       return () => clearInterval(timer);
     }, []);
+    useEffect(() => {
+      if (!showSyncInfo) return void 0;
+      const timer = setTimeout(() => setShowSyncInfo(false), SYNC_INFO_AUTO_HIDE_MS);
+      return () => clearTimeout(timer);
+    }, [showSyncInfo]);
     const saveNow = useCallback(async () => {
       if (!selectedPathRef.current || !dirtyRef.current) return true;
       if (conflictRef.current) return false;
@@ -23882,24 +24411,95 @@ function createPlugin() {
       }) : null
     );
   }
+  function MainPanel({ t, layout, pickDirectory }) {
+    const [setup, setSetup] = useState(null);
+    const [setupError, setSetupError] = useState(null);
+    const [bootAttempt, setBootAttempt] = useState(0);
+    const goBack = useCallback(() => layout.selectPanel(null), [layout]);
+    useEffect(() => {
+      let alive = true;
+      setSetup(null);
+      setSetupError(null);
+      apiRequest("/setup").then((data) => {
+        if (!alive) return;
+        if (!data?.setup || typeof data.setup.state !== "string") {
+          setSetupError(t("setupErrorGeneric"));
+          return;
+        }
+        setSetup(data.setup);
+      }).catch((error2) => {
+        if (alive) setSetupError(error2?.message || t("setupErrorGeneric"));
+      });
+      return () => {
+        alive = false;
+      };
+    }, [bootAttempt, t]);
+    const handleConnected = useCallback(async () => {
+      for (let attempt = 0; attempt < 80; attempt++) {
+        try {
+          const data = await apiRequest("/setup");
+          if (data?.setup?.state === "ready") {
+            setSetup(data.setup);
+            setSetupError(null);
+            return;
+          }
+        } catch {
+        }
+        await new Promise((resolve) => setTimeout(resolve, attempt === 0 ? 150 : 250));
+      }
+      const error2 = new Error(t("setupReadyTimeout"));
+      error2.code = "setup_not_ready";
+      throw error2;
+    }, [t]);
+    const probeReady = useCallback(async () => {
+      try {
+        const data = await apiRequest("/setup");
+        if (data?.setup?.state === "ready") {
+          setSetup(data.setup);
+          setSetupError(null);
+          return true;
+        }
+      } catch {
+      }
+      return false;
+    }, []);
+    if (setupError && !setup) {
+      return h(
+        SetupChrome,
+        { t, onBack: goBack },
+        h(
+          "div",
+          { className: "tn-setup-loading", role: "alert" },
+          h("div", { className: "tn-empty-icon" }, h(IconAlert, { size: 26 })),
+          h("div", { className: "tn-setup-loading-title" }, t("setupLoadFailed", { message: setupError })),
+          h("button", { type: "button", className: "tn-btn", onClick: () => setBootAttempt((value) => value + 1) }, t("retry"))
+        )
+      );
+    }
+    if (!setup) {
+      return h(
+        SetupChrome,
+        { t, onBack: goBack },
+        h(
+          "div",
+          { className: "tn-setup-loading", role: "status" },
+          h(Spinner),
+          h("span", null, t("setupChecking"))
+        )
+      );
+    }
+    if (setup.state !== "ready") {
+      return h(SetupView, { t, setup, onBack: goBack, onConnected: handleConnected, onProbeReady: probeReady, pickDirectory });
+    }
+    return h(NotesWorkspace, { t, layout });
+  }
   function errorMessageForSave(message, t) {
     if (!message) return t("saveFailedShort");
     return t("saveErrorRetry", { message });
   }
-  function FooterAction({ t, wide, openNotes }) {
-    return h(
-      React.Fragment,
-      null,
-      h("style", null, FOOTER_CSS),
-      h("button", {
-        type: "button",
-        className: "tn-footer-action",
-        "data-wide": String(wide !== false),
-        title: t("footerLabel"),
-        "aria-label": t("footerLabel"),
-        onClick: openNotes
-      }, h(IconBook, { size: 19 }), h("span", { className: "tn-footer-label" }, t("footerLabel")))
-    );
+  function PanelEntryIcon({ size = 18 }) {
+    const edge = Number.isFinite(size) && size > 0 ? Math.min(size, 48) : 18;
+    return h(IconBook, { size: edge });
   }
   function createLocalized(Component, ctx) {
     return function Localized(props) {
@@ -23913,19 +24513,24 @@ function createPlugin() {
     apply(ctx) {
       const disposers = [];
       disposers.push(ctx.locale.register(NS, { zh, en }));
+      const pickDirectory = async () => {
+        const desktop = globalThis.__DSH_DIRECTORY_PICKER__;
+        if (desktop && typeof desktop.pick === "function") return desktop.pick();
+        const workspace = typeof ctx.get === "function" ? ctx.get("uiWorkspace") ?? ctx.uiWorkspace : ctx.uiWorkspace;
+        if (typeof workspace?.pickDirectory === "function") return workspace.pickDirectory();
+        const error2 = new Error(ctx.locale.bind(NS)("setupPickerUnavailable"));
+        error2.code = "picker_unavailable";
+        throw error2;
+      };
       const LocalizedMain = createLocalized(function MainHost(props) {
-        return h(MainPanel, { ...props, layout: ctx.layout });
+        return h(MainPanel, { ...props, layout: ctx.layout, pickDirectory });
       }, ctx);
-      const openNotes = () => ctx.layout.selectPanel(MAIN_KEY);
-      const LocalizedFooter = createLocalized(function FooterHost(props) {
-        return h(FooterAction, { ...props, openNotes });
-      }, ctx);
-      disposers.push(ctx.slots.inject("sidebar.footer.action", () => ctx.slots.register({
-        name: "sidebar.footer.action",
-        id: "tolaria-notes-open",
-        order: 15,
-        label: () => ctx.locale.bind(NS)("footerLabel")
-      }, LocalizedFooter)));
+      disposers.push(ctx.slots.inject("sidebar.panellist", () => ctx.slots.register({
+        name: "sidebar.panellist",
+        id: MAIN_KEY,
+        order: -10,
+        label: () => ctx.locale.bind(NS)("entryLabel")
+      }, PanelEntryIcon)));
       disposers.push(ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: MAIN_KEY }, LocalizedMain)));
       return () => {
         for (const dispose of disposers.reverse()) {

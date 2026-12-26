@@ -83,7 +83,7 @@ export class GitSync {
     gitTimeoutMs = 120000,
     logger = undefined,
   }) {
-    this.vaultPath = path.resolve(vaultPath)
+    this.vaultPath = vaultPath ? path.resolve(vaultPath) : ''
     this.gitBinary = gitBinary
     this.autoSync = autoSync
     this.debounceMs = debounceMs
@@ -342,6 +342,12 @@ export class GitSync {
   start() {
     if (this.started || this.disposed) return
     this.started = true
+    if (!this.vaultPath) {
+      // First run: there is no vault yet, so there is nothing to watch, probe
+      // or synchronise. The setup UI will persist a path and restart us.
+      this._patch({ state: 'unconfigured', step: 'unconfigured', branch: null, remote: null, pendingFiles: 0 })
+      return
+    }
     this._attachWatcher()
     if (this.autoSync) {
       this._pollTimer = setInterval(() => {
@@ -388,6 +394,7 @@ export class GitSync {
   }
 
   async refresh() {
+    if (!this.vaultPath) return this.snapshot()
     return this._enqueue(async () => {
       if (this.disposed) return this.snapshot()
       if (this._status.state === 'syncing') return this.snapshot()
@@ -422,6 +429,12 @@ export class GitSync {
 
   async _performSync(reason) {
     if (this.disposed) return this.snapshot()
+    if (!this.vaultPath) {
+      this._patch({ state: 'unconfigured', step: 'unconfigured', branch: null, remote: null, pendingFiles: 0 })
+      const error = new SyncError('not_configured', '尚未配置游戏笔记的知识库，请先在游戏笔记页面选择 Git 仓库或克隆 GitHub 仓库。', undefined, 409)
+      if (reason === 'manual') throw error
+      return this.snapshot()
+    }
     this._clearScheduleTimers()
     this._patch({
       state: 'syncing',

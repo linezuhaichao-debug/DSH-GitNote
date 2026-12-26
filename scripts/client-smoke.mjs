@@ -39,7 +39,7 @@ globalThis.document = {
 
 await import(pathToFileURL(path.join(project, 'client.js')).href + `?t=${Date.now()}`)
 assert.ok(loadedModule, 'client.js should register its module loader factory')
-assert.equal(loadedModule.id, '@local/dsh-tolaria-notes')
+assert.equal(loadedModule.id, 'dsh-plugin-cloud-notes')
 
 let dicts
 const registered = new Map()

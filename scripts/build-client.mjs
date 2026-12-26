@@ -26,7 +26,7 @@ const bundled = result.outputFiles[0].text
 const wrapped = [
   '/* Generated from src/client by scripts/build-client.mjs. Do not edit client.js directly. */',
   'window.__ModuleLoader__.load({',
-  "  id: '@local/dsh-tolaria-notes',",
+  "  id: 'dsh-plugin-cloud-notes',",
   '  factory(require) {',
   '    const module = { exports: {} }',
   '    const exports = module.exports',

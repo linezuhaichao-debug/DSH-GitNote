@@ -1,10 +1,16 @@
 # 云端笔记 · DeepSeek Harness 插件
 
+简体中文 | [English](README.en.md)
+
 一个运行在 DeepSeek Harness（DSH）里的本地 Markdown 笔记工作台：在侧栏顶部直接打开，像使用原生面板一样搜索、筛选、阅读和编辑笔记，并通过系统 Git 自动与 GitHub 同步。
 
 - **本地文件是唯一数据源**：直接读写你选择的 Git 仓库里的 `.md` 文件，不导入、不复制、不建立第二份数据库。
 - **不写死目录**：第一次打开时由你选择已有的本地 Git 仓库，或粘贴 GitHub 仓库链接克隆到本机。
 - **不保存 Token**：Git 操作复用系统 Git 和已有凭据，不读取、不记录、不展示密码或 Token。
+
+![云端笔记工作台：侧栏按类型筛选与 Markdown 富文本阅读](assets/screenshots/workspace-reading.png)
+
+![云端笔记首次使用引导：选择本地 Git 仓库或从 GitHub 克隆](assets/screenshots/onboarding.png)
 
 ## 功能亮点
 
@@ -27,27 +33,27 @@
 
 ## 安装
 
-### 1. 获取插件
+### 从 DSH「添加插件」安装（推荐）
 
-任选其一：
+打开 DSH 左侧栏的 **插件** 页面，选择「添加插件」，按界面支持的方式任选一种输入：
+
+| 安装方式 | 填写内容 | 说明 |
+| --- | --- | --- |
+| **npm 包名**（推荐） | `dsh-plugin-cloud-notes` | 从 npm 或其中国大陆镜像安装预构建包，安装快，不需要本地构建或放行构建脚本。 |
+| **GitHub 仓库地址** | `https://github.com/linezuhaichao-debug/DSH-GitNote` | 仓库已提交构建好的 `dist/index.js` 与 `client.js`，不需要安装开发依赖。 |
+| **本地目录路径** | 本机 `DSH-GitNote` 文件夹的绝对路径 | 适合本地开发或自测。克隆命令见下。 |
 
 ```bash
-# 克隆到当前目录下的 DSH-GitNote 文件夹
 git clone https://github.com/linezuhaichao-debug/DSH-GitNote.git DSH-GitNote
 ```
 
-或在 GitHub 仓库页面下载源码 ZIP 并解压。安装后请保留这个文件夹，不要移动或删除；DSH 通常以本地链接方式加载已安装插件。
+安装后在插件列表中确认 **云端笔记**（包名 `dsh-plugin-cloud-notes`）已启用；如果没有立即出现，重新打开 DSH 即可。不需要手工修改 profile 的 `package.json`，也不需要为了日常使用单独执行 `npm install` 或 `npm run build`。若通过本地目录路径安装，请保留该文件夹，不要移动或删除。
 
-### 2. 在 DSH 中安装并启用
-
-1. 打开 DSH 左侧栏的 **插件** 页面。
-2. 选择添加/安装本地插件，选中上一步的 `DSH-GitNote` 文件夹（里面应能看到 `package.json`、`index.js`、`client.js`）。
-3. 确认插件列表中的 **云端笔记**（包名 `@local/dsh-tolaria-notes`）已启用。若没有立即出现，重新打开 DSH 即可。
-4. 也可以让 DSH 的 Agent 使用内置的插件管理器安装这个本地目录；不需要手工修改 profile 的 `package.json`，也不需要为了日常使用单独执行 `npm install`——仓库已包含构建好的网页端产物 `client.js`。
-
-> 为兼容已有安装与配置，内部包名 `@local/dsh-tolaria-notes`、面板/工具标识 `tolaria_*` 等内部名称保持不变；界面与文档中的产品名称为「云端笔记」。
-
-> 插件已安装但还没有连接任何仓库时，打开「云端笔记」只会看到首次使用引导；配置好仓库前，Agent 的笔记工具会提示先完成首次设置。
+> **升级提示**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版。需要固定版本时可填写 `dsh-plugin-cloud-notes@1.0.0`。
+>
+> 为兼容已有配置，内部面板行 id `tolaria-notes`、`tolaria_*` 工具名与 `/api/game-notes/*` 接口路径保持不变；界面与文档中的产品名称为「云端笔记」。
+>
+> 插件安装后若尚未连接任何仓库，打开「云端笔记」只会看到首次使用引导；配置好仓库前，Agent 的笔记工具会提示先完成首次设置。
 
 ## 首次使用：连接笔记仓库
 
@@ -160,7 +166,7 @@ Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `e
 
 **更换仓库**：在 DSH 插件配置中把 `vaultPath` 改成新的本地 Git 仓库绝对路径并让插件重载；或者先把 `vaultPath` 指向一个不存在的目录再重新打开「云端笔记」，界面会提示原路径不可用并重新进入首次引导，选择/克隆新仓库即可覆盖保存。修改路径只改变指向，不会移动、复制或删除原仓库文件。
 
-**升级插件**：如果通过 Git 克隆安装，在插件目录执行 `git pull` 后重新启用插件（或按 DSH 页面提示热重载）即可；升级不会清除已保存的仓库路径与配置。
+**升级插件**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版（例如 `dsh-plugin-cloud-notes@1.0.0`）。通过本地目录路径安装时，也可以在 `git pull` 后按 DSH 提示重新启用；升级不会清除已保存的仓库路径与配置。
 
 ## 数据与安全
 
@@ -189,13 +195,14 @@ git clone https://github.com/linezuhaichao-debug/DSH-GitNote.git
 cd DSH-GitNote
 npm install          # 安装 esbuild、markdown-it、highlight.js 等开发依赖
 npm test             # 运行自动化测试
-npm run build:client # 重建 client.js
+npm run build        # 重新生成 dist/index.js（Host）与 client.js（Web 端）
 ```
 
 - 开发测试建议使用 Node.js 22 或更高版本；DSH 运行插件时使用其自带运行时，不依赖这里的开发依赖。
 - `npm test` 当前包含 **33 项测试**，覆盖首次引导状态与本地/GitHub 链接校验、临时 Git 仓库克隆、原子 CRUD、revision 冲突、路由与 owner 鉴权、自动 commit/push、远端领先 fast-forward、分叉冲突安全停止、附件权限与 ETag、富文本与 XSS 处理、类型筛选等。测试只操作临时目录与临时仓库，不会接触你的真实笔记或 GitHub。
-- 修改网页端时编辑 `src/client/entry.js`（界面与状态）和 `src/client/rich.js`（Markdown → 富文本 HTML），然后运行 `npm run build:client`。不要直接手改生成的 `client.js`。Host 侧入口在 `index.js`，首次引导与校验在 `src/setup.js`。
-- 可选的真实 DOM / 冒烟脚本需要临时安装 React、jsdom 等运行时包，说明见 [`scripts/README.md`](scripts/README.md)。最近一次开发机验证摘要见 [`docs/VERIFICATION.md`](docs/VERIFICATION.md)；该文件是开发记录，可能包含维护者本机的测试路径，不是使用说明。
+- 发布的 Host 入口是 `dist/index.js`，由 `index.js` 和 `src/*.js` 经 `scripts/build-host.mjs` 打包；修改 Host 源码后运行 `npm run build:host`。网页端源码在 `src/client/entry.js`（界面与状态）和 `src/client/rich.js`（Markdown → 富文本 HTML），运行 `npm run build:client` 重建 `client.js`。不要直接手改生成的 `client.js` 或 `dist/index.js`。
+- 可选的真实 DOM / 冒烟脚本需要临时安装 React、jsdom 等运行时包，说明见 [`scripts/README.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/scripts/README.md)。最近一次开发机验证摘要见 [`docs/VERIFICATION.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/docs/VERIFICATION.md)；该文件是开发记录，可能包含维护者本机的测试路径，不是使用说明。
+- npm 发布、GitHub topic、社区市场投稿与完整自检步骤见 [`PUBLISHING.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/PUBLISHING.md)。许可证为 [MIT](LICENSE)，第三方组件声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。
 
 ## Agent 工具速查
 

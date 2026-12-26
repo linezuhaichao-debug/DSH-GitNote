@@ -1,36 +1,63 @@
 {
-  "name": "@local/dsh-tolaria-notes",
+  "name": "dsh-plugin-cloud-notes",
   "version": "1.0.0",
-  "private": true,
+  "private": false,
   "type": "module",
-  "description": "云端笔记：Tolaria 风格的 Markdown 富文本阅读、源码编辑，以及自动 GitHub 同步。",
+  "description": "云端笔记：DeepSeek Harness 的本地 Markdown 笔记工作台，支持 Tolaria 风格富文本阅读、源码编辑与自动 Git/GitHub 同步。",
+  "license": "MIT",
+  "author": "linezuhaichao-debug",
+  "homepage": "https://github.com/linezuhaichao-debug/DSH-GitNote#readme",
+  "bugs": {
+    "url": "https://github.com/linezuhaichao-debug/DSH-GitNote/issues"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/linezuhaichao-debug/DSH-GitNote.git"
   },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "notes",
+    "markdown",
+    "tolaria",
+    "git",
+    "github-sync"
+  ],
   "engines": {
     "dsh": "^0.3.0-rc.5"
   },
+  "main": "./dist/index.js",
   "exports": {
-    ".": "./index.js",
+    ".": "./dist/index.js",
     "./client": "./client.js",
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
   },
   "files": [
-    "index.js",
-    "src",
+    "dist",
     "client.js",
     "cordis.patch.yml",
     "locale/*.json",
-    "docs",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "README.en.md",
+    "screenshots.json",
+    "assets",
+    "LICENSE",
+    "THIRD_PARTY_NOTICES.md"
   ],
   "scripts": {
-    "build": "node scripts/build-client.mjs",
+    "build": "node scripts/build-host.mjs && node scripts/build-client.mjs",
+    "build:host": "node scripts/build-host.mjs",
     "build:client": "node scripts/build-client.mjs",
-    "test": "node --test test/*.test.js"
+    "test": "node --test test/*.test.js",
+    "prepack": "node scripts/build-host.mjs && node scripts/build-client.mjs",
+    "prepublishOnly": "node --test test/*.test.js"
+  },
+  "publishConfig": {
+    "access": "public"
   },
   "dsh": {
     "bundle": {

@@ -303,7 +303,7 @@ test('plugin apply saves the chosen vault through configEditor.edit on its own e
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-apply-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const repo = await makeRepo(root, 'notes-for-apply')
-  const entry = { id: 'include:tolaria-notes', options: { id: 'tolaria-notes', name: '@local/dsh-tolaria-notes', config: {} } }
+  const entry = { id: 'include:tolaria-notes', options: { id: 'tolaria-notes', name: 'dsh-plugin-cloud-notes', config: {} } }
   const routes = []
   const cleanups = []
   const edits = []

@@ -229,3 +229,28 @@
 - 五个真实客户端回归通过：`CLIENT_DOM_FOCUS_OK`（含同步提示自动收起）、`CLIENT_RICH_DOM_OK`、`CLIENT_TYPE_FILTER_DOM_OK`、`CLIENT_SETUP_DOM_OK`（新的默认克隆目录 `DSH-GitNote`）、`CLIENT_SMOKE_OK`。`CLIENT_SMOKE_OK` 首次与其他重测试并行时在既有的临时 Git `fetching` 等待处超时，单独重跑通过；未改动同步代码或测试断言。`CLIENT_SMOKE_OK` 同时确认侧栏 `sidebar.panellist` 的标签返回「云端笔记」。
 - 全仓库检索（排除生成文件 `client.js`、无旧品牌引用的 `package-lock.json` 和明确为历史记录的本文件）已无 `游戏笔记`、`Game notes`、`GameNote`、`GameNotes` 残留；内部 `/api/game-notes/*`、`tolaria_*` 等兼容标识按设计保留。
 - 本地提交并推送到更新后的 `origin/main`；提交哈希与远端校验结果见最终交付说明。
+
+## 标准发布包与社区分发准备（2026-12-26）
+
+### 打包改动
+
+- 公开包名改为 `dsh-plugin-cloud-notes`，`private:false`，新增 `license: MIT`、`author`、`homepage`、`bugs`、`keywords`、`publishConfig.access: public`、`main: ./dist/index.js` 与完整 `exports`（`.`、`./client`、`./locale/*.json`、`./icon`、`./package.json`）。
+- Host 新增 `scripts/build-host.mjs`（esbuild，Node ESM，内置模块外置），产物 `dist/index.js`（约 87 KiB）与 `client.js` 一起提交，安装者无需构建。`scripts/build-client.mjs` 的模块加载器 id 同步改为公开包名。
+- `cordis.patch.yml` 的 `name` 改为 `dsh-plugin-cloud-notes`；保留 `id: tolaria-notes` 以兼容已保存的配置。发布清单 `files` 只包含 `dist`、`client.js`、补丁、locale、图标、截图、中英文 README、`screenshots.json`、`LICENSE`、`THIRD_PARTY_NOTICES.md`；不打包 `src/`、`scripts/`、`test/`、`docs/`、`contrib/` 或 `node_modules/`。
+- 新增 MIT `LICENSE`、由实际打包进 `client.js` 的 8 个第三方库原始许可文本生成的 `THIRD_PARTY_NOTICES.md`、英文 `README.en.md`、发布手册 `PUBLISHING.md`、社区投稿 YAML 与 PR 说明。
+- 新增 `assets/icon.png`（由原 `icon.svg` 栅格化的 512×512 PNG）与两张 1600×1000 截图：工作台阅读视图、首次引导。截图用真实 `client.js` 在实际 Chrome 无头浏览器中渲染，数据是明确标为 demo 的测试笔记，没有使用用户真实知识库内容，也没有修改运行中的 DSH 页面。`screenshots.json` 以仓库相对路径列出两张截图。
+
+### 发布前验证
+
+- 分段运行全部测试：`git-sync.test.js` 5/5；其余 6 个测试文件 28/28（合计 **33 / 33**）。测试在重负载并行执行时首次在既有 Git 测试等待处超时；单独或拆分重跑均通过，未改动同步逻辑。
+- `scripts/client-smoke.mjs` 在公开包名重建后重新通过：`CLIENT_SMOKE_OK`，`registeredSlots` 仍为 `sidebar.panellist:tolaria-notes` / `main:tolaria-notes`，模块加载器 id 断言为 `dsh-plugin-cloud-notes`。
+- 因为系统 PATH 上的 Hermes npm 缺失内部模块，临时在 `%TEMP%\dsh-publish-tools` 安装 npm 12.2.3 并用 DSH 自带 Node 运行打包命令。`npm pack --dry-run --json` 与真实 `npm pack --pack-destination .tmp/release` 成功：**15 个文件**、package size 498,485 bytes、unpacked 1,224,758 bytes、SHA-1 shasum `1710c089eb8d382166003af31ab09607de6dcec1`、integrity `sha512-k6zHx3E1twUtfQJqLAvcjYh+gL3c1Ke3Gdnd88Ck0xksptYsn8Bd201S2iiCkJ+OmijpkGzfLYzttD7ctut8Hw==`。列表与预期完全一致，无 `.env`、token、个人路径、`src/`、`test/`、`scripts/`、`docs/`、`contrib/`。
+- 在隔离的临时 `DSH_HOME` 中执行 `dsh plugin --profile cloudnotes-smoke add <tarball>` 成功，`--dump-config` 显示 `# == dsh-plugin-cloud-notes` 与 `name: dsh-plugin-cloud-notes`；安装后的包解析 `.`→`dist/index.js`、`./client`→`client.js`、locale、icon、package.json 全部成功，ESM 导入导出 `apply`/`inject:["tools","webServer"]`。隔离 profile 与临时工具目录仅用于测试，不改变用户真实 DSH_HOME。
+- 本机真实 profile 的旧本地链接 `@local/dsh-tolaria-notes` 已用 `plugin_manager remove_bundle` 移除，并以 `plugin_manager install_bundle D:\UGit\GameNote` 安装新包 `dsh-plugin-cloud-notes`；用户已保存的 `tolaria-notes` 配置块中 `name` 同步迁移为新包名（`vaultPath` 保持原值，备份位于忽略目录 `.tmp/profile-backup`）。随后只读 `tolaria_list(limit:1)` 成功读取已配置的知识库，确认原配置未丢失；`total=98`。旧 junction 清理后工作区与 profile 链接均有效。
+- 敏感信息扫描（`gh[pousr]_...`、`github_pat_...`、`npm_...`、`sk-...`、私钥头、个人路径）在待发布文本/产物中均为 0 命中。
+
+### 分发状态
+
+- **已完成**：GitHub 仓库设为公开（原已公开），通过 `gh repo edit` 添加 topics `dsh-plugin`、`dsh`、`deepseek-harness`、`markdown-notes`、`git-sync`、`local-first`，设置项目简介与 homepage，并回读验证。
+- **待用户操作**：npm 尚未登录（临时正确 npm 的 `npm whoami` 返回 `ENEEDAUTH`，无 `~/.npmrc` 凭据）；`npm publish --dry-run --ignore-scripts --access public` 可生成/检查 tarball，但提示需要登录。实际 `npm publish --access public` 尚未执行，包在 registry 上仍是 404。README 中 npm 安装方式需在用户完成登录/发布后生效。
+- **待时间条件**：`awesome-dsh-plugin` 要求仓库创建满 24 小时；GitHub API `created_at=2026-12-25T06:40:06Z`，最早可投稿 `2026-12-26T06:40:06Z`（香港时间 14:40）。检查时为 13:04，因此未创建必然失败的 PR；已准备 YAML 与 PR 说明，待 npm 就绪且时间到达后提交。`icon` 与截图 URL 以推送后的 `main` 为准。

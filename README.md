@@ -49,7 +49,7 @@ git clone https://github.com/linezuhaichao-debug/DSH-GitNote.git DSH-GitNote
 
 安装后在插件列表中确认 **云端笔记**（包名 `dsh-plugin-cloud-notes`）已启用；如果没有立即出现，重新打开 DSH 即可。不需要手工修改 profile 的 `package.json`，也不需要为了日常使用单独执行 `npm install` 或 `npm run build`。若通过本地目录路径安装，请保留该文件夹，不要移动或删除。
 
-> **升级提示**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版。需要固定版本时可填写 `dsh-plugin-cloud-notes@1.0.0`。
+> **升级提示**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版。需要固定版本时可填写 `dsh-plugin-cloud-notes@1.1.0`。
 >
 > 为兼容已有配置，内部面板行 id `gitnote-notes`、`gitnote_*` 工具名与 `/api/game-notes/*` 接口路径保持不变；界面与文档中的产品名称为「云端笔记」。
 >
@@ -166,7 +166,7 @@ Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `e
 
 **更换仓库**：在 DSH 插件配置中把 `vaultPath` 改成新的本地 Git 仓库绝对路径并让插件重载；或者先把 `vaultPath` 指向一个不存在的目录再重新打开「云端笔记」，界面会提示原路径不可用并重新进入首次引导，选择/克隆新仓库即可覆盖保存。修改路径只改变指向，不会移动、复制或删除原仓库文件。
 
-**升级插件**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版（例如 `dsh-plugin-cloud-notes@1.0.0`）。通过本地目录路径安装时，也可以在 `git pull` 后按 DSH 提示重新启用；升级不会清除已保存的仓库路径与配置。
+**升级插件**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版（例如 `dsh-plugin-cloud-notes@1.1.0`）。通过本地目录路径安装时，也可以在 `git pull` 后按 DSH 提示重新启用；升级不会清除已保存的仓库路径与配置。
 
 ## 数据与安全
 

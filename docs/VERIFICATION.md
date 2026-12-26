@@ -263,4 +263,12 @@
 - 实际 DSH profile 的 `cordis.patch.yml` 中旧行 id 已迁移为 `gitnote-notes`，`vaultPath` 保持原值；热重载后 `gitnote_list(limit:1)` 直接成功，说明工具注册、引擎配置与原知识库访问均正常。
 - 截图渲染示例中的工具名同步改为 `gitnote_list`，并重新生成 `assets/screenshots/workspace-reading.png`（1600×1000）；第一方截图内不再出现旧品牌名。
 - 验证：拆分运行 `node --test` 共 **33 / 33 通过**（非 Git 测试 28 项 + Git 测试 5 项）；五个真实客户端回归（smoke 输出槽位为 `sidebar.panellist:gitnote-notes` / `main:gitnote-notes`、焦点、富文本、类型筛选、首次引导）全部通过。
-- 版本与发布说明：本地 `package.json` 版本仍为 `1.0.0`。npm registry 上已发布的 `dsh-plugin-cloud-notes@1.0.0` 是更名前的构建；若要把 gitnote 标识同步到 npm，需要提升版本（建议 `1.1.0` 或更高）后重新发布。本次只按要求修改并推送仓库，没有擅自发布新版本。
+- 版本与发布说明：更名提交时本地 `package.json` 版本仍为 `1.0.0`。npm registry 上已发布的 `dsh-plugin-cloud-notes@1.0.0` 是更名前的构建；随后按用户要求升到 `1.1.0` 并正式发布，见下节。
+
+## gitnote 改名版 1.1.0 发布（2026-12-26）
+
+- 版本从 `1.0.0` 升到 `1.1.0`，同步更新 `package-lock.json`、README / README.en 与发布手册中的固定版本示例、社区 PR 说明。
+- 修复发布前测试钩子的 Windows 清理顺序：`test/git-sync.test.js` 的临时目录不再在 `setup()` 中先于引擎清理注册；新的 `cleanup(t, root, engine)` 先 `await engine.dispose()` 再 `fs.rm(root)`，避免 watcher 仍占用目录导致 `EBUSY` 阻断 `prepublishOnly`。
+- `npm whoami` 为 `musacn`；`npm test`：**33 / 33 通过**（24.5 秒）。随后原生执行 `npm publish --access public`（未加 `--ignore-scripts`），`prepublishOnly` 再次 33/33 通过、约 29 秒；`prepack` 重建 Host 与 Client；上传成功。
+- registry 确认 `dist-tags.latest = 1.1.0`，版本列表含 `0.0.0-stage`、`1.0.0`、`1.1.0`。`npm view dsh-plugin-cloud-notes@1.1.0 version dist.tarball dist.shasum repository license` 返回 `1.1.0`、`https://registry.npmjs.org/dsh-plugin-cloud-notes/-/dsh-plugin-cloud-notes-1.1.0.tgz`、`38bedfd21c4478cb46049ce0f77467b68beb66a6`、`git+https://github.com/linezuhaichao-debug/DSH-GitNote.git`、`MIT`。包大小约 498.5 kB，仍为 15 个预期文件。
+- 在全新隔离 `DSH_HOME` 临时 profile 中执行 `dsh plugin --profile npm-smoke add dsh-plugin-cloud-notes@1.1.0` 成功；`--dump-config` 显示 `# == dsh-plugin-cloud-notes`、`id: gitnote-notes`。对已安装包文本扫描旧名称为 0 命中，`dist/index.js` 的工具以 `gitnote_` 开头。npmmirror 同步返回 ok，并确认镜像 `latest = 1.1.0`。

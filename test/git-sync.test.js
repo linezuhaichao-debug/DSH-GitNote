@@ -36,7 +36,6 @@ async function waitUntil(fn, timeoutMs = 12000) {
 
 async function setup(t, { withRemote = true } = {}) {
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-gitnote-notes-git-'))
-  t.after(() => fs.rm(root, { recursive: true, force: true }))
   const seed = path.join(root, 'seed')
   const vault = path.join(root, 'vault')
   const remote = path.join(root, 'remote.git')
@@ -69,6 +68,16 @@ async function setup(t, { withRemote = true } = {}) {
   return { root, seed, vault, remote }
 }
 
+// Stop filesystem watchers and in-flight Git work before removing the
+// temporary tree. The reverse order intermittently fails with EBUSY on
+// Windows because the watcher still holds the vault directory open.
+function cleanup(t, root, engine) {
+  t.after(async () => {
+    await engine.dispose()
+    await fs.rm(root, { recursive: true, force: true })
+  })
+}
+
 function engineFor(vault, overrides = {}) {
   return new NotesEngine(resolveConfig({
     vaultPath: vault,
@@ -86,7 +95,7 @@ test('note create triggers automatic commit and push to a bare GitHub-like remot
   const { vault, remote, root } = await setup(t)
   const engine = engineFor(vault)
   engine.start()
-  t.after(() => engine.dispose())
+  cleanup(t, root, engine)
   engine.sync.schedule = (reason) => {
     engine.sync._scheduleSync(reason, 32)
   }
@@ -114,10 +123,10 @@ test('note create triggers automatic commit and push to a bare GitHub-like remot
 })
 
 test('external GitNote-style file changes trigger the watcher and auto sync', async (t) => {
-  const { vault, remote } = await setup(t)
+  const { root, vault, remote } = await setup(t)
   const engine = engineFor(vault, { watchVault: true, syncDebounceMs: 120 })
   engine.start()
-  t.after(() => engine.dispose())
+  cleanup(t, root, engine)
   await waitUntil(() => engine.status().step === 'ready' || engine.status().state === 'pending')
   // Simulate a Markdown file saved by GitNote or another external editor.
   await fs.writeFile(path.join(vault, '外部编辑器新建.md'), '# 外部编辑器新建\n\nGitNote 写的正文。\n', 'utf8')
@@ -133,7 +142,7 @@ test('external GitNote-style file changes trigger the watcher and auto sync', as
 test('syncNow fast-forwards a clean vault when the remote is ahead', async (t) => {
   const { root, vault, remote } = await setup(t)
   const engine = engineFor(vault)
-  t.after(() => engine.dispose())
+  cleanup(t, root, engine)
   const other = path.join(root, 'other')
   git(root, 'clone', remote.replace(/\\/g, '/'), other)
   git(other, 'config', 'user.name', 'Other Device')
@@ -153,7 +162,7 @@ test('syncNow fast-forwards a clean vault when the remote is ahead', async (t) =
 test('divergent edits stop safely at conflict, preserving both sides and never pushing', async (t) => {
   const { root, vault, remote } = await setup(t)
   const engine = engineFor(vault, { autoSync: false })
-  t.after(() => engine.dispose())
+  cleanup(t, root, engine)
   engine.start()
   const created = await engine.createNote({ content: '# 冲突测试\n\n原文第一行\n' })
   await engine.syncNow()
@@ -189,9 +198,9 @@ test('divergent edits stop safely at conflict, preserving both sides and never p
 })
 
 test('without a GitHub remote notes are still committed locally and state is explicit', async (t) => {
-  const { vault } = await setup(t, { withRemote: false })
+  const { root, vault } = await setup(t, { withRemote: false })
   const engine = engineFor(vault, { autoSync: false })
-  t.after(() => engine.dispose())
+  cleanup(t, root, engine)
   engine.start()
   await engine.createNote({ content: '# 仅本地\n\n先保存在本机。\n' })
   await assert.rejects(engine.syncNow(), (error) => error.code === 'no_remote')

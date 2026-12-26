@@ -45,7 +45,7 @@ Open **Plugins** in DSH's left sidebar, choose **Add plugin**, and use any suppo
 
 Confirm that **Cloud notes** (`dsh-plugin-cloud-notes`) is enabled in the plugin list. If it does not appear immediately, reopen DSH. Do not edit the profile's `package.json` by hand, and do not run `npm install` or `npm run build` just to use the plugin.
 
-> **Updating:** third-party DSH plugins usually need to be removed in the Plugins page and then added again at the new version. To pin the first release, enter `dsh-plugin-cloud-notes@1.0.0`.
+> **Updating:** third-party DSH plugins usually need to be removed in the Plugins page and then added again at the new version. To pin the current release, enter `dsh-plugin-cloud-notes@1.1.0`.
 >
 > Internal identifiers such as the panel row id `gitnote-notes`, the `gitnote_*` tool names, and `/api/game-notes/*` routes stay stable for existing configurations. The visible product name is Cloud notes (云端笔记).
 >

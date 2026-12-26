@@ -14,4 +14,4 @@ The repository root `screenshots.json` lists both screenshots. They were rendere
 - [x] Public repository with `dsh-plugin` topic and default branch `main`.
 - [x] Continuous test suite (33 tests) and browser/DOM regressions pass.
 - [x] `npm pack --dry-run` checked: only runtime artifacts, metadata, docs, screenshots and licenses are published.
-- [x] npm package `dsh-plugin-cloud-notes@1.0.0` is published and the tarball is downloadable.
+- [x] npm package `dsh-plugin-cloud-notes@1.1.0` is published and the tarball is downloadable.

@@ -22,6 +22,7 @@ Cloud notes is a local Markdown notes workspace for DeepSeek Harness (DSH). Open
 - **Autosave and draft protection:** save about 0.8 seconds after typing stops; `Ctrl+S` (`Cmd+S` on macOS) saves immediately. Switching notes or leaving the panel saves first; failed saves stay visible with a retry action; drafts survive an unexpected unmount.
 - **Automatic GitHub sync:** commits local changes, fetches, merges when possible, and pushes. Conflicts stop safely without overwriting either side.
 - **Agent collaboration:** six `gitnote_*` tools share the same note operations with the web UI.
+- **Self-cleaning uninstall:** a normal uninstall removes the entry; if the current window misses that notification, the client detects the Host route returning 404 and removes its own entry (and returns to the conversation if the notes panel is open).
 
 ## Requirements
 
@@ -45,7 +46,7 @@ Open **Plugins** in DSH's left sidebar, choose **Add plugin**, and use any suppo
 
 Confirm that **Cloud notes** (`dsh-plugin-cloud-notes`) is enabled in the plugin list. If it does not appear immediately, reopen DSH. Do not edit the profile's `package.json` by hand, and do not run `npm install` or `npm run build` just to use the plugin.
 
-> **Updating:** third-party DSH plugins usually need to be removed in the Plugins page and then added again at the new version. To pin the current release, enter `dsh-plugin-cloud-notes@1.1.0`.
+> **Updating:** third-party DSH plugins usually need to be removed in the Plugins page and then added again at the new version. To pin the current release, enter `dsh-plugin-cloud-notes@1.1.1`.
 >
 > Internal identifiers such as the panel row id `gitnote-notes`, the `gitnote_*` tool names, and `/api/game-notes/*` routes stay stable for existing configurations. The visible product name is Cloud notes (云端笔记).
 >
@@ -173,7 +174,7 @@ npm run build
 ```
 
 - Development/testing recommends Node.js 22 or newer. DSH runs the installed plugin with its own runtime; runtime consumers do not install these dev dependencies.
-- `npm test` currently runs 33 tests covering first-run state and validation, temporary Git repository cloning, atomic CRUD, revisions, route ownership checks, automatic commit/push, fast-forward, conflict safety, attachments, rich rendering/XSS, and type filters. Tests use temporary directories and repositories only.
+- `npm test` currently runs 36 tests covering first-run state and validation, temporary Git repository cloning, atomic CRUD, revisions, route ownership checks, automatic commit/push, fast-forward, conflict safety, attachments, rich rendering/XSS, type filters, and client self-cleanup after uninstall. Tests use temporary directories and repositories only.
 - Edit `src/client/entry.js` (UI/state) and `src/client/rich.js` (Markdown → rich HTML), then run `npm run build` to regenerate `client.js`. Do not edit generated files by hand. `npm run build` also bundles the Host entry into `dist/index.js`.
 - Optional real-DOM/smoke scripts need temporary React/jsdom packages; see [`scripts/README.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/scripts/README.md). The latest developer-machine verification log is [`docs/VERIFICATION.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/docs/VERIFICATION.md); it is an internal record and may mention maintainer-local paths.
 - Release and community-listing steps for maintainers are documented in [`PUBLISHING.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/PUBLISHING.md).

@@ -4,6 +4,7 @@ import {
   createNoteResolver,
   toggleTaskAtLine,
 } from './rich.js'
+import { watchHostPresence } from './presence.js'
 
 const React = ReactNS.default || ReactNS
 const h = React.createElement
@@ -2379,6 +2380,16 @@ function createPlugin() {
       inject: ['slots', 'layout', 'locale'],
       apply(ctx) {
         const disposers = []
+        let disposed = false
+        let presence = null
+        const dispose = () => {
+          if (disposed) return
+          disposed = true
+          presence?.stop()
+          for (const cleanup of disposers.reverse()) {
+            try { cleanup() } catch { /* dispose is best-effort */ }
+          }
+        }
         disposers.push(ctx.locale.register(NS, { zh, en }))
         // Match DSH's own native picker surface: in Desktop, prefer the narrow
         // preload bridge (a window-owned native dialog). Ordinary Web has no
@@ -2401,11 +2412,39 @@ function createPlugin() {
           name: 'sidebar.panellist', id: MAIN_KEY, order: -10, label: () => ctx.locale.bind(NS)('entryLabel'),
         }, PanelEntryIcon)))
         disposers.push(ctx.slots.inject('main', () => ctx.slots.register({ name: 'main', key: MAIN_KEY }, LocalizedMain)))
-        return () => {
-          for (const dispose of disposers.reverse()) {
-            try { dispose() } catch { /* dispose is best-effort */ }
-          }
+        // If DSH did not deliver the unload/rebuilt notification to this
+        // page, an orphaned sidebar row would keep pointing at a removed
+        // Host route. Watch the lightweight setup endpoint and withdraw our
+        // own registrations after two consecutive 404s. Transient failures
+        // (including the plugin's own reload) never trigger cleanup.
+        if (typeof fetch === 'function') {
+          presence = watchHostPresence({
+            probe: async () => {
+              try {
+                const response = await fetch(`${API_PREFIX}/setup`, {
+                  method: 'GET',
+                  headers: { accept: 'application/json', [API_HEADER]: '1' },
+                  credentials: 'same-origin',
+                  cache: 'no-store',
+                })
+                return response.status
+              } catch {
+                return undefined
+              }
+            },
+            onAbsent: () => {
+              let notesVisible = false
+              try {
+                notesVisible = typeof document !== 'undefined' && Boolean(document.querySelector('.tn-root'))
+              } catch { /* DOM access is best-effort */ }
+              if (notesVisible) {
+                try { ctx.layout?.selectPanel?.(null) } catch { /* already leaving */ }
+              }
+              dispose()
+            },
+          })
         }
+        return dispose
       },
     }
 }

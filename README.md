@@ -22,6 +22,7 @@
 - **自动保存与防丢稿**：停止输入约 0.8 秒后自动保存，`Ctrl+S`（macOS 为 `Cmd+S`）立即保存；切换或离开前会先保存，失败时留在编辑器并提示；意外卸载的草稿会备份并在重新打开时恢复。
 - **自动 GitHub 同步**：保存后自动提交，并定时拉取、合并、推送；冲突时安全停止，不覆盖任何一侧。
 - **Agent 协作**：注册 6 个 `gitnote_*` 工具，网页界面和 Agent 共用同一套笔记读写与同步逻辑。
+- **卸载自清理**：正常卸载会移除入口；若当前窗口错过了卸载通知，客户端检测到 Host 接口持续 404 后会自行撤销入口，若正停留在笔记面板还会返回对话。
 
 ## 环境要求
 
@@ -49,7 +50,7 @@ git clone https://github.com/linezuhaichao-debug/DSH-GitNote.git DSH-GitNote
 
 安装后在插件列表中确认 **云端笔记**（包名 `dsh-plugin-cloud-notes`）已启用；如果没有立即出现，重新打开 DSH 即可。不需要手工修改 profile 的 `package.json`，也不需要为了日常使用单独执行 `npm install` 或 `npm run build`。若通过本地目录路径安装，请保留该文件夹，不要移动或删除。
 
-> **升级提示**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版。需要固定版本时可填写 `dsh-plugin-cloud-notes@1.1.0`。
+> **升级提示**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版。需要固定版本时可填写 `dsh-plugin-cloud-notes@1.1.1`。
 >
 > 为兼容已有配置，内部面板行 id `gitnote-notes`、`gitnote_*` 工具名与 `/api/game-notes/*` 接口路径保持不变；界面与文档中的产品名称为「云端笔记」。
 >
@@ -166,7 +167,7 @@ Agent 会按流程先查重、读取原文和 `revision`，再带着最新的 `e
 
 **更换仓库**：在 DSH 插件配置中把 `vaultPath` 改成新的本地 Git 仓库绝对路径并让插件重载；或者先把 `vaultPath` 指向一个不存在的目录再重新打开「云端笔记」，界面会提示原路径不可用并重新进入首次引导，选择/克隆新仓库即可覆盖保存。修改路径只改变指向，不会移动、复制或删除原仓库文件。
 
-**升级插件**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版（例如 `dsh-plugin-cloud-notes@1.1.0`）。通过本地目录路径安装时，也可以在 `git pull` 后按 DSH 提示重新启用；升级不会清除已保存的仓库路径与配置。
+**升级插件**：DSH 的第三方插件更新通常需要先在插件页移除旧版，再重新添加新版（例如 `dsh-plugin-cloud-notes@1.1.1`）。通过本地目录路径安装时，也可以在 `git pull` 后按 DSH 提示重新启用；升级不会清除已保存的仓库路径与配置。
 
 ## 数据与安全
 
@@ -199,7 +200,7 @@ npm run build        # 重新生成 dist/index.js（Host）与 client.js（Web �
 ```
 
 - 开发测试建议使用 Node.js 22 或更高版本；DSH 运行插件时使用其自带运行时，不依赖这里的开发依赖。
-- `npm test` 当前包含 **33 项测试**，覆盖首次引导状态与本地/GitHub 链接校验、临时 Git 仓库克隆、原子 CRUD、revision 冲突、路由与 owner 鉴权、自动 commit/push、远端领先 fast-forward、分叉冲突安全停止、附件权限与 ETag、富文本与 XSS 处理、类型筛选等。测试只操作临时目录与临时仓库，不会接触你的真实笔记或 GitHub。
+- `npm test` 当前包含 **36 项测试**，覆盖首次引导状态与本地/GitHub 链接校验、临时 Git 仓库克隆、原子 CRUD、revision 冲突、路由与 owner 鉴权、自动 commit/push、远端领先 fast-forward、分叉冲突安全停止、附件权限与 ETag、富文本与 XSS 处理、类型筛选、卸载后客户端自清理等。测试只操作临时目录与临时仓库，不会接触你的真实笔记或 GitHub。
 - 发布的 Host 入口是 `dist/index.js`，由 `index.js` 和 `src/*.js` 经 `scripts/build-host.mjs` 打包；修改 Host 源码后运行 `npm run build:host`。网页端源码在 `src/client/entry.js`（界面与状态）和 `src/client/rich.js`（Markdown → 富文本 HTML），运行 `npm run build:client` 重建 `client.js`。不要直接手改生成的 `client.js` 或 `dist/index.js`。
 - 可选的真实 DOM / 冒烟脚本需要临时安装 React、jsdom 等运行时包，说明见 [`scripts/README.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/scripts/README.md)。最近一次开发机验证摘要见 [`docs/VERIFICATION.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/docs/VERIFICATION.md)；该文件是开发记录，可能包含维护者本机的测试路径，不是使用说明。
 - npm 发布、GitHub topic、社区市场投稿与完整自检步骤见 [`PUBLISHING.md`](https://github.com/linezuhaichao-debug/DSH-GitNote/blob/main/PUBLISHING.md)。许可证为 [MIT](LICENSE)，第三方组件声明见 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)。

@@ -57,7 +57,7 @@ npm publish --access public
   curl -I "<dist.tarball 的地址>"
   ```
 
-  确认 `version` 是 `1.1.0`、`repository.url` 指回 `https://github.com/linezuhaichao-debug/DSH-GitNote.git`，且 tarball 可下载。
+  确认 `version` 是 `1.1.1`、`repository.url` 指回 `https://github.com/linezuhaichao-debug/DSH-GitNote.git`，且 tarball 可下载。
 - 中国大陆镜像可能延迟同步。必要时触发镜像刷新：
 
   ```bash
@@ -67,12 +67,12 @@ npm publish --access public
 - 用干净环境验证包名安装，不要用当前正在开发的 profile：
 
   ```bash
-  dsh plugin --profile cloud-notes-smoke add dsh-plugin-cloud-notes@1.1.0
+  dsh plugin --profile cloud-notes-smoke add dsh-plugin-cloud-notes@1.1.1
   dsh --profile cloud-notes-smoke --dump-config
   ```
 
   或在 DSH 的 **插件 → 添加插件** 输入 `dsh-plugin-cloud-notes`，确认列表出现「云端笔记」并能打开。试用后可删除临时 profile。
-- 刚发布的版本在 24 小时内可能被某些 pnpm 解析策略跳过；自测时像上面一样明确带上 `@1.1.0`。
+- 刚发布的版本在 24 小时内可能被某些 pnpm 解析策略跳过；自测时像上面一样明确带上 `@1.1.1`。
 - 第三方插件更新通常需要先在 DSH 中移除旧版，再安装新版。
 
 ## 3. GitHub 仓库元数据
@@ -152,7 +152,7 @@ node --test test/*.test.js
 
 ## 6. 发布后巡检
 
-- [ ] `npm view dsh-plugin-cloud-notes version dist.tarball repository` 返回 1.1.0 与正确仓库。
+- [ ] `npm view dsh-plugin-cloud-notes version dist.tarball repository` 返回 1.1.1 与正确仓库。
 - [ ] 在干净 profile 中按包名安装成功，插件列表显示「云端笔记」。
 - [ ] GitHub 仓库公开、默认分支 `main`、包含 `dsh-plugin` topic。
 - [ ] `package.json`、`cordis.patch.yml` 和 `client.js` 中的包名均为 `dsh-plugin-cloud-notes`。

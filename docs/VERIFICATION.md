@@ -272,3 +272,23 @@
 - `npm whoami` 为 `musacn`；`npm test`：**33 / 33 通过**（24.5 秒）。随后原生执行 `npm publish --access public`（未加 `--ignore-scripts`），`prepublishOnly` 再次 33/33 通过、约 29 秒；`prepack` 重建 Host 与 Client；上传成功。
 - registry 确认 `dist-tags.latest = 1.1.0`，版本列表含 `0.0.0-stage`、`1.0.0`、`1.1.0`。`npm view dsh-plugin-cloud-notes@1.1.0 version dist.tarball dist.shasum repository license` 返回 `1.1.0`、`https://registry.npmjs.org/dsh-plugin-cloud-notes/-/dsh-plugin-cloud-notes-1.1.0.tgz`、`38bedfd21c4478cb46049ce0f77467b68beb66a6`、`git+https://github.com/linezuhaichao-debug/DSH-GitNote.git`、`MIT`。包大小约 498.5 kB，仍为 15 个预期文件。
 - 在全新隔离 `DSH_HOME` 临时 profile 中执行 `dsh plugin --profile npm-smoke add dsh-plugin-cloud-notes@1.1.0` 成功；`--dump-config` 显示 `# == dsh-plugin-cloud-notes`、`id: gitnote-notes`。对已安装包文本扫描旧名称为 0 命中，`dist/index.js` 的工具以 `gitnote_` 开头。npmmirror 同步返回 ok，并确认镜像 `latest = 1.1.0`。
+
+## 1.1.1 卸载后入口自清理（2026-12-26）
+
+### 问题与根因
+
+- 用户卸载后截图显示侧栏仍保留「云端笔记」，点开报「无法读取知识库设置：HTTP 404」。检查证实 profile `package.json` 的 dependencies 与 bundles、pnpm-lock 均已不含插件，旧 Host 工具也已消失；只有运行中的旧客户端模块仍注册 `sidebar.panellist` 的 `gitnote-notes`，其请求落到已移除的 `/api/game-notes/setup` 路由。卸载还留下孤儿 `node_modules/dsh-plugin-cloud-notes` junction 和 profile patch 中 `gitnote-notes` 配置块。
+- 已将真实 profile 的孤儿 junction 与孤立配置块清除，确认依赖/bundle/lock 无插件、工作区源码不受影响；当前页面内存中的旧客户端仍需重启一次 DSH 才会消失。
+
+### 插件侧修复
+
+- 新增 `src/client/presence.js`：`watchHostPresence({ probe, onAbsent, intervalMs, missThreshold })` 每 4 秒只在浏览器侧探测一次 `GET /api/game-notes/setup`。仅连续两次明确的 HTTP 404 才认定 Host 插件已消失；其他状态、网络异常、短暂 404 后恢复都会把计数清零，避免把 DSH 插件自身重启误判为卸载。清理只触发一次，`stop()` 幂等，Node 下 timer.unref 防止测试进程悬挂。
+- `src/client/entry.js` 的 `apply(ctx)` 现在返回幂等 `dispose()`：先停监视器，再逆序撤销 locale、sidebar.panellist 与 main 注册。若卸载时笔记主面板仍在文档中（`.tn-root`），先调用 `ctx.layout.selectPanel(null)` 回对话，再撤销；用户在其他面板时不会强抢导航。旧 1.1.0 客户端没有这段代码，无法被追溯修改，所以现有残留必须重启一次；安装 1.1.1 后未来的卸载可自动恢复。
+- 新增 3 个 `test/presence.test.js` 单元测试（连续404才清理且只清理一次、成功响应清零、网络错误/非404不清理）；测试总数由 33 增至 **36**。新增 `scripts/client-presence-dom.mjs` 用真实构建的 `client.js` + jsdom 模拟 Host 404，断言约 8 秒后侧栏与主面板注册均撤销、locale 清理、`layout.selectPanel(null)` 被调用一次、重复调用 `dispose()` 安全。
+
+### 验证与发布
+
+- `node scripts/build-client.mjs`：`client.js` 787 KiB（含监视/清理逻辑）；`npm test`：**36 / 36 通过**（26.5 秒）；`client-presence-dom.mjs`：`CLIENT_PRESENCE_DOM_OK {"probes":2,"registrations":0,"layoutCalls":[null]}`。原有五个 UI 回归（smoke、焦点、富文本、类型筛选、首次引导）全部再次通过。
+- 版本从 `1.1.0` 升为 `1.1.1`；同步更新 README / README.en 的卸载自清理说明与当前版本号、PR 说明、测试计数。原生 `npm publish --access public` 成功：`prepublishOnly` 重跑 36/36 通过，`prepack` 重建 Host 与 Client（787 KiB）。
+- registry 确认 `latest=1.1.1`，版本列表含 `0.0.0-stage`、`1.0.0`、`1.1.0`、`1.1.1`；`1.1.1` tarball 为 498.5 kB、shasum `9c17e91d3eb0c6592bba1830f56e1b430d61b2db`、15 个文件。npmmirror 同步成功且 `latest=1.1.1`。
+- 在隔离 `DSH_HOME` 临时 profile 实际安装 `dsh-plugin-cloud-notes@1.1.1` 成功，`--dump-config` 正常；已安装 `client.js`（806,337 bytes）含 `watchHostPresence`。真实用户 profile 中该插件保持卸载状态，没有为了验证重新装回。

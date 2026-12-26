@@ -21616,6 +21616,67 @@ function renderRichNote(content, options = {}) {
   };
 }
 
+// src/client/presence.js
+function watchHostPresence({
+  probe,
+  onAbsent,
+  intervalMs = 4e3,
+  missThreshold = 2
+}) {
+  let stopped = false;
+  let misses = 0;
+  let inFlight = false;
+  let timer = null;
+  const clearTimer = () => {
+    if (timer !== null) {
+      clearInterval(timer);
+      timer = null;
+    }
+  };
+  async function check() {
+    if (stopped || inFlight) return false;
+    inFlight = true;
+    let status;
+    try {
+      status = await probe();
+    } catch {
+      status = void 0;
+    } finally {
+      inFlight = false;
+    }
+    if (stopped) return true;
+    if (status === 404) {
+      misses += 1;
+      if (misses >= missThreshold) {
+        stopped = true;
+        clearTimer();
+        try {
+          await onAbsent();
+        } catch {
+        }
+        return true;
+      }
+      return false;
+    }
+    misses = 0;
+    return false;
+  }
+  if (intervalMs > 0) {
+    timer = setInterval(() => {
+      void check();
+    }, intervalMs);
+    if (timer && typeof timer.unref === "function") timer.unref();
+  }
+  return {
+    check,
+    stop() {
+      if (stopped) return;
+      stopped = true;
+      clearTimer();
+    }
+  };
+}
+
 // src/client/entry.js
 var React = ReactNS.default || ReactNS;
 var h = React.createElement;
@@ -24512,6 +24573,19 @@ function createPlugin() {
     inject: ["slots", "layout", "locale"],
     apply(ctx) {
       const disposers = [];
+      let disposed = false;
+      let presence = null;
+      const dispose = () => {
+        if (disposed) return;
+        disposed = true;
+        presence?.stop();
+        for (const cleanup of disposers.reverse()) {
+          try {
+            cleanup();
+          } catch {
+          }
+        }
+      };
       disposers.push(ctx.locale.register(NS, { zh, en }));
       const pickDirectory = async () => {
         const desktop = globalThis.__DSH_DIRECTORY_PICKER__;
@@ -24532,14 +24606,38 @@ function createPlugin() {
         label: () => ctx.locale.bind(NS)("entryLabel")
       }, PanelEntryIcon)));
       disposers.push(ctx.slots.inject("main", () => ctx.slots.register({ name: "main", key: MAIN_KEY }, LocalizedMain)));
-      return () => {
-        for (const dispose of disposers.reverse()) {
-          try {
+      if (typeof fetch === "function") {
+        presence = watchHostPresence({
+          probe: async () => {
+            try {
+              const response = await fetch(`${API_PREFIX}/setup`, {
+                method: "GET",
+                headers: { accept: "application/json", [API_HEADER]: "1" },
+                credentials: "same-origin",
+                cache: "no-store"
+              });
+              return response.status;
+            } catch {
+              return void 0;
+            }
+          },
+          onAbsent: () => {
+            let notesVisible = false;
+            try {
+              notesVisible = typeof document !== "undefined" && Boolean(document.querySelector(".tn-root"));
+            } catch {
+            }
+            if (notesVisible) {
+              try {
+                ctx.layout?.selectPanel?.(null);
+              } catch {
+              }
+            }
             dispose();
-          } catch {
           }
-        }
-      };
+        });
+      }
+      return dispose;
     }
   };
 }

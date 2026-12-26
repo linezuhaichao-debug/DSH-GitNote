@@ -256,8 +256,8 @@ try {
   let secondCard = document.querySelectorAll('.tn-setup-card')[1]
   let defaultParentInput = secondCard.querySelector('#tn-setup-clone-parent')
   assert.equal(defaultParentInput.value, '')
-  assert.equal(defaultParentInput.placeholder, path.join(rootDir, 'GameNotes'))
-  assert.match(text('.tn-setup-hint', secondCard), new RegExp(path.join(rootDir, 'GameNotes').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
+  assert.equal(defaultParentInput.placeholder, path.join(rootDir, 'DSH-GitNote'))
+  assert.match(text('.tn-setup-hint', secondCard), new RegExp(path.join(rootDir, 'DSH-GitNote').replace(/[.*+?^${}()|[\]\\]/g, '\\$&')))
 
   // The Desktop preload bridge is preferred over uiWorkspace.
   const bridgeQueue = [plainDir]

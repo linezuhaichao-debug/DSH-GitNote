@@ -140,7 +140,7 @@ try {
   await act(async () => { renderer = create(h(MainComponent, {})) })
   await sleep(600)
   let text = collectText(renderer.toJSON())
-  assert.match(text, /游戏笔记/)
+  assert.match(text, /云端笔记/)
   assert.match(text, /界面测试/)
   // New installations open in the Tolaria-style reading view by default.
   assert.match(text, /阅读模式 · 任务可勾选/)
@@ -302,7 +302,7 @@ try {
   const panelOptions = registrationOptions.get('sidebar.panellist:tolaria-notes')
   assert.equal(panelOptions.id, 'tolaria-notes')
   assert.equal(panelOptions.order, -10)
-  assert.equal(panelOptions.label(), '游戏笔记')
+  assert.equal(panelOptions.label(), '云端笔记')
   assert.ok(registrationOptions.has('main:tolaria-notes'))
   let iconRenderer
   await act(async () => { iconRenderer = create(h(PanelEntryIcon, { size: 20, active: false })) })

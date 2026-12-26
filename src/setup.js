@@ -62,7 +62,7 @@ export function parseGitHubRepoUrl(input) {
 }
 
 export function defaultCloneParent(homeDir = os.homedir()) {
-  return path.join(homeDir, 'GameNotes')
+  return path.join(homeDir, 'DSH-GitNote')
 }
 
 function requireAbsolutePath(value, message) {

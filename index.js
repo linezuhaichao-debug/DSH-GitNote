@@ -7,7 +7,7 @@ import { registerTools } from './src/tools.js'
 export const inject = ['tools', 'webServer']
 
 /**
- * Host half of Game notes. It owns the file-first note store, the automatic
+ * Host half of Cloud notes. It owns the file-first note store, the automatic
  * Git synchroniser, the authenticated UI endpoints and the agent tools.
  */
 export function apply(ctx, rawConfig = {}) {

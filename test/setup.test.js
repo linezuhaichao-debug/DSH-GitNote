@@ -86,14 +86,14 @@ test('first-run inspection distinguishes unconfigured, missing, plain folders an
   const root = await fs.mkdtemp(path.join(os.tmpdir(), 'dsh-tolaria-notes-setup-inspect-'))
   t.after(() => fs.rm(root, { recursive: true, force: true }))
   const homeDir = path.join(root, 'home')
-  assert.equal(defaultCloneParent(homeDir), path.join(homeDir, 'GameNotes'))
+  assert.equal(defaultCloneParent(homeDir), path.join(homeDir, 'DSH-GitNote'))
 
   const fresh = resolveConfig({})
   assert.equal(fresh.vaultPath, '')
   const unconfigured = await inspectVaultSetup(fresh, { homeDir })
   assert.equal(unconfigured.state, 'unconfigured')
   assert.equal(unconfigured.configuredPath, '')
-  assert.equal(unconfigured.defaultCloneParent, path.join(homeDir, 'GameNotes'))
+  assert.equal(unconfigured.defaultCloneParent, path.join(homeDir, 'DSH-GitNote'))
 
   const missing = await inspectVaultSetup(resolveConfig({ vaultPath: path.join(root, 'missing') }), { homeDir })
   assert.equal(missing.state, 'missing')
@@ -218,7 +218,7 @@ test('setup HTTP API requires owner auth and persists validated local or cloned 
   const initial = await (await fetch(`${base}${HTTP_PREFIX}/setup`, { headers })).json()
   assert.equal(initial.ok, true)
   assert.equal(initial.setup.state, 'unconfigured')
-  assert.equal(initial.setup.defaultCloneParent, path.join(os.homedir(), 'GameNotes'))
+  assert.equal(initial.setup.defaultCloneParent, path.join(os.homedir(), 'DSH-GitNote'))
 
   const noHeader = await post('/setup/local', { path: repo }, { 'content-type': 'application/json' })
   assert.equal(noHeader.status, 403)

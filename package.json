@@ -3,10 +3,10 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "游戏笔记：Tolaria 风格的 Markdown 富文本阅读、源码编辑，以及自动 GitHub 同步。",
+  "description": "云端笔记：Tolaria 风格的 Markdown 富文本阅读、源码编辑，以及自动 GitHub 同步。",
   "repository": {
     "type": "git",
-    "url": "https://github.com/linezuhaichao-debug/GameNote.git"
+    "url": "https://github.com/linezuhaichao-debug/DSH-GitNote.git"
   },
   "engines": {
     "dsh": "^0.3.0-rc.5"

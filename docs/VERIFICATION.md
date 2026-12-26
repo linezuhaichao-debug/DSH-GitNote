@@ -208,3 +208,24 @@
 
 - 自动收起行为由真实 `client.js` 在 jsdom 中按真实 5 秒墙钟等待验证；未取得运行中 Electron 窗口的录屏或截图。提示条仍只在用户点击状态胶囊时出现，不是自动弹出的通知。
 - 为运行测试，`D:\UGit\GameNote` 的忽略目录 `node_modules` 安装了 devDependencies；临时 UI 运行时与所有测试仓库都位于系统临时目录/临时 pnpm store，不属于插件产物。未提交 Git commit。
+
+## 更名：入口「云端笔记」、GitHub 仓库 `DSH-GitNote`（2026-12-26）
+
+### 改动
+
+- 用户要求入口名称由「游戏笔记」改为「云端笔记」，Git 仓库名由 `GameNote` 改为 `DSH-GitNote`。
+- 界面与面向用户的文案统一更名：侧栏全局面板 `entryLabel`、主面板标题、首次引导说明、空态提示、Agent 工具描述/guidance、Host 错误提示、插件元数据 `locale/zh.json` 与 `locale/en.json`（英文显示名改为 `Cloud notes`）、`package.json` 描述与仓库 URL。`README.md` 的标题、使用步骤、克隆 URL、开发命令和默认克隆父目录也全部改为新名称；默认克隆位置由 `~/GameNotes` 改为 `~/DSH-GitNote`。
+- 为兼容已有安装、配置和会话，保留内部标识：npm 包名 `@local/dsh-tolaria-notes`、bundle row id `tolaria-notes`、`tolaria_*` 工具名、`/api/game-notes/*` 路径、localStorage 键 `dsh.tolaria-notes.*` 和 `tn-*` CSS 前缀不变。`README.md` 新增说明，避免用户误以为这些也需要改。
+- 历史验证记录中「游戏笔记」是当时的称呼，保留原文以如实保留历史；本节是当前名称。
+
+### GitHub 仓库改名与链接
+
+- 通过已登录的 GitHub CLI 执行 `gh repo rename DSH-GitNote -R linezuhaichao-debug/GameNote --yes`，再以 `gh repo view linezuhaichao-debug/DSH-GitNote` 确认 `name` 为 `DSH-GitNote`、`nameWithOwner` 为 `linezuhaichao-debug/DSH-GitNote`、`url` 为 `https://github.com/linezuhaichao-debug/DSH-GitNote`、默认分支仍为 `main`；旧地址在 GitHub 上重定向到新地址。
+- 本地 `origin` 已由 `git remote set-url origin` 更新为 `https://github.com/linezuhaichao-debug/DSH-GitNote.git`；README 与 `package.json.repository.url` 同步更新。本地工作目录仍为 `D:\UGit\GameNote`，没有移动目录，以免破坏当前 DSH profile 指向该目录的 link；目录名不属于 GitHub 仓库标识。
+
+### 验证结果
+
+- `node scripts/build-client.mjs`：重建 `client.js`（785 KiB）；`node --test test/*.test.js`：**33 / 33 通过**，其中本地化元数据断言已更新为 `云端笔记` / `Cloud notes`，默认克隆父目录断言已更新为 `DSH-GitNote`。
+- 五个真实客户端回归通过：`CLIENT_DOM_FOCUS_OK`（含同步提示自动收起）、`CLIENT_RICH_DOM_OK`、`CLIENT_TYPE_FILTER_DOM_OK`、`CLIENT_SETUP_DOM_OK`（新的默认克隆目录 `DSH-GitNote`）、`CLIENT_SMOKE_OK`。`CLIENT_SMOKE_OK` 首次与其他重测试并行时在既有的临时 Git `fetching` 等待处超时，单独重跑通过；未改动同步代码或测试断言。`CLIENT_SMOKE_OK` 同时确认侧栏 `sidebar.panellist` 的标签返回「云端笔记」。
+- 全仓库检索（排除生成文件 `client.js`、无旧品牌引用的 `package-lock.json` 和明确为历史记录的本文件）已无 `游戏笔记`、`Game notes`、`GameNote`、`GameNotes` 残留；内部 `/api/game-notes/*`、`tolaria_*` 等兼容标识按设计保留。
+- 本地提交并推送到更新后的 `origin/main`；提交哈希与远端校验结果见最终交付说明。

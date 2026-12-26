@@ -431,7 +431,7 @@ export class GitSync {
     if (this.disposed) return this.snapshot()
     if (!this.vaultPath) {
       this._patch({ state: 'unconfigured', step: 'unconfigured', branch: null, remote: null, pendingFiles: 0 })
-      const error = new SyncError('not_configured', '尚未配置游戏笔记的知识库，请先在游戏笔记页面选择 Git 仓库或克隆 GitHub 仓库。', undefined, 409)
+      const error = new SyncError('not_configured', '尚未配置云端笔记的知识库，请先在云端笔记页面选择 Git 仓库或克隆 GitHub 仓库。', undefined, 409)
       if (reason === 'manual') throw error
       return this.snapshot()
     }

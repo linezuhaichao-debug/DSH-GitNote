@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Game notes",
+    "title": "Cloud notes",
     "description": "A Tolaria-inspired notes workflow inside DSH. On first open, choose a local Git repository folder or paste a GitHub repository link to clone it. Once connected, search, filter by type, create, read, edit, and delete Markdown notes; saves are automatically committed, pulled, and pushed to GitHub. Agents use the tolaria_* tools to organize articles and save them. Notes open in a rich reading view with headings, lists, tables, code, images, callouts, and wikilinks, with a source-mode toggle; relations, templates, and Tolaria's AI panel are not included. Git conflicts stop safely without overwriting either side."
   }
 }

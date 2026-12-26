@@ -27,9 +27,9 @@ test('manifest, localization metadata, icon and client syntax are installable', 
   }
   const zh = JSON.parse(fs.readFileSync(path.join(root, 'locale/zh.json'), 'utf8'))
   const en = JSON.parse(fs.readFileSync(path.join(root, 'locale/en.json'), 'utf8'))
-  assert.equal(zh.meta.title, '游戏笔记')
-  assert.equal(en.meta.title, 'Game notes')
-  assert.ok(zh.meta.description.includes('游戏笔记'))
+  assert.equal(zh.meta.title, '云端笔记')
+  assert.equal(en.meta.title, 'Cloud notes')
+  assert.ok(zh.meta.description.includes('云端笔记'))
   assert.ok(en.meta.description.includes('GitHub'))
   const icon = fs.readFileSync(path.join(root, 'icon.svg'), 'utf8')
   assert.match(icon, /^<svg[^>]+width="36"[^>]+viewBox="0 0 36 36"/)

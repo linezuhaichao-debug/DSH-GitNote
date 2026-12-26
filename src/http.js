@@ -235,7 +235,7 @@ export function createTolariaHttpHandler(engine, {
       }
 
       if (method === 'GET' || method === 'POST') {
-        sendJson(res, 404, { ok: false, error: { code: 'not_found', message: '未知的游戏笔记接口。' } })
+        sendJson(res, 404, { ok: false, error: { code: 'not_found', message: '未知的云端笔记接口。' } })
         return
       }
       res.setHeader('allow', 'GET, POST')

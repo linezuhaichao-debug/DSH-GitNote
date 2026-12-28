@@ -26,7 +26,7 @@ Cloud notes is a local Markdown notes workspace for DeepSeek Harness (DSH). Open
 
 ## Requirements
 
-- **DeepSeek Harness** `0.3.0-rc.5` or a compatible version satisfying `^0.3.0-rc.5` in the plugin manifest.
+- **DeepSeek Harness** `0.4.0-rc.1` or a compatible version satisfying `^0.4.0-rc.1` in the plugin manifest. Users still on DSH `0.3.x` should install plugin `1.1.1`.
 - **Git** installed and available on `PATH`. If it is elsewhere, set the `gitBinary` config field.
 - **GitHub credentials when needed:** public clones need none; private clones and pushes require credentials already configured for system Git. Run a successful `git fetch` / `git push` once in a terminal first. The plugin disables interactive Git credential prompts.
 - **DSH Desktop is recommended** for the native folder picker. On plain Web you can still enter an absolute path manually or clone from GitHub.
@@ -46,7 +46,7 @@ Open **Plugins** in DSH's left sidebar, choose **Add plugin**, and use any suppo
 
 Confirm that **Cloud notes** (`dsh-plugin-cloud-notes`) is enabled in the plugin list. If it does not appear immediately, reopen DSH. Do not edit the profile's `package.json` by hand, and do not run `npm install` or `npm run build` just to use the plugin.
 
-> **Updating:** third-party DSH plugins usually need to be removed in the Plugins page and then added again at the new version. To pin the current release, enter `dsh-plugin-cloud-notes@1.1.1`.
+> **Updating:** third-party DSH plugins usually need to be removed in the Plugins page and then added again at the new version. To pin the current release, enter `dsh-plugin-cloud-notes@1.2.0`.
 >
 > Internal identifiers such as the panel row id `gitnote-notes`, the `gitnote_*` tool names, and `/api/game-notes/*` routes stay stable for existing configurations. The visible product name is Cloud notes (云端笔记).
 >

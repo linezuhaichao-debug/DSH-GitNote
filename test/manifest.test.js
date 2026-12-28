@@ -14,7 +14,7 @@ test('manifest, localization metadata, icon and client syntax are installable', 
   assert.equal(manifest.private, false)
   assert.equal(manifest.license, 'MIT')
   assert.equal(manifest.repository.url, 'https://github.com/linezuhaichao-debug/DSH-GitNote.git')
-  assert.equal(manifest.engines.dsh, '^0.3.0-rc.5')
+  assert.equal(manifest.engines.dsh, '^0.4.0-rc.1')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(manifest.dsh.client.platform, 'web')
   assert.equal(manifest.main, './dist/index.js')

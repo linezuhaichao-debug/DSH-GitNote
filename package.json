@@ -1,6 +1,6 @@
 {
   "name": "dsh-plugin-cloud-notes",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": false,
   "type": "module",
   "description": "云端笔记：DeepSeek Harness 的本地 Markdown 笔记工作台，支持 GitNote 风格富文本阅读、源码编辑与自动 Git/GitHub 同步。",
@@ -25,7 +25,7 @@
     "github-sync"
   ],
   "engines": {
-    "dsh": "^0.3.0-rc.5"
+    "dsh": "^0.4.0-rc.1"
   },
   "main": "./dist/index.js",
   "exports": {

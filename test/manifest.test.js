@@ -13,7 +13,7 @@ test('manifest, localization metadata, icon and client syntax are installable', 
   assert.equal(manifest.name, 'dsh-plugin-cloud-notes')
   assert.equal(manifest.private, false)
   assert.equal(manifest.license, 'MIT')
-  assert.equal(manifest.repository.url, 'https://github.com/linezuhaichao-debug/DSH-GitNote.git')
+  assert.equal(manifest.repository.url, 'git+https://github.com/linezuhaichao-debug/DSH-GitNote.git')
   assert.equal(manifest.engines.dsh, '^0.4.0-rc.1')
   assert.equal(manifest.dsh.bundle.patch, './cordis.patch.yml')
   assert.equal(manifest.dsh.client.platform, 'web')

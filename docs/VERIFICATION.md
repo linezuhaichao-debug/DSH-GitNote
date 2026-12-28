@@ -300,3 +300,10 @@
 - 修改：`package.json` 版本 `1.1.1 → 1.2.0`、`engines.dsh = "^0.4.0-rc.1"`；`package-lock.json`、manifest 测试、README / README.en 兼容版本与固定版本示例、PR 正文和 PUBLISHING 当前版本示例同步更新。旧 DSH 0.3.x 用户继续用 1.1.1。业务代码未变，prepack 仍重建 Host/Client。
 - 验证：`npm test` **36 / 36 通过**；`CLIENT_SMOKE_OK`（`sidebar.panellist:gitnote-notes`、`main:gitnote-notes`）和 `CLIENT_PRESENCE_DOM_OK` 均通过。`npm publish --access public` 成功（`prepublishOnly` 36/36、`prepack` 成功），registry `latest=1.2.0`，`engines.dsh=^0.4.0-rc.1`，tarball `.../dsh-plugin-cloud-notes-1.2.0.tgz`、shasum `c02db8cc78f4805128bef54dcd95caa4f21eea2a`、约 499.5 kB / 15 文件。
 - 在隔离 DSH 0.4 临时 profile 用 `dsh plugin --profile npm-smoke add dsh-plugin-cloud-notes@1.2.0` 安装成功，`--dump-config` 含 `# == dsh-plugin-cloud-notes`、`id: gitnote-notes`。随后把真实 profile 从临时本地测试链接换回 registry 安装：当前 `node_modules/dsh-plugin-cloud-notes` 非链接、`package.json` 依赖 `1.2.0`、engines 为 `^0.4.0-rc.1`。只读 `gitnote_list(limit:1)` 成功读取原有 98 篇知识库，`cordis_inspect` 确认 `sidebar.panellist` 的 `gitnote-notes` 重新 active，且原 `vaultPath` 配置未丢。npmmirror 同步接口初次遇到 schannel TLS 握手失败，随后用 PowerShell 重试成功（HTTP 201），确认镜像 `latest=1.2.0` 且包含 `1.2.0`。
+
+## 补丁发布 1.2.1（2026-12-28）
+
+- 用户再次要求升版本重新发布。核对时源码、npm `latest` 与已安装版本均为 `1.2.0`，DSH 仍为 `0.4.0-rc.1`；因此发布补丁版 `1.2.1`，行为与兼容范围不变（`engines.dsh = ^0.4.0-rc.1`）。
+- 同时把 `package.json.repository.url` 写入 npm 历来自动规范化的 `git+https://github.com/linezuhaichao-debug/DSH-GitNote.git`，manifest 测试同步更新；之后发布不再出现 `npm auto-corrected ... repository.url` 警告。README / README.en、PUBLISHING 的固定版本示例与 PR 正文更新为 `1.2.1`。
+- `npm test`：**36 / 36 通过**；`npm publish --access public` 成功（`prepublishOnly` 再次全过、`prepack` 重建 Host/Client 且无 repository 规范化警告）。registry 在短暂处理后确认 `latest=1.2.1`，版本含 `0.0.0-stage`、`1.0.0`、`1.1.0`、`1.1.1`、`1.2.0`、`1.2.1`；tarball `dsh-plugin-cloud-notes-1.2.1.tgz`、shasum `901308ca64fe5220ff0cfb689de5e4e0e6f7ce0c`、engines `^0.4.0-rc.1`。npmmirror 同步成功（HTTP 201），确认 `latest=1.2.1` 且包含该版本。
+- 真实 profile 已从 registry 的1.2.0切换到 registry 的 **1.2.1**（非本地链接），`package.json` 依赖为 `1.2.1`、安装 manifest 的 engines/repository 正确；原 `vaultPath` 未变。实际只读 `gitnote_list(limit:1)` 成功，返回 98 篇知识库的相同结果。
